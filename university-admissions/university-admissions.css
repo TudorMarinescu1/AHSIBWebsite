@@ -1,0 +1,36 @@
+.commitments-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+
+.commitments-section .section-heading {
+  margin-bottom: 0;
+}
+
+.commitments-frame {
+  position: relative;
+}
+
+.commitments-frame .stage {
+  grid-template-columns: minmax(45px, 160px) minmax(0, min(620px, 64svh)) minmax(45px, 160px);
+  justify-content: space-evenly;
+  gap: 0;
+  height: min(626px, 65svh);
+  margin: 0;
+  padding: 0;
+}
+
+.commitments-controls {
+  margin-left: auto;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .commitments-frame .stage { grid-template-columns: minmax(35px, min(16vw, 100px)) minmax(0, min(60vw, 64svh)) minmax(35px, min(16vw, 100px)); gap: 0; height: min(65svh, 70vw); padding: 0; }
+  .commitments-controls button { padding: 6px 10px; font-size: .8rem; }
+}

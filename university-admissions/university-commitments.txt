@@ -1,0 +1,104 @@
+Class of 2026:
+    2x Michigan - Ann Harbor
+    1x UCLA
+    1x Georgetown
+    1x Northwestern
+    1x Oregon State
+    2x Northeastern
+    1x Berkeley
+    1x UCSC
+    1x Boulder University
+    1x Bangor University
+    1x CSUN
+
+Class of 2025:
+    4x UCLA
+    1x UCSB
+    1x UCSD
+    1x UCIrvine
+    1x SLO
+    1x SJSU
+    1x UC Berkeley 
+    1x University of Wisconsin
+    1x University of Georgia
+    1x University of Indiana
+    1x Viterbo Conservatory 
+    1x University of Michigan (state)
+    1x Washington State University
+    1x Barnard College
+    1x SBCC
+    1x Moorpark
+
+Class of 2024:
+    1x Cornell
+    1x Princeton
+    1x Pepperdine
+    1x UC Berkeley
+    1x UC San Diego
+    1x UCLA
+    1x UCSB
+    1x University of Montana
+    1x University of Wisconsin
+    1x USC
+    1x Moorpark College
+
+Class of 2023:
+    1x Cornell 
+    1x Tulane
+    2x UC Berkeley
+    1x UC Santa Cruz
+    3x UCLA 
+    1x University of Illinois 
+    1x University of St. Andrews
+    1x University of Virginia
+    1x Whitman College 
+    1x Fashion Institute of Design & Merchandising
+
+Class of 2022:
+    1x Boston University
+    1x CSU Channel Islands
+    1x Duke University
+    1x New York University
+    1x San Diego State University
+    1x University of Colorado Boulder
+    1x UC San Diego
+    3x UCLA
+    2x UC Berkeley
+    1x University of Michigan
+    1x University of Wisconsin
+    1x Chandler Gilbert Community College
+
+Class of 2021:
+    1x American University
+    1x Cal State Channel Islands
+    1x Cornell University
+    1x Duke University
+    1x Loyola Marymount University
+    1x San Diego State University
+    3x UC Davis
+    1x UC Irvine
+    1x UC Merced
+    1x UC Santa Cruz
+    1x University of Georgia
+
+Class of 2020:
+    2x Cal Poly SLO
+    1x Cal State Sacramento
+    1x Concordia University - Montréal
+    1x Lewis & Clarke College
+    1x Moorpark College
+    1x Pierce College
+    1x Purdue University
+    1x San Francisco State
+    1x Santa Monica College
+    1x SUNY Fashion Institute of Technology
+    1x University of Michigan
+    1x UC Davis
+    1x UCLA
+    1x UC San Diego
+    1x UC Santa Barbara
+    1x UC Santa Cruz
+    1x University of Denver
+    1x University of San Francisco
+    1x University of Wisconsin - Madison
+    1x USC
