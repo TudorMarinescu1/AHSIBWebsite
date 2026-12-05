@@ -16,13 +16,16 @@
 }
 
 .commitments-frame .stage {
-  grid-template-columns: minmax(45px, 160px) minmax(0, min(620px, 64svh)) minmax(45px, 160px);
+  /* Leave room for the sticky header and the commitments heading. */
+  grid-template-columns: minmax(45px, 160px) minmax(0, min(820px, calc(100svh - 210px))) minmax(45px, 160px);
   justify-content: space-evenly;
   gap: 0;
-  height: min(626px, 65svh);
+  height: auto;
   margin: 0;
   padding: 0;
 }
+
+.commitments-frame .main-system { width: 100%; }
 
 .commitments-controls {
   margin-left: auto;
@@ -33,4 +36,24 @@
 @media (max-width: 700px) {
   .commitments-frame .stage { grid-template-columns: minmax(35px, min(16vw, 100px)) minmax(0, min(60vw, 64svh)) minmax(35px, min(16vw, 100px)); gap: 0; height: min(65svh, 70vw); padding: 0; }
   .commitments-controls button { padding: 6px 10px; font-size: .8rem; }
+}
+
+/* The mobile menu keeps the header compact while retaining every navigation link. */
+.mobile-nav-toggle { display: none; }
+@media (max-width: 760px) {
+  .site-header { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .mobile-nav-toggle { display: block; margin-left: auto; padding: 9px 14px; border: 1px solid #c6d5e3; border-radius: 8px; background: white; color: var(--navy); font: inherit; font-weight: 700; }
+  .site-header .nav { display: none; flex-basis: 100%; max-height: calc(100svh - 90px); overflow-y: auto; }
+  .site-header .nav.is-open { display: grid; }
+}
+@media (max-width: 700px) {
+  .commitments-frame .stage.is-expanded { display: block; height: auto; min-height: 0; }
+  .stage.is-expanded .main-system { width: 180px; margin: 0 auto 8px; }
+  .stage.is-expanded .main-system .planet { width: 72%; }
+  .stage.is-expanded .main-system .planet span { font-size: 14px; }
+  .stage.is-expanded .main-system .planet strong { font-size: 27px; }
+  .stage.is-expanded .expanded-list { position: static; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+  .stage.is-expanded .university-card { width: 100%; max-height: none; min-height: 52px; height: auto; padding: 6px 10px 6px 6px; gap: 10px; border-width: 2px; border-radius: 8px; }
+  .stage.is-expanded .card-icon { width: 38px; height: 38px; }
+  .stage.is-expanded .card-name { overflow: visible; white-space: normal; text-overflow: clip; font-size: 15px; line-height: 1.25; }
 }

@@ -52,27 +52,14 @@ const courses = [
   },
   {
     id: "chinese-sl",
-    title: "IB Chinese SL",
+    title: "IB Chinese Ab Initio",
     group: "Group 2: Language Acquisition",
     level: "SL",
     twoYear: true,
-    sequence: ["IB Chinese SL year 1", "IB Chinese SL year 2"],
+    sequence: ["IB Chinese Ab Initio year 1", "IB Chinese Ab Initio year 2"],
     details: [
-      "Chinese SL introduces and develops Mandarin communication through reading, writing, speaking, and listening.",
+      "Chinese Ab Initio introduces and develops Mandarin communication through reading, writing, speaking, and listening.",
       "Students explore Chinese culture, traditions, and modern society while practicing real-world language use."
-    ],
-  },
-  {
-    id: "chinese-hl",
-    title: "IB Chinese HL",
-    group: "Group 2: Language Acquisition",
-    level: "HL",
-    twoYear: true,
-    sequence: ["IB Chinese HL year 1", "IB Chinese HL year 2"],
-    details: [
-      "Chinese HL develops advanced Mandarin reading, writing, speaking, and listening skills.",
-      "Students build communication skills through language study and exploration of Chinese-speaking cultures.",
-      "This is a challenging course for students with a strong interest in advanced language study."
     ],
   },
   {
@@ -584,8 +571,8 @@ function normalizePlan(saved) {
   const base = { 11: [], 12: [], custom: [] };
   if (!saved || typeof saved !== "object") return base;
   return {
-    11: Array.isArray(saved["11"]) ? saved["11"] : [],
-    12: Array.isArray(saved["12"]) ? saved["12"] : [],
+    11: Array.isArray(saved["11"]) ? saved["11"].filter((id) => id !== "chinese-hl") : [],
+    12: Array.isArray(saved["12"]) ? saved["12"].filter((id) => id !== "chinese-hl") : [],
     custom: Array.isArray(saved.custom) ? saved.custom : [],
   };
 }

@@ -102,3 +102,122 @@ Class of 2020:
     1x University of San Francisco
     1x University of Wisconsin - Madison
     1x USC
+
+Class of 2019:
+    3x Cal Poly SLO
+    1x Georgetown University
+    1x Lehigh University
+    1x Loyola Marymount University
+    1x Northeastern University
+    1x Pratt Institute
+    1x UC Berkeley
+    1x UC Davis
+    1x UC Irvine
+    1x UCLA
+    1x UC Riverside
+    1x UC Santa Barbara
+    1x UC Santa Cruz
+    1x University of New Hampshire
+    1x University of St. Andrews
+    1x University of Wisconsin - Madison
+    2x USC
+    1x Utah State University
+    1x Washington University in St. Louis
+
+Class of 2018:
+    1x Abeline Christian University
+    1x Boston University
+    1x BYU
+    1x Cal Poly SLO
+    1x Cal State Fullerton
+    1x Cornell
+    1x Complutense University of Madrid
+    1x Cal State Northridge
+    1x Florida State University
+    1x Illinois Wesleyan University
+    1x Lehigh University
+    1x OTIS College of Art & Design
+    1x Pepperdine
+    1x Southern Methodist University
+    1x UC Davis
+    1x UC Santa Barbara
+    1x UC Santa Cruz
+    1x University of Colorado at Boulder
+    1x University of Colorado at Denver
+    3x University of Michigan
+    1x University of New Haven
+    1x University of North Carolina School of the Arts
+    1x University of Oregon
+    1x University of Wisconsin
+    1x University of St. Andrews, Scotland
+    1x US Military Academy at West Point
+
+Class of 2017:
+    1x American University of Paris
+    1x Boston University
+    1x Bryn Mawr University
+    1x California Lutheran University
+    1x Cal Poly SLO
+    1x Cornell
+    1x Duke
+    1x Howard University
+    1x Lawrence University
+    3x New York University
+    1x UCLA
+    1x Queen’s University, Canada
+    1x Kings College
+    1x London University
+    1x University College, Dublin
+    1x University of Arizona
+    1x University of Calgary, Canada
+    4x UC Berkeley
+    2x UC Davis
+    1x UC Riverside
+    2x UCSD
+    4x UC Santa Cruz
+    1x University of Mississippi
+    1x University of San Francisco
+    1x USC
+    1x University of Washington
+
+Class of 2016:
+    1x Baylor University
+    1x Boston University
+    1x Cal State Channel Islands
+    1x Clark University
+    1x Indiana University
+    1x Lehigh University
+    2x New York University
+    1x Purdue University
+    1x Sarah Lawrence College
+    1x Suffolk University
+    3x UC Berkeley
+    1x University of Maryland
+    1x USC
+    2x University of Wisconsin
+    1x Virginia Tech
+
+Class of 2015:
+    1x Brown University
+    1x CUNY - Hunter College
+    1x California Lutheran
+    1x Cal Poly SLO
+    1x Colorado College
+    1x Concordia University - Montreal
+    1x Dickinson College
+    1x Duke University
+    3x Indiana University
+    1x McGill University, Canada
+    1x North Carolina State University
+    1x Ohio State University
+    1x San Jose State
+    1x Siena College
+    1x Syracuse University
+    1x Tufts University
+    2x UC Berkeley
+    1x UC Irvine
+    1x UC Riverside
+    2x UCSB
+    1x UCSD
+    2x University of Colorado at Boulder
+    2x University of Washington
