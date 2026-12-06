@@ -45,6 +45,8 @@ a {
    the logo and links sit in exactly the same place on every page. */
 
 :root {
+  --pill-height: 46px;
+  --pill-padding: 10px 22px;
   --header-pad-y: clamp(16px, 2.2vw, 28px);
   --header-pad-x: clamp(18px, 4vw, 56px);
   --header-height: calc(var(--header-pad-y) * 2 + 63px);
@@ -344,13 +346,14 @@ h3 {
 
 .button {
   display: inline-flex;
-  min-height: 42px;
+  min-height: var(--pill-height);
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
+  padding: var(--pill-padding);
   border: 1px solid transparent;
-  border-radius: 6px;
-  font-weight: 900;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }

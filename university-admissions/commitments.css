@@ -6,7 +6,7 @@
 .showcase-top h2 { color: var(--navy); margin: 3px 0; font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -.035em; }
 .showcase-top p { margin: 0; color: var(--muted); }
 .actions { display: flex; gap: 10px; }
-.actions button { border: 1px solid #c6d5e3; border-radius: 999px; padding: 9px 17px; background: white; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.actions button { min-height: var(--pill-height); border: 1px solid #c6d5e3; border-radius: 999px; padding: var(--pill-padding); background: white; color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .actions button:hover, .actions button:focus-visible { background: #eaf2fb; }
 .actions button[hidden] { display: none; }
 .instructions { color: var(--muted); font-size: .92rem; margin: 20px 0 0; }

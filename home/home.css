@@ -257,8 +257,8 @@
 }
 
 .hero .button {
-  min-height: 46px;
-  padding: 10px 22px;
+  min-height: var(--pill-height);
+  padding: var(--pill-padding);
   border-radius: 999px;
   font-weight: 600;
   text-shadow: none;
