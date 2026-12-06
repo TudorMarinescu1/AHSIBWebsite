@@ -300,10 +300,19 @@
   text-decoration: none;
 }
 
+.portal {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
 .portal:hover,
 .portal:focus-visible {
-  border-color: #9fbedc;
-  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+}
+
+/* Fade the other cards while one is hovered. */
+.portal-grid:has(> .portal:hover, > .portal:focus-visible) > .portal:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .portal span {
@@ -313,8 +322,21 @@
   font-weight: 950;
 }
 
-.level-grid article {
-  border-top: 6px solid var(--gold);
+.level-card {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+/* Same hover as the other homepage cards: navy outline, and the other cards fade. */
+.level-card:hover,
+.level-card:focus-visible {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+}
+
+.level-grid:has(> .level-card:hover, > .level-card:focus-visible) > .level-card:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .level-grid span {
@@ -361,7 +383,7 @@
   font-size: 1rem;
 }
 
-.level-grid article,
+.level-card,
 .portal {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -376,14 +398,18 @@
   gap: 16px;
 }
 
-.level-grid article,
+/* Three cards, so three columns (four left an empty gap on wide screens). */
+.level-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.level-card,
 .portal {
   padding: 22px;
 }
 
 @media (max-width: 1050px)  {
-.portal-grid,
-.level-grid {
+.portal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 }

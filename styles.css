@@ -417,10 +417,19 @@ h3 {
   text-decoration: none;
 }
 
+/* Hovering a card outlines it in navy and fades the other cards in its group. */
+.feature-list a {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
 .feature-list a:hover,
 .feature-list a:focus-visible {
-  border-color: #9fbedc;
-  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+}
+
+.feature-list:has(> a:hover, > a:focus-visible) > a:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .band {
