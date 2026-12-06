@@ -38,14 +38,6 @@
   .commitments-controls button { padding: 6px 10px; font-size: .8rem; }
 }
 
-/* The mobile menu keeps the header compact while retaining every navigation link. */
-.mobile-nav-toggle { display: none; }
-@media (max-width: 760px) {
-  .site-header { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .mobile-nav-toggle { display: block; margin-left: auto; padding: 9px 14px; border: 1px solid #c6d5e3; border-radius: 8px; background: white; color: var(--navy); font: inherit; font-weight: 700; }
-  .site-header .nav { display: none; flex-basis: 100%; max-height: calc(100svh - 90px); overflow-y: auto; }
-  .site-header .nav.is-open { display: grid; }
-}
 @media (max-width: 700px) {
   .commitments-frame .stage.is-expanded { display: block; height: auto; min-height: 0; }
   .stage.is-expanded .main-system { width: 180px; margin: 0 auto 8px; }

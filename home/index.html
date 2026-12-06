@@ -6,13 +6,17 @@
     <title>Agoura High School IB Program</title>
     <meta name="description" content="Agoura High School International Baccalaureate Diploma Program information, courses, exams, and schedule planning.">
     <link rel="preconnect" href="https://imagescdn.homes.com">
-    <link rel="stylesheet" href="../styles.css?v=ib-logo-1">
-    <link rel="stylesheet" href="home.css?v=9a9535a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
+    <link rel="stylesheet" href="../styles.css?v=merged-header-1">
+    <link rel="stylesheet" href="home.css?v=merged-hero-1">
+    <script src="home.js?v=merged-hero-1" defer></script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header site-header--overlay">
       <a class="brand" href="../home/index.html" aria-label="Agoura High School IB home">
-        <img class="brand-mark" src="../ib-world-school-logo.png" alt="" width="42" height="42">
+        <span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span>
         <span><strong>Agoura High School</strong><small>International Baccalaureate</small></span>
       </a>
       <nav class="nav" aria-label="Primary">
@@ -33,10 +37,22 @@
     </header>
 
     <main>
-      <section class="hero">
-        <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/116/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="Agoura High School sign beside the stadium">
+      <section class="hero" aria-roledescription="carousel" aria-label="Agoura High School campus photos">
+        <div class="hero-slides">
+          <figure class="hero-slide hero-slide--sign is-active">
+            <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/116/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="Agoura High School sign beside the stadium">
+          </figure>
+          <!-- Stand-in aerial: swap for the tennis-court aerial once we have the file. -->
+          <figure class="hero-slide">
+            <img src="https://imagescdn.homes.com/i2/BEpJ1L1i90ZIwA6nThbmT0PXtDMKz7Mg6HtW0WunAig/116/agoura-high-school-agoura-ca-6-schoolphoto.jpg?p=1" alt="Aerial view of the Agoura High School campus and stadium with the Santa Monica Mountains behind">
+          </figure>
+          <figure class="hero-slide hero-slide--paec">
+            <img data-day-src="../assets/hero/paec-day.jpg" data-night-src="../assets/hero/paec-dusk.jpg" src="../assets/hero/paec-day.jpg" alt="The Agoura High School Performing Arts Education Center">
+          </figure>
+        </div>
+
         <div class="hero-content">
-          <p class="eyebrow">IB World School | Grades 11-12</p>
+          <p class="eyebrow">IB World School | <span class="grade-note"><a href="../students/index.html" aria-describedby="grade-note-tip">Grades 11-12</a><span class="grade-note-tip" id="grade-note-tip" role="tooltip">Agoura High is a 9th–12th grade school. The IB Program covers the last two years, so students take IB classes in 11th and 12th grade. Click to see how to prepare in 9th and 10th.</span></span></p>
           <h1>Agoura High School IB Program</h1>
           <p>
             A two-year path for motivated juniors and seniors who want a challenging,
@@ -48,6 +64,20 @@
             <a class="button secondary" href="../diploma/index.html" target="_blank" rel="noopener noreferrer">See diploma requirements</a>
           </div>
         </div>
+
+        <div class="hero-thumbs" aria-label="Choose a photo">
+          <button class="hero-thumb is-active" type="button" aria-label="Photo 1: school sign and stadium" aria-current="true">
+            <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/117/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="">
+          </button>
+          <button class="hero-thumb" type="button" aria-label="Photo 2: campus aerial">
+            <img src="https://imagescdn.homes.com/i2/BEpJ1L1i90ZIwA6nThbmT0PXtDMKz7Mg6HtW0WunAig/117/agoura-high-school-agoura-ca-6-schoolphoto.jpg?p=1" alt="">
+          </button>
+          <button class="hero-thumb hero-thumb--paec" type="button" aria-label="Photo 3: Performing Arts Education Center">
+            <img data-day-src="../assets/hero/paec-day.jpg" data-night-src="../assets/hero/paec-dusk.jpg" src="../assets/hero/paec-day.jpg" alt="">
+          </button>
+        </div>
+
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
       </section>
 
       <section class="section intro-grid">
@@ -149,7 +179,7 @@
 
     <footer>
       <p>Agoura High School IB Program</p>
-      <a href="../home/index.html" target="_blank" rel="noopener noreferrer">Home</a>
+      <a href="../home/index.html">Home</a>
     </footer>
   </body>
 </html>

@@ -606,11 +606,3 @@ function closeExpanded() {
 back.addEventListener('click', closeExpanded);
 render();
 
-// The compact navigation remains available by keyboard and touch.
-const navToggle = document.querySelector('.mobile-nav-toggle');
-const primaryNav = document.querySelector('#primary-nav');
-navToggle?.addEventListener('click', () => {
-  const open = navToggle.getAttribute('aria-expanded') === 'true';
-  navToggle.setAttribute('aria-expanded', String(!open));
-  primaryNav.classList.toggle('is-open', !open);
-});
