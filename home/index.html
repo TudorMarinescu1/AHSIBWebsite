@@ -10,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
     <link rel="stylesheet" href="../styles.css?v=header-5">
-    <link rel="stylesheet" href="home.css?v=hero-1">
+    <link rel="stylesheet" href="home.css?v=home-hero-7">
+    <script src="home.js?v=home-hero-7" defer></script>
   </head>
   <body>
     <header class="site-header site-header--overlay">
@@ -36,8 +37,20 @@
     </header>
 
     <main>
-      <section class="hero">
-        <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/116/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="Agoura High School sign beside the stadium">
+      <section class="hero" aria-roledescription="carousel" aria-label="Agoura High School campus photos">
+        <div class="hero-slides">
+          <figure class="hero-slide hero-slide--sign is-active">
+            <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/116/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="Agoura High School sign beside the stadium">
+          </figure>
+          <!-- Stand-in aerial: swap for the tennis-court aerial once we have the file. -->
+          <figure class="hero-slide">
+            <img src="https://imagescdn.homes.com/i2/BEpJ1L1i90ZIwA6nThbmT0PXtDMKz7Mg6HtW0WunAig/116/agoura-high-school-agoura-ca-6-schoolphoto.jpg?p=1" alt="Aerial view of the Agoura High School campus and stadium with the Santa Monica Mountains behind">
+          </figure>
+          <figure class="hero-slide hero-slide--paec">
+            <img data-day-src="../assets/hero/paec-day.jpg" data-night-src="../assets/hero/paec-dusk.jpg" src="../assets/hero/paec-day.jpg" alt="The Agoura High School Performing Arts Education Center">
+          </figure>
+        </div>
+
         <div class="hero-content">
           <p class="eyebrow">IB World School | Grades 11-12</p>
           <h1>Agoura High School IB Program</h1>
@@ -51,6 +64,20 @@
             <a class="button secondary" href="../diploma/index.html">See diploma requirements</a>
           </div>
         </div>
+
+        <div class="hero-thumbs" aria-label="Choose a photo">
+          <button class="hero-thumb is-active" type="button" aria-label="Photo 1: school sign and stadium" aria-current="true">
+            <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/117/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="">
+          </button>
+          <button class="hero-thumb" type="button" aria-label="Photo 2: campus aerial">
+            <img src="https://imagescdn.homes.com/i2/BEpJ1L1i90ZIwA6nThbmT0PXtDMKz7Mg6HtW0WunAig/117/agoura-high-school-agoura-ca-6-schoolphoto.jpg?p=1" alt="">
+          </button>
+          <button class="hero-thumb hero-thumb--paec" type="button" aria-label="Photo 3: Performing Arts Education Center">
+            <img data-day-src="../assets/hero/paec-day.jpg" data-night-src="../assets/hero/paec-dusk.jpg" src="../assets/hero/paec-day.jpg" alt="">
+          </button>
+        </div>
+
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
       </section>
 
       <section class="section intro-grid">
