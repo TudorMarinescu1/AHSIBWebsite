@@ -192,6 +192,56 @@
   letter-spacing: 0.04em;
 }
 
+/* "Grades 11-12": links to the For Students page, with a hover note. */
+.grade-note {
+  position: relative;
+  display: inline-block;
+}
+
+.grade-note a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.grade-note a:hover,
+.grade-note a:focus-visible {
+  text-decoration-style: solid;
+}
+
+.grade-note-tip {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: min(300px, calc(100vw - 36px));
+  padding: 12px 14px;
+  color: #fff;
+  background: rgba(16, 24, 32, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.grade-note:hover .grade-note-tip,
+.grade-note a:focus-visible + .grade-note-tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .hero h1 {
   margin-bottom: 22px;
   font-size: clamp(2.8rem, 7vw, 6.4rem);
