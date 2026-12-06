@@ -36,6 +36,20 @@
         <a href="../student-board/index.html">IB Student Board</a>
       </nav>
     </header>
+    <script>
+      // Coming back from another page: start with the thin top bar, then
+      // home.js lets it grow back to full size. Runs before the first paint.
+      (function () {
+        try {
+          var stamp = Number(localStorage.getItem("ahs-left-page")) || 0;
+          localStorage.removeItem("ahs-left-page");
+          if (Date.now() - stamp < 10000) {
+            document.querySelector(".site-header").classList.add("is-condensed");
+            document.documentElement.classList.add("header-returning");
+          }
+        } catch (error) { /* storage blocked: just show the full bar */ }
+      })();
+    </script>
 
     <main>
       <section class="hero" aria-roledescription="carousel" aria-label="Agoura High School campus photos">

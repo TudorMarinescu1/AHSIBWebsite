@@ -91,3 +91,26 @@
 
   show(0);
 })();
+
+/* Leaving the homepage: leave a note so the next page knows to start with the
+   full-size top bar and shrink it (see site.js). Works for links that open in
+   a new tab too, which don't pass along where they came from. */
+(() => {
+  function note(event) {
+    const link = event.target.closest('a[href]');
+    if (!link || link.origin !== location.origin || link.pathname === location.pathname) return;
+    try { localStorage.setItem('ahs-left-home', String(Date.now())); } catch (error) { /* storage blocked */ }
+  }
+  document.addEventListener('click', note);
+  document.addEventListener('auxclick', note);
+
+  // Back from another page: the inline script in index.html started the bar
+  // thin, so let it grow back to full size now.
+  if (document.documentElement.classList.contains('header-returning')) {
+    const header = document.querySelector('.site-header');
+    setTimeout(() => {
+      header.classList.remove('is-condensed');
+      setTimeout(() => document.documentElement.classList.remove('header-returning'), 700);
+    }, 180);
+  }
+})();
