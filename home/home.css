@@ -1,7 +1,64 @@
+/* ---------- Transparent header over the hero photo ----------
+   Sizes and spacing come from the shared header in styles.css, so the logo
+   and links line up with every other page. This only changes colors. */
+
+.site-header--overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  color: #fff;
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-header--overlay .brand {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+}
+
+.site-header--overlay .brand-seal {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.site-header--overlay .brand small {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.site-header--overlay .nav a,
+.site-header--overlay .nav-dropdown summary {
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* Hovering one link keeps it white and fades the others to gray. */
+.site-header--overlay .nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > a:not(:hover, :focus-visible),
+.site-header--overlay .nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > .nav-dropdown:not(:hover, :focus-within) > summary {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.site-header--overlay .nav-menu {
+  background: rgba(16, 24, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.site-header--overlay .nav-menu a {
+  text-shadow: none;
+}
+
+.site-header--overlay .nav-menu:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Full-screen hero ---------- */
+
 .hero {
   position: relative;
   display: grid;
-  min-height: clamp(520px, 72vh, 760px);
+  min-height: 100vh;
+  min-height: 100svh;
   align-items: end;
   overflow: hidden;
   background: #101820;
@@ -13,34 +70,69 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.76;
-}
-
-.hero::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(90deg, rgba(12, 22, 36, 0.88), rgba(12, 22, 36, 0.5), rgba(12, 22, 36, 0.18)),
-    linear-gradient(0deg, rgba(12, 22, 36, 0.68), transparent 46%);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  width: min(760px, calc(100% - 36px));
-  margin: 0 0 clamp(56px, 10vh, 96px) clamp(18px, 5vw, 72px);
+  width: min(980px, calc(100% - 36px));
+  margin: 0 0 clamp(40px, 8vh, 88px) clamp(18px, 4vw, 56px);
   color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 2px 28px rgba(0, 0, 0, 0.45);
 }
 
 .hero .eyebrow {
-  color: var(--gold);
-  font-size: clamp(1.32rem, 2vw, 1.75rem);
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.8rem, 7vw, 6.4rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 .hero-content p {
-  max-width: 680px;
-  font-size: clamp(1.12rem, 1.9vw, 1.42rem);
+  max-width: 620px;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+}
+
+.hero .button {
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-shadow: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero .button.primary {
+  color: #101820;
+  background: #fff;
+}
+
+.hero .button.primary:hover,
+.hero .button.primary:focus-visible {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.hero .button.secondary {
+  color: #fff;
+  background: rgba(10, 16, 24, 0.38);
+  border-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero .button.secondary:hover,
+.hero .button.secondary:focus-visible {
+  background: rgba(10, 16, 24, 0.55);
 }
 
 .intro-grid {
@@ -83,7 +175,11 @@
 @media (max-width: 760px)  {
 
   .hero {
-    min-height: 620px;
+    min-height: max(100svh, 640px);
+  }
+
+  .hero img {
+    object-position: 24% 50%;
   }
 
   .hero-content {
