@@ -150,6 +150,29 @@ a {
   display: none;
 }
 
+.nav-dropdown summary {
+  gap: 6px;
+}
+
+/* "Home" in its dropdown is a real link: click it to go home, hover (or tap
+   the arrow) to see the menu. It takes its color from the menu label so the
+   hover fade still works. */
+.nav .nav-dropdown summary > .nav-summary-link {
+  padding: 0;
+  color: inherit;
+  text-decoration: inherit;
+  text-shadow: inherit;
+}
+
+.nav-caret {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.7;
+  transform: translateY(-2px) rotate(45deg);
+}
+
 /* Closed <details> hide their contents by default, which stopped the menu
    from opening on hover. Let the display rules below decide instead. */
 .nav-dropdown::details-content {
@@ -530,4 +553,41 @@ body {
 footer {
     display: none;
 }
+}
+
+/* ---------- Links that open in a new tab ----------
+   A small "box with an arrow" icon: after the text on buttons and inline
+   links, and in the top-right corner of cards (where the whole card is the
+   link). Screen readers hear "opens in a new tab" instead. */
+
+a[target="_blank"]::after {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-left: 0.4em;
+  background: currentColor;
+  vertical-align: -0.05em;
+  content: "";
+  content: "" / " (opens in a new tab)";
+  -webkit-mask: var(--new-tab-icon) center / contain no-repeat;
+  mask: var(--new-tab-icon) center / contain no-repeat;
+}
+
+/* Cards: pin the icon to the top-right corner. */
+a[target="_blank"]:has(h3) {
+  position: relative;
+}
+
+a[target="_blank"]:has(h3)::after {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  color: var(--muted);
+}
+
+:root {
+  --new-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
 }
