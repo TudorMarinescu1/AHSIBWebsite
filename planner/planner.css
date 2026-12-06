@@ -109,8 +109,8 @@
 
 .course-bank {
   position: sticky;
-  top: 92px;
-  max-height: calc(100vh - 110px);
+  top: calc(var(--header-condensed-space, 70px) + 20px);
+  max-height: calc(100vh - var(--header-condensed-space, 70px) - 40px);
   overflow: auto;
 }
 
