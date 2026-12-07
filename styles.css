@@ -16,15 +16,12 @@
   box-sizing: border-box;
 }
 
+/* Behind everything is the footer's dark navy, so the rubber-band bounce
+   at the top and bottom of a page shows navy. The page itself (main) is
+   painted light on top of it. */
 html {
   scroll-behavior: smooth;
-  /* No rubber-band bounce: scrolling stops dead at the top of the page and
-     at the bottom of the footer. */
-  overscroll-behavior: none;
-}
-
-body {
-  overscroll-behavior: none;
+  background: #0b1f36;
 }
 
 /* Reduced motion, site-wide: when someone turns on "reduce motion" in their
@@ -49,7 +46,7 @@ body {
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: #0b1f36;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.55;
 }
@@ -617,6 +614,28 @@ h3 {
   padding: clamp(48px, 6.5vw, 92px) var(--header-pad-x) 24px;
   color: #fff;
   background: #0b1f36;
+}
+
+/* The footer sits behind the page: the page scrolls up and away like a
+   sheet, uncovering the footer that's already waiting at the bottom of the
+   screen. Only when the whole footer fits on screen (navigation.js adds
+   .footer-reveal); otherwise it scrolls normally so none of it is cut off. */
+body > main {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+}
+
+.footer-reveal body > .site-footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 0;
+}
+
+/* Fixed (not sticky), so the footer holds still when you bounce past the
+   bottom. Room is left below the page to scroll it into view. */
+.footer-reveal body > main {
+  margin-bottom: var(--footer-space, 0px);
 }
 
 .footer-cta {

@@ -36,6 +36,22 @@
 
   toggle.addEventListener('click', () => setMenu(!menuOpen));
 
+  // The footer waits behind the page and is uncovered as you scroll to the
+  // end (styles.css), but only when it fits on screen; a taller footer
+  // scrolls normally so its top isn't hidden. On phones the top bar stays
+  // pinned (site.js, home.js), so the footer has to fit below it.
+  const footer = document.querySelector('body > .site-footer');
+  if (footer) {
+    const fit = () => {
+      const room = innerHeight - (mobile.matches ? header.offsetHeight : 0);
+      document.documentElement.classList.toggle('footer-reveal', footer.offsetHeight <= room);
+      document.documentElement.style.setProperty('--footer-space', `${footer.offsetHeight}px`);
+    };
+    new ResizeObserver(fit).observe(footer, { box: 'border-box' });
+    addEventListener('resize', fit);
+    fit();
+  }
+
   // On phones every page is listed on one screen, and Home, Courses and
   // IB Experiences are just labels over their pages (navigation.css), so
   // they don't open or take focus there.
