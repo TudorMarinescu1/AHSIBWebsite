@@ -130,17 +130,19 @@ a {
   transition: color 0.25s ease;
 }
 
-/* Marks the page you're on (the homepage's transparent header leaves this off). */
-.site-header:not(.site-header--overlay) .nav > a.is-active,
-.site-header:not(.site-header--overlay) .nav-dropdown.is-active > summary {
+/* Underlines the section you're in, including "Home" on the homepage. */
+.nav > a.is-active,
+.nav-dropdown.is-active > summary {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
 
-/* Hovering one link keeps it dark and fades the others to gray. */
-.nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > a:not(:hover, :focus-visible),
-.nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > .nav-dropdown:not(:hover, :focus-within) > summary {
+/* Pointing at a link (or opening a menu) keeps it dark and fades the others
+   to gray. Menus count while they're open, not while they have focus, so a
+   menu closed with a click or tap doesn't stay highlighted. */
+.nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > a:not(:hover, :focus-visible),
+.nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > .nav-dropdown:not([open], :has(> summary:focus-visible)) > summary {
   color: #a3adb9;
 }
 

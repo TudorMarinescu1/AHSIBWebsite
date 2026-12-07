@@ -84,4 +84,38 @@
     closeDropdowns();
     mobilePanel(null);
   });
+
+  // Desktop with a mouse or trackpad: a menu opens while you point at it, and
+  // clicking its name (Home, Courses, IB Experiences) goes to its first page.
+  // On a touchscreen, tapping the name opens and closes the menu instead, and
+  // the keyboard still opens it with Enter or Space.
+  let lastPointer = 'mouse';
+  document.addEventListener('pointerdown', event => { lastPointer = event.pointerType; }, true);
+
+  dropdowns.forEach(item => {
+    const summary = item.querySelector('summary');
+    const firstPage = item.querySelector('.nav-menu a[href]');
+    let closeTimer;
+
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || mobile.matches) return;
+      clearTimeout(closeTimer);
+      item.open = true;
+    });
+    item.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || mobile.matches) return;
+      closeTimer = setTimeout(() => { item.open = false; }, 150);
+    });
+
+    summary.addEventListener('click', event => {
+      // event.detail is 0 for Enter or Space, so the keyboard keeps toggling.
+      if (mobile.matches || lastPointer !== 'mouse' || event.detail === 0 || !firstPage) return;
+      event.preventDefault();
+      // Click the real link, so new-tab clicks and the top bar animation work.
+      firstPage.dispatchEvent(new MouseEvent('click', {
+        bubbles: true, cancelable: true, view: window,
+        metaKey: event.metaKey, ctrlKey: event.ctrlKey, shiftKey: event.shiftKey, altKey: event.altKey,
+      }));
+    });
+  });
 })();
