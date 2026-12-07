@@ -229,6 +229,109 @@ a {
   color: #a3adb9;
 }
 
+/* ---------- Dropdowns as a second row of links ----------
+   On desktop, a menu opens as a thin row of plain links under the top bar,
+   starting under the name you pointed at (navigation.js sets --menu-x),
+   instead of a floating box. The row slides
+   down and the links fade in one after another; the arrow turns to point up
+   while it's open. Phones keep the full-screen menu (navigation.css). */
+.nav-caret {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-dropdown[open] > summary .nav-caret {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+@media (min-width: 761px) {
+  /* The row spans the whole bar, so it's placed against the header. */
+  .site-header .nav .nav-dropdown {
+    position: static;
+  }
+
+  .site-header .nav .nav-dropdown::details-content {
+    content-visibility: visible;
+  }
+
+  .site-header .nav .nav-dropdown .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: flex-start;
+    gap: clamp(18px, 2.6vw, 40px);
+    min-width: 0;
+    padding: 12px var(--header-pad-x) 14px var(--menu-x, var(--header-pad-x));
+    background: rgba(255, 255, 255, 0.96);
+    border: 0;
+    border-bottom: 1px solid rgba(217, 225, 234, 0.85);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.35s;
+  }
+
+  .site-header .nav .nav-dropdown[open] .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  /* Invisible bridge from the name down to the row (height set in
+     navigation.js), so the menu stays open on the way down. */
+  .site-header .nav .nav-dropdown .nav-menu::before {
+    inset: auto 0 100% var(--menu-x, 0);
+    height: var(--menu-gap, 12px);
+  }
+
+  .site-header .nav .nav-dropdown .nav-menu a {
+    padding: 2px 0;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  }
+
+  .site-header .nav .nav-dropdown[open] .nav-menu a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-header .nav .nav-dropdown[open] .nav-menu a:nth-of-type(2) { transition-delay: 0.04s, 0.04s, 0s; }
+  .site-header .nav .nav-dropdown[open] .nav-menu a:nth-of-type(3) { transition-delay: 0.08s, 0.08s, 0s; }
+  .site-header .nav .nav-dropdown[open] .nav-menu a:nth-of-type(4) { transition-delay: 0.12s, 0.12s, 0s; }
+
+  /* Homepage: no background, just white text over the photo, the same
+     distance under the names as on other pages (--menu-top is set in
+     navigation.js, since the homepage bar is taller). */
+  .site-header--overlay .nav .nav-dropdown .nav-menu {
+    top: var(--menu-top, 100%);
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-header--overlay .nav .nav-dropdown .nav-menu a {
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-caret,
+  .site-header .nav .nav-dropdown .nav-menu,
+  .site-header .nav .nav-dropdown .nav-menu a {
+    transition: none !important;
+  }
+}
+
 /* ---------- Top bar on every page except the homepage ----------
    The bar is the thin version (.is-condensed, added by site.js). Coming from
    the homepage it starts full size and shrinks as the page opens

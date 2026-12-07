@@ -109,6 +109,30 @@
       }
     });
 
+    // Desktop menus open as a row of links under the top bar (styles.css).
+    // Start the row right under the name, but keep it from running off the
+    // right edge.
+    item.addEventListener('toggle', () => {
+      const menu = item.querySelector('.nav-menu');
+      if (!item.open || mobile.matches || !menu) return;
+      const bar = header.getBoundingClientRect();
+      const links = [...menu.querySelectorAll('a')];
+      const gap = parseFloat(getComputedStyle(menu).columnGap) || 0;
+      const width = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0) + gap * (links.length - 1);
+      const right = parseFloat(getComputedStyle(menu).paddingRight) || 0;
+      const x = Math.min(summary.getBoundingClientRect().left - bar.left, bar.width - right - width);
+      menu.style.setProperty('--menu-x', `${Math.max(0, x)}px`);
+      // The homepage bar is taller, so its row is placed the same distance
+      // under the names as on other pages (15px) instead of under the bar.
+      const nameBottom = summary.getBoundingClientRect().bottom;
+      const overlay = header.classList.contains('site-header--overlay');
+      menu.style.setProperty('--menu-top', `${nameBottom - bar.top + 15}px`);
+      // Invisible bridge from the name down to the row, so the menu stays
+      // open while the mouse travels across the gap.
+      const gapBelow = overlay ? 15 : bar.bottom - nameBottom;
+      menu.style.setProperty('--menu-gap', `${Math.max(0, gapBelow) + 12}px`);
+    });
+
     item.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || mobile.matches) return;
       clearTimeout(closeTimer);
