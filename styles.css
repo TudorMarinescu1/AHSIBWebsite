@@ -352,11 +352,15 @@ a {
    The bar is the thin version (.is-condensed, added by site.js). Coming from
    the homepage it starts full size and shrinks as the page opens
    (.header-arriving). It isn't pinned: site.js slides it up at 1/3 of the
-   scroll speed until it's out of sight. */
+   scroll speed until it's out of sight (on phones it stays at the top). */
 
+/* Sticky rather than fixed, so it moves with the page when you bounce past
+   the top. The negative margin (its own height, kept current by site.js)
+   lets the page start behind it, just as if it were fixed. */
 .site-header:not(.site-header--overlay) {
-  position: fixed;
-  inset: 0 0 auto 0;
+  position: sticky;
+  top: 0;
+  margin-bottom: calc(-1 * var(--header-live, var(--header-height)));
   transition: padding 0.3s ease, box-shadow 0.3s ease;
   will-change: transform;
 }
@@ -382,7 +386,7 @@ a {
 }
 
 /* Safety net for any page that doesn't start with a navy banner. */
-body:has(> .site-header:not(.site-header--overlay)):not(:has(> main > .page-hero:first-child)) {
+body:has(> .site-header:not(.site-header--overlay)):not(:has(> main > .page-hero:first-child)) > main {
   padding-top: var(--header-space, var(--header-height));
 }
 
