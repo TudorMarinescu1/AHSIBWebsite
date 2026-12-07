@@ -63,13 +63,20 @@
   const thumbs = [...hero.querySelectorAll('.hero-thumb')];
   const progress = hero.querySelector('.hero-progress');
   const bar = progress && progress.querySelector('span');
-  const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Photos only change by themselves when "reduce motion" is off in the
+  // device settings. Checked each time, so changing the setting applies
+  // right away.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
 
   if (progress) progress.style.setProperty('--slide-duration', `${SLIDE_SECONDS}s`);
 
   function restartTimer() {
-    if (!autoplay || !progress) return;
+    if (!progress) return;
+    if (reduceMotion.matches) {
+      progress.classList.remove('is-running');
+      return;
+    }
     progress.classList.remove('is-running');
     void progress.offsetWidth; // restart the CSS animation
     progress.classList.add('is-running');
@@ -87,7 +94,10 @@
   }
 
   thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
-  if (bar) bar.addEventListener('animationend', () => show(current + 1));
+  if (bar) bar.addEventListener('animationend', () => {
+    if (!reduceMotion.matches) show(current + 1);
+  });
+  reduceMotion.addEventListener('change', restartTimer);
 
   show(0);
 })();
@@ -115,13 +125,16 @@
   }
 
   // The bar isn't pinned: scrolling down slides it away at half the
-  // page's speed (other pages use a third; see site.js).
+  // page's speed (other pages use a third; see site.js). With "reduce
+  // motion" on, it scrolls away with the page like a normal top bar.
   const bar = document.querySelector('.site-header--overlay');
   if (bar) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let ticking = false;
     const follow = () => {
       ticking = false;
-      const shift = Math.min(window.scrollY / 2, bar.offsetHeight + 30);
+      const speed = reduceMotion.matches ? 1 : 1 / 2;
+      const shift = Math.min(window.scrollY * speed, bar.offsetHeight + 30);
       bar.style.transform = shift ? `translateY(${-shift}px)` : '';
     };
     window.addEventListener('scroll', () => {
@@ -130,6 +143,7 @@
         requestAnimationFrame(follow);
       }
     }, { passive: true });
+    reduceMotion.addEventListener('change', follow);
     follow();
   }
 })();
