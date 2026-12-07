@@ -1,0 +1,329 @@
+/* FAQ page: sticky topic index on the left, big numbered questions on the
+   right that open smoothly. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.faq [hidden] {
+  display: none !important;
+}
+
+/* Search box in the navy banner */
+.faq-search {
+  display: block;
+  max-width: 560px;
+  margin-top: 30px;
+}
+
+.faq-search input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 22px 0 50px;
+  color: #fff;
+  font: inherit;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 20px 50% / 18px no-repeat,
+    rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  outline: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-search input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.faq-search input:focus {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+}
+
+/* Layout */
+.faq {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  padding: clamp(56px, 7vw, 96px) clamp(18px, 5vw, 72px);
+}
+
+/* Topic index */
+.faq-index {
+  position: sticky;
+  top: 28px;
+  display: grid;
+  gap: 2px;
+}
+
+.faq-index-label {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.faq-index a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 0;
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.25s ease;
+}
+
+.faq-index a small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-index a.is-current {
+  font-weight: 700;
+}
+
+.faq-index a.is-current small {
+  color: var(--navy);
+}
+
+.faq-index:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) {
+  opacity: 0.45;
+}
+
+/* Groups */
+.faq-groups {
+  display: grid;
+  gap: clamp(48px, 6vw, 80px);
+}
+
+.faq-group {
+  scroll-margin-top: 24px;
+}
+
+.faq-group h2 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.faq-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* One question */
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.25s ease;
+}
+
+.faq-group h2 + .faq-item {
+  border-top: 2px solid var(--navy);
+}
+
+/* Soft highlight behind the row you're pointing at. */
+.faq-item summary {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  margin: 6px -18px;
+  padding: 20px 18px;
+  color: var(--navy);
+  border-radius: 16px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.3s ease;
+}
+
+.faq-item summary:hover {
+  background: rgba(18, 60, 105, 0.05);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* While a question is open, the closed ones step back (until you point at one). */
+.faq-groups:has(.faq-item[open]) .faq-item:not([open]) summary:not(:hover) {
+  opacity: 0.8;
+}
+
+.faq-item summary {
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.faq-num {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-q {
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* "Open" / "Close" pill that flips over */
+.faq-toggle {
+  display: grid;
+  min-width: 82px;
+  perspective: 400px;
+}
+
+.faq-toggle span {
+  grid-area: 1 / 1;
+  padding: 7px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  backface-visibility: hidden;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-toggle span:last-child {
+  color: #fff;
+  background: var(--navy);
+  transform: rotateX(180deg);
+}
+
+.faq-item[open] .faq-toggle span:first-child {
+  transform: rotateX(-180deg);
+}
+
+.faq-item[open] .faq-toggle span:last-child {
+  transform: rotateX(0deg);
+}
+
+/* Smooth open and close, in browsers that support it */
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.45s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.45s allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* The answer fades in while sliding down a little. */
+.faq-a {
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item[open] .faq-a {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+.faq-a {
+  padding: 0 44px 28px 72px;
+}
+
+.faq-a p {
+  max-width: 640px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.faq-a ul,
+.faq-a ol {
+  max-width: 640px;
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+/* Answers with more than one paragraph or list get a little space between. */
+.faq-a > * + * {
+  margin-top: 0.75em;
+}
+
+.faq-a a {
+  color: var(--navy);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content,
+  .faq-a,
+  .faq-toggle span {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .faq {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-index {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .faq-index-label {
+    display: none;
+  }
+
+  .faq-index a {
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .faq-item summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .faq-num {
+    display: none;
+  }
+
+  .faq-a {
+    padding: 0 0 24px;
+  }
+}
