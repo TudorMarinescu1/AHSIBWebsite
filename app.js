@@ -260,6 +260,23 @@ function selectedIbCourses() {
   return [...selectedIds()].map(getCourse).filter(Boolean);
 }
 
+// Course groups the reader has shrunk, kept while switching filters.
+const collapsedGroups = new Set();
+
+if (courseGrid) {
+  courseGrid.addEventListener("click", (event) => {
+    const toggle = event.target.closest(".group-toggle");
+    if (!toggle) return;
+    const group = toggle.closest(".course-group");
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    group.classList.toggle("is-collapsed", !open);
+    group.querySelector(".course-group-body").inert = !open;
+    if (open) collapsedGroups.delete(group.dataset.group);
+    else collapsedGroups.add(group.dataset.group);
+  });
+}
+
 function renderCatalog(filter = "all") {
   if (!courseGrid) return;
 
@@ -296,14 +313,21 @@ function renderCatalog(filter = "all") {
         return subjectName(a).localeCompare(subjectName(b)) || a.level.localeCompare(b.level);
       });
 
+      const open = !collapsedGroups.has(groupName);
+      const bodyId = `group-${groupName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       return `
-        <section class="course-group">
+        <section class="course-group${open ? "" : " is-collapsed"}" data-group="${groupName}">
           <div class="course-group-heading">
-            <p class="eyebrow">${groupName === "Core" ? "IB Core" : groupName.split(":")[0]}</p>
-            <h2>${groupName}</h2>
+            <div>
+              <p class="eyebrow">${groupName === "Core" ? "IB Core" : groupName.split(":")[0]}</p>
+              <h2><button class="group-toggle" type="button" aria-expanded="${open}" aria-controls="${bodyId}">${groupName}</button></h2>
+            </div>
+            <span class="expand-arrow" aria-hidden="true"></span>
           </div>
-          <div class="course-stack">
-            ${groupCourses.map(courseCard).join("")}
+          <div class="course-group-body" id="${bodyId}"${open ? "" : " inert"}>
+            <div class="course-stack">
+              ${groupCourses.map(courseCard).join("")}
+            </div>
           </div>
         </section>
       `;

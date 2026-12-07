@@ -104,11 +104,20 @@
 /* Groups */
 .faq-groups {
   display: grid;
-  gap: clamp(48px, 6vw, 80px);
 }
 
 .faq-group {
   scroll-margin-top: 24px;
+  transition: margin-top 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Space between topics, but only a little under a shrunk one. */
+.faq-group:not([hidden]) ~ .faq-group {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.faq-group.is-collapsed:not([hidden]) + .faq-group {
+  margin-top: 20px;
 }
 
 .faq-group h2 {
@@ -132,8 +141,83 @@
   transition: opacity 0.25s ease;
 }
 
-.faq-group h2 + .faq-item {
-  border-top: 2px solid var(--navy);
+/* Topic name with its expand / shrink arrow. The navy line under it stays
+   while the topic is shrunk. */
+.faq-group h2 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.faq-topic-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.faq-topic-toggle:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.expand-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  color: var(--navy);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.expand-arrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(2px) rotate(-135deg);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-topic-toggle:hover .expand-arrow {
+  border-color: var(--navy);
+  background: rgba(18, 60, 105, 0.05);
+}
+
+.faq-group.is-collapsed .expand-arrow::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.faq-topic-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Room on the sides for each question's hover highlight. */
+.faq-topic-body > div {
+  min-height: 0;
+  margin: 0 -18px;
+  padding: 0 18px;
+  overflow: hidden;
+}
+
+.faq-group.is-collapsed .faq-topic-body {
+  grid-template-rows: 0fr;
 }
 
 /* Soft highlight behind the row you're pointing at. */
