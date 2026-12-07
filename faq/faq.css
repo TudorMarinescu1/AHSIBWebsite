@@ -166,7 +166,7 @@
 
 /* While a question is open, the closed ones step back (until you point at one). */
 .faq-groups:has(.faq-item[open]) .faq-item:not([open]) summary:not(:hover) {
-  opacity: 0.45;
+  opacity: 0.8;
 }
 
 .faq-item summary {

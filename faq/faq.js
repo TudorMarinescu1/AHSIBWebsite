@@ -26,9 +26,10 @@
       try { url = new URL(url.searchParams.get('q')); } catch (error) { return null; }
     }
     if (!/^(https?|mailto):$/.test(url.protocol)) return null;
-    if (url.href.startsWith(SITE)) {
-      const page = url.pathname.slice(new URL(SITE).pathname.length).replace(/index\.html$/, '');
-      return { href: `../${page}${page && !page.endsWith('/') ? '/' : ''}${page ? 'index.html' : 'home/index.html'}${url.hash}`, external: false };
+    const site = new URL(SITE);
+    if (url.origin === site.origin && url.pathname.startsWith(site.pathname)) {
+      const page = url.pathname.slice(site.pathname.length) || 'home/index.html';
+      return { href: `../${page}${url.search}${url.hash}`, external: false };
     }
     return { href: url.href, external: url.protocol !== 'mailto:' };
   }
@@ -137,6 +138,13 @@
       const group = document.createElement('section');
       group.className = 'faq-group';
       group.id = id;
+      // Preserve the old topic address in saved links and bookmarks.
+      if (id === 'exams-and-scores') {
+        const alias = document.createElement('span');
+        alias.id = 'exams';
+        alias.setAttribute('aria-hidden', 'true');
+        group.append(alias);
+      }
       const heading = document.createElement('h2');
       heading.textContent = topic.name;
       group.append(heading);
