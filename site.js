@@ -58,6 +58,12 @@
   document.addEventListener('click', noteGoingHome);
   document.addEventListener('auxclick', noteGoingHome);
 
+  // The bar's live height, so styles.css can let the page start behind it
+  // while it stays attached to the page (and bounces with it).
+  new ResizeObserver(() => {
+    root.style.setProperty('--header-live', `${header.offsetHeight}px`);
+  }).observe(header, { box: 'border-box' });
+
   const sizes = measure();
 
   if (cameFromHome()) {
