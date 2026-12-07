@@ -98,6 +98,34 @@
   let lastPointer = 'mouse';
   document.addEventListener('pointerdown', event => { lastPointer = event.pointerType; }, true);
 
+  // Place an open menu's row of links: starting right under its name (but
+  // not running off the right edge), and on the homepage the same distance
+  // under the names as on other pages, since that bar is taller.
+  function placeRow(item) {
+    const menu = item.querySelector('.nav-menu');
+    const summary = item.querySelector('summary');
+    if (!item.open || mobile.matches || !menu) return;
+    const bar = header.getBoundingClientRect();
+    const links = [...menu.querySelectorAll('a')];
+    const gap = parseFloat(getComputedStyle(menu).columnGap) || 0;
+    const width = links.reduce((sum, a) => sum + a.getBoundingClientRect().width, 0) + gap * (links.length - 1);
+    const right = parseFloat(getComputedStyle(menu).paddingRight) || 0;
+    const x = Math.min(summary.getBoundingClientRect().left - bar.left, bar.width - right - width);
+    menu.style.setProperty('--menu-x', `${Math.max(0, x)}px`);
+    const nameBottom = summary.getBoundingClientRect().bottom;
+    const overlay = header.classList.contains('site-header--overlay');
+    menu.style.setProperty('--menu-top', `${nameBottom - bar.top + 15}px`);
+    // Invisible bridge from the name down to the row, so the menu stays
+    // open while the mouse travels across the gap.
+    const gapBelow = overlay ? 15 : bar.bottom - nameBottom;
+    menu.style.setProperty('--menu-gap', `${Math.max(0, gapBelow) + 12}px`);
+  }
+
+  // The top bar changes size as you move between the homepage and the other
+  // pages (it grows or shrinks for a moment). Keep any open row in place
+  // while that happens, instead of leaving it where the bar was.
+  new ResizeObserver(() => dropdowns.forEach(placeRow)).observe(header);
+
   dropdowns.forEach(item => {
     const summary = item.querySelector('summary');
     const firstPage = item.querySelector('.nav-menu a[href]');
@@ -108,6 +136,9 @@
         item.open = true;
       }
     });
+
+    // Desktop menus open as a row of links under the top bar (styles.css).
+    item.addEventListener('toggle', () => placeRow(item));
 
     item.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || mobile.matches) return;
