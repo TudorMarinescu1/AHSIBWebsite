@@ -127,15 +127,19 @@
   // The bar isn't pinned: scrolling down slides it away at half the
   // page's speed (other pages use a third; see site.js). With "reduce
   // motion" on, it scrolls away with the page like a normal top bar.
+  // On phones and narrow windows it stays pinned at the top, and turns
+  // navy once the page moves so its white text stays readable.
   const bar = document.querySelector('.site-header--overlay');
   if (bar) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = window.matchMedia('(max-width: 760px)');
     let ticking = false;
     const follow = () => {
       ticking = false;
       const speed = reduceMotion.matches ? 1 : 1 / 2;
-      const shift = Math.min(window.scrollY * speed, bar.offsetHeight + 30);
+      const shift = narrow.matches ? 0 : Math.min(window.scrollY * speed, bar.offsetHeight + 30);
       bar.style.transform = shift ? `translateY(${-shift}px)` : '';
+      bar.classList.toggle('is-scrolled', narrow.matches && window.scrollY > 8);
     };
     window.addEventListener('scroll', () => {
       if (!ticking) {
@@ -144,6 +148,7 @@
       }
     }, { passive: true });
     reduceMotion.addEventListener('change', follow);
+    narrow.addEventListener('change', follow);
     follow();
   }
 })();
