@@ -609,5 +609,13 @@ const printPlanButton = document.querySelector("#printPlan");
 if (printPlanButton) printPlanButton.addEventListener("click", () => window.print());
 
 renderCatalog();
+
+// Open the catalog with a filter already selected, e.g. courses/index.html?level=hl
+// (used by the HL and SL cards on the homepage).
+const requestedLevel = new URLSearchParams(window.location.search).get("level");
+if (requestedLevel) {
+  const levelButton = document.querySelector(`[data-filter="${CSS.escape(requestedLevel.toLowerCase())}"]`);
+  if (levelButton) levelButton.click();
+}
 renderBank();
 renderSchedule();

@@ -18,6 +18,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* No rubber-band bounce: scrolling stops dead at the top of the page and
+     at the bottom of the footer. */
+  overscroll-behavior: none;
+}
+
+body {
+  overscroll-behavior: none;
 }
 
 body {
@@ -38,6 +45,8 @@ a {
    the logo and links sit in exactly the same place on every page. */
 
 :root {
+  --pill-height: 46px;
+  --pill-padding: 10px 22px;
   --header-pad-y: clamp(16px, 2.2vw, 28px);
   --header-pad-x: clamp(18px, 4vw, 56px);
   --header-height: calc(var(--header-pad-y) * 2 + 63px);
@@ -150,6 +159,29 @@ a {
   display: none;
 }
 
+.nav-dropdown summary {
+  gap: 6px;
+}
+
+/* "Home" in its dropdown is a real link: click it to go home, hover (or tap
+   the arrow) to see the menu. It takes its color from the menu label so the
+   hover fade still works. */
+.nav .nav-dropdown summary > .nav-summary-link {
+  padding: 0;
+  color: inherit;
+  text-decoration: inherit;
+  text-shadow: inherit;
+}
+
+.nav-caret {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.7;
+  transform: translateY(-2px) rotate(45deg);
+}
+
 /* Closed <details> hide their contents by default, which stopped the menu
    from opening on hover. Let the display rules below decide instead. */
 .nav-dropdown::details-content {
@@ -195,15 +227,30 @@ a {
   color: #a3adb9;
 }
 
-/* ---------- Top bar shrinks as you scroll (every page except the homepage) ----------
-   The bar is pinned to the top, and the page keeps room for its full height,
-   so the content never jumps while the bar gets thinner. site.js measures the
-   bar and adds .is-condensed once you scroll down. */
+/* ---------- Top bar on every page except the homepage ----------
+   The bar is the thin version (.is-condensed, added by site.js). Coming from
+   the homepage it starts full size and shrinks as the page opens
+   (.header-arriving). It isn't pinned: site.js slides it up at 1/3 of the
+   scroll speed until it's out of sight. */
 
 .site-header:not(.site-header--overlay) {
   position: fixed;
   inset: 0 0 auto 0;
   transition: padding 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* The shrink after arriving from the homepage: slower, and the page below
+   moves up with the bar. */
+.header-arriving .site-header,
+.header-arriving .site-header * {
+  transition-duration: 0.6s !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.header-arriving .site-header ~ main > .page-hero:first-child,
+.header-arriving body {
+  transition: padding-top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* The navy banner at the top of each page reaches up behind the bar, so
@@ -219,7 +266,7 @@ body:has(> .site-header:not(.site-header--overlay)):not(:has(> main > .page-hero
 }
 
 html:has(.site-header:not(.site-header--overlay)) {
-  scroll-padding-top: calc(var(--header-condensed-space, 70px) + 16px);
+  scroll-padding-top: 24px;
 }
 
 .site-header:not(.site-header--overlay) .brand-seal,
@@ -314,13 +361,14 @@ h3 {
 
 .button {
   display: inline-flex;
-  min-height: 42px;
+  min-height: var(--pill-height);
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
+  padding: var(--pill-padding);
   border: 1px solid transparent;
-  border-radius: 6px;
-  font-weight: 900;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
@@ -394,10 +442,19 @@ h3 {
   text-decoration: none;
 }
 
+/* Hovering a card outlines it in navy and fades the other cards in its group. */
+.feature-list a {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
 .feature-list a:hover,
 .feature-list a:focus-visible {
-  border-color: #9fbedc;
-  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+}
+
+.feature-list:has(> a:hover, > a:focus-visible) > a:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .band {
@@ -426,17 +483,194 @@ h3 {
   font-size: clamp(1.55rem, 2.55vw, 2.35rem);
 }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 24px clamp(18px, 5vw, 72px);
+/* ---------- Site footer (every page) ----------
+   One ending for the whole site: two ways to get in touch (the IB coordinator
+   and the IB Student Board), then the school, its address and a
+   back-to-top link. */
+
+.site-footer {
+  padding: clamp(64px, 9vw, 120px) var(--header-pad-x) 28px;
   color: #fff;
-  background: #101820;
+  background: #0b1f36;
 }
 
-footer p {
+.footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.footer-kicker {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer-cta h2 {
+  max-width: 13ch;
   margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-contact {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  min-width: 240px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-contact-role {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.site-footer .footer-contact-name {
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.footer-button {
+  display: inline-flex;
+  min-height: var(--pill-height);
+  align-items: center;
+  justify-content: center;
+  padding: var(--pill-padding);
+  color: #0b1f36;
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-button:hover,
+.footer-button:focus-visible {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.footer-button--outline {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-button--outline:hover,
+.footer-button--outline:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-brand .brand-seal {
+  width: 48px;
+  height: 48px;
+}
+
+.footer-brand .brand-logo {
+  width: 45px;
+}
+
+.footer-brand strong,
+.footer-brand span:not(.brand-seal) {
+  display: block;
+}
+
+.footer-brand strong {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.footer-brand span:not(.brand-seal) {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+}
+
+.footer-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.footer-address,
+.footer-site,
+.footer-top {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-address:hover,
+.footer-address:focus-visible,
+.footer-site:hover,
+.footer-site:focus-visible,
+.footer-top:hover,
+.footer-top:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-brand:hover,
+.footer-brand:focus-visible {
+  opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+  .footer-contacts,
+  .footer-contact {
+    width: 100%;
+  }
+
+  .footer-button {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 1050px)  {
@@ -530,4 +764,41 @@ body {
 footer {
     display: none;
 }
+}
+
+/* ---------- Links that open in a new tab ----------
+   A small "box with an arrow" icon: after the text on buttons and inline
+   links, and in the top-right corner of cards (where the whole card is the
+   link). Screen readers hear "opens in a new tab" instead. */
+
+a[target="_blank"]::after {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-left: 0.4em;
+  background: currentColor;
+  vertical-align: -0.05em;
+  content: "";
+  content: "" / " (opens in a new tab)";
+  -webkit-mask: var(--new-tab-icon) center / contain no-repeat;
+  mask: var(--new-tab-icon) center / contain no-repeat;
+}
+
+/* Cards: pin the icon to the top-right corner. */
+a[target="_blank"]:has(h3) {
+  position: relative;
+}
+
+a[target="_blank"]:has(h3)::after {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  color: var(--muted);
+}
+
+:root {
+  --new-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
 }

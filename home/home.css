@@ -52,6 +52,19 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
+/* Coming back from another page, the bar starts thin (like on that page)
+   and grows back, so the links drop down into place. */
+.site-header--overlay.is-condensed {
+  box-shadow: none;
+}
+
+.header-returning .site-header--overlay,
+.header-returning .site-header--overlay .brand-seal,
+.header-returning .site-header--overlay .brand-logo,
+.header-returning .site-header--overlay .nav {
+  transition: padding 0.6s cubic-bezier(0.16, 1, 0.3, 1), width 0.6s cubic-bezier(0.16, 1, 0.3, 1), height 0.6s cubic-bezier(0.16, 1, 0.3, 1), gap 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* ---------- Full-screen hero ---------- */
 
 .hero {
@@ -257,8 +270,8 @@
 }
 
 .hero .button {
-  min-height: 46px;
-  padding: 10px 22px;
+  min-height: var(--pill-height);
+  padding: var(--pill-padding);
   border-radius: 999px;
   font-weight: 600;
   text-shadow: none;
@@ -300,10 +313,19 @@
   text-decoration: none;
 }
 
+.portal {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
 .portal:hover,
 .portal:focus-visible {
-  border-color: #9fbedc;
-  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+}
+
+/* Fade the other cards while one is hovered. */
+.portal-grid:has(> .portal:hover, > .portal:focus-visible) > .portal:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .portal span {
@@ -313,8 +335,21 @@
   font-weight: 950;
 }
 
-.level-grid article {
-  border-top: 6px solid var(--gold);
+.level-card {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+/* Same hover as the other homepage cards: navy outline, and the other cards fade. */
+.level-card:hover,
+.level-card:focus-visible {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+}
+
+.level-grid:has(> .level-card:hover, > .level-card:focus-visible) > .level-card:not(:hover, :focus-visible) {
+  opacity: 0.45;
 }
 
 .level-grid span {
@@ -361,7 +396,7 @@
   font-size: 1rem;
 }
 
-.level-grid article,
+.level-card,
 .portal {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -376,14 +411,18 @@
   gap: 16px;
 }
 
-.level-grid article,
+/* Three cards, so three columns (four left an empty gap on wide screens). */
+.level-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.level-card,
 .portal {
   padding: 22px;
 }
 
 @media (max-width: 1050px)  {
-.portal-grid,
-.level-grid {
+.portal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 }

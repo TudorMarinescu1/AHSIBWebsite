@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // GitHub Pages shows this file for any address that doesn't exist, so
+      // relative links would break. Point them at the site's root instead:
+      // "/AHSIBWebsite/" on github.io, "/" anywhere else (like localhost).
+      (function () {
+        var repo = location.pathname.split("/")[1];
+        var root = location.hostname.endsWith("github.io") && repo ? "/" + repo + "/" : "/";
+        document.write('<base href="' + root + '">');
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <title>Page not found | Agoura High School IB Program</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
+    <link rel="stylesheet" href="styles.css?v=nav-13">
+    <style>
+      /* Its own look: a light "class schedule" page with one empty period,
+         instead of the homepage's full-bleed navy. */
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+        min-height: 100svh;
+        color: var(--navy);
+        background:
+          linear-gradient(rgba(11, 31, 54, 0.045) 1px, transparent 1px) 0 0 / 100% 34px,
+          #f6f4ef;
+      }
+
+      .not-found-top {
+        padding: var(--header-pad-y) var(--header-pad-x);
+      }
+
+      .not-found-home {
+        transition: opacity 0.25s ease;
+      }
+
+      .not-found-home:hover,
+      .not-found-home:focus-visible {
+        opacity: 0.7;
+      }
+
+      .not-found {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+        gap: clamp(36px, 6vw, 96px);
+        align-items: center;
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px var(--header-pad-x) clamp(48px, 8vw, 96px);
+      }
+
+      .not-found-kicker {
+        margin: 0 0 18px;
+        color: #8a6d1f;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .not-found h1 {
+        max-width: 12ch;
+        margin: 0 0 22px;
+        font-size: clamp(2.6rem, 6vw, 5rem);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+
+      .not-found-text {
+        max-width: 440px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+      }
+
+      /* The schedule card */
+      .schedule {
+        margin: 0;
+        padding: 26px 28px 20px;
+        background: #fff;
+        border: 1px solid rgba(11, 31, 54, 0.1);
+        border-radius: 22px;
+        box-shadow: 0 24px 60px rgba(11, 31, 54, 0.1);
+        transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(var(--base-tilt, 1.2deg));
+      }
+
+      .schedule-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 0 0 14px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--navy);
+        font-weight: 600;
+      }
+
+      .schedule-head span {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      .schedule ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .schedule li {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 11px 0;
+        border-bottom: 1px solid rgba(11, 31, 54, 0.08);
+        font-size: 0.98rem;
+      }
+
+      .schedule li:last-child {
+        border-bottom: 0;
+      }
+
+      .schedule .period {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      /* The missing class */
+      .schedule .is-missing {
+        padding: 8px 0;
+      }
+
+      .schedule .is-missing .slot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        color: var(--navy);
+        border: 2px dashed rgba(11, 31, 54, 0.35);
+        border-radius: 12px;
+        font-weight: 600;
+      }
+
+      .schedule .is-missing .slot b {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+
+
+      /* Each class is secretly a link: pointing at it rolls the class name
+         up and the page name in from below. */
+      .period-link {
+        display: block;
+        margin: -6px -10px;
+        padding: 6px 10px;
+        color: var(--navy);
+        text-decoration: none;
+        border-radius: 10px;
+        transition: background-color 0.3s ease;
+      }
+
+      .period-link.is-page {
+        background: rgba(18, 60, 105, 0.06);
+      }
+
+      .period-link:focus-visible {
+        outline: 2px solid var(--navy);
+        outline-offset: 2px;
+      }
+
+      .roll {
+        display: grid;
+        overflow: hidden;
+      }
+
+      .roll > span {
+        grid-area: 1 / 1;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      }
+
+      .roll-page {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        transform: translateY(110%);
+        opacity: 0;
+      }
+
+      .roll-arrow {
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .is-page .roll-class {
+        transform: translateY(-110%);
+        opacity: 0;
+      }
+
+      .is-page .roll-page {
+        transform: none;
+        opacity: 1;
+      }
+
+      .is-page .roll-arrow {
+        transform: translateX(-4px);
+      }
+
+      /* Phones and tablets can't hover, so show the page names outright. */
+      @media (hover: none) {
+        .roll-class { display: none; }
+        .roll-page { transform: none; opacity: 1; }
+      }
+
+      /* The card leans toward the pointer. */
+      .schedule {
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+        will-change: transform;
+      }
+
+      .schedule.is-tilting {
+        transition-duration: 0.25s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .roll > span,
+        .schedule {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .not-found {
+          grid-template-columns: 1fr;
+        }
+
+        .schedule {
+          --base-tilt: 0deg;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="not-found-top">
+      <a class="brand not-found-home" href="home/index.html" aria-label="Back to the Agoura High School IB homepage">
+        <span class="brand-seal"><img class="brand-logo" src="assets/ib-world-school-logo.png" alt="" width="494" height="485"></span>
+        <span><strong>Agoura High School</strong><small>International Baccalaureate</small></span>
+      </a>
+    </div>
+
+    <main class="not-found">
+      <div>
+        <p class="not-found-kicker">Error 404 &middot; Page not found</p>
+        <h1>This page isn&rsquo;t on the schedule.</h1>
+        <p class="not-found-text">
+          The link might have a typo, or the page may have moved.
+          Point at a class to find your way back, or click the logo to go home.
+        </p>
+      </div>
+
+      <figure class="schedule">
+        <p class="schedule-head">Your schedule <span>Junior year</span></p>
+        <ol>
+          <li><span class="period">Period 1</span><a class="period-link" href="home/index.html" aria-label="Homepage"><span class="roll"><span class="roll-class" aria-hidden="true">IB English Literature HL</span><span class="roll-page" aria-hidden="true">Homepage<span class="roll-arrow">&rarr;</span></span></span></a></li>
+          <li><span class="period">Period 2</span><a class="period-link" href="diploma/index.html" aria-label="Diploma"><span class="roll"><span class="roll-class" aria-hidden="true">IB History HL</span><span class="roll-page" aria-hidden="true">Diploma<span class="roll-arrow">&rarr;</span></span></span></a></li>
+          <li><span class="period">Period 3</span><a class="period-link" href="courses/index.html" aria-label="Course Catalog"><span class="roll"><span class="roll-class" aria-hidden="true">IB Spanish SL</span><span class="roll-page" aria-hidden="true">Course Catalog<span class="roll-arrow">&rarr;</span></span></span></a></li>
+          <li class="is-missing"><span class="period">Period 4</span><span class="slot">Page not found <b>404</b></span></li>
+          <li><span class="period">Period 5</span><a class="period-link" href="planner/index.html" aria-label="Schedule Builder"><span class="roll"><span class="roll-class" aria-hidden="true">IB Math Analysis and Approaches SL</span><span class="roll-page" aria-hidden="true">Schedule Builder<span class="roll-arrow">&rarr;</span></span></span></a></li>
+          <li><span class="period">Period 6</span><a class="period-link" href="exams/index.html" aria-label="Exams"><span class="roll"><span class="roll-class" aria-hidden="true">Theory of Knowledge</span><span class="roll-page" aria-hidden="true">Exams<span class="roll-arrow">&rarr;</span></span></span></a></li>
+        </ol>
+      </figure>
+    </main>
+
+    <script>
+      (function () {
+        // Every IB class a junior could have, by subject group, so a swapped-in
+        // class never doubles up a subject already on the schedule.
+        var classes = [
+          ["IB English Literature HL", "g1"], ["IB English Literature SL", "g1"],
+          ["IB Spanish HL", "g2"], ["IB Spanish SL", "g2"], ["IB Chinese Ab Initio", "g2"],
+          ["IB History HL", "g3"], ["IB Psychology SL", "g3"],
+          ["IB Environmental Systems and Societies SL", "g4"],
+          ["IB Sport Exercise and Health Science HL", "g4"], ["IB Sport Exercise and Health Science SL", "g4"],
+          ["IB Math Analysis and Approaches SL", "g5"], ["IB Math Applications and Interpretation SL", "g5"],
+          ["IB Film HL", "g6"], ["IB Film SL", "g6"], ["IB Music HL", "g6"],
+          ["Theory of Knowledge", "core"]
+        ];
+        var groupOf = {};
+        classes.forEach(function (c) { groupOf[c[0]] = c[1]; });
+
+        var links = Array.prototype.slice.call(document.querySelectorAll(".period-link"));
+
+        function nameOf(link) { return link.querySelector(".roll-class").textContent; }
+
+        function newClassFor(link) {
+          var current = nameOf(link);
+          var taken = {};
+          links.forEach(function (other) {
+            if (other !== link) taken[groupOf[nameOf(other)]] = true;
+          });
+          var options = classes.filter(function (c) { return !taken[c[1]] && c[0] !== current; });
+          return options.length ? options[Math.floor(Math.random() * options.length)][0] : current;
+        }
+
+        links.forEach(function (link) {
+          function show() { link.classList.add("is-page"); }
+          function hide() {
+            if (!link.classList.contains("is-page")) return;
+            // The class name is out of sight right now, so swap it before it rolls back in.
+            link.querySelector(".roll-class").textContent = newClassFor(link);
+            link.classList.remove("is-page");
+          }
+          link.addEventListener("pointerenter", show);
+          link.addEventListener("pointerleave", hide);
+          link.addEventListener("focus", show);
+          link.addEventListener("blur", hide);
+        });
+
+        // Tilt the card a little toward wherever the pointer is.
+        var card = document.querySelector(".schedule");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        card.addEventListener("pointermove", function (event) {
+          if (event.pointerType !== "mouse") return;
+          var box = card.getBoundingClientRect();
+          var x = (event.clientX - box.left) / box.width - 0.5;
+          var y = (event.clientY - box.top) / box.height - 0.5;
+          card.classList.add("is-tilting");
+          card.style.setProperty("--tilt-x", (-y * 7).toFixed(2) + "deg");
+          card.style.setProperty("--tilt-y", (x * 9).toFixed(2) + "deg");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.classList.remove("is-tilting");
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        });
+      })();
+    </script>
+  </body>
+</html>

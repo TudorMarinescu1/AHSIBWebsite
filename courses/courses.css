@@ -6,13 +6,14 @@
 }
 
 .chip {
-  min-height: 36px;
-  padding: 8px 12px;
+  min-height: var(--pill-height);
+  padding: var(--pill-padding);
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
   color: var(--ink);
-  font-weight: 850;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 

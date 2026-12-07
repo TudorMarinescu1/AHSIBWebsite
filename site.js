@@ -1,37 +1,105 @@
-/* Shared by every page except the homepage: the top bar is full height at the
-   top of the page and gets thinner once you scroll down. */
+/* Shared by every page except the homepage.
+   - The top bar is the thin version. Coming straight from the homepage, it
+     starts at the homepage's full size and shrinks as the page opens.
+   - The bar isn't pinned: scrolling down slides it away at 1/3 the speed of
+     the page, so the page scrolls up underneath it until it's gone. */
 (() => {
   const header = document.querySelector('.site-header:not(.site-header--overlay)');
   if (!header) return;
 
   const root = document.documentElement;
-  const SHRINK_AFTER = 24; // pixels scrolled before the bar gets thinner
+  const PARALLAX = 1 / 3; // the bar moves at a third of the scroll speed
+  const SHRINK_DELAY = 180; // ms the full-size bar shows before shrinking
 
-  // Measure the bar at full height and when thin, without animating, so the
-  // page can reserve exactly the full-height space (nothing jumps on scroll)
-  // and sticky things can sit just below the thin bar.
+  // Set by the homepage when you click a link on it (see home.js). Links
+  // there open new tabs without a referrer, so this note is how we know.
+  function cameFromHome() {
+    let stamp = 0;
+    try {
+      stamp = Number(localStorage.getItem('ahs-left-home')) || 0;
+      localStorage.removeItem('ahs-left-home');
+    } catch (error) { /* storage blocked: fall back to the referrer */ }
+    if (Date.now() - stamp < 10000) return true;
+    return /\/home\/(index\.html)?$|\/AHSIBWebsite\/?$/.test(document.referrer.split(/[?#]/)[0]);
+  }
+
+  // Measure the bar at full size and thin, without animating.
   function measure() {
     const wasCondensed = header.classList.contains('is-condensed');
     header.classList.add('no-transition');
 
     header.classList.remove('is-condensed');
-    root.style.setProperty('--header-space', `${header.offsetHeight}px`);
-
+    const full = header.offsetHeight;
     header.classList.add('is-condensed');
-    root.style.setProperty('--header-condensed-space', `${header.offsetHeight}px`);
+    const thin = header.offsetHeight;
 
     header.classList.toggle('is-condensed', wasCondensed);
-    void header.offsetHeight; // apply the restored size before animations return
+    void header.offsetHeight;
+    header.classList.remove('no-transition');
+
+    root.style.setProperty('--header-full-space', `${full}px`);
+    root.style.setProperty('--header-condensed-space', `${thin}px`);
+    return { full, thin };
+  }
+
+  // Room reserved at the top of the page always matches the bar's size.
+  function reserve(px) {
+    root.style.setProperty('--header-space', `${px}px`);
+  }
+
+  // Clicking a link to the homepage: leave a note so the homepage starts
+  // with the thin bar and grows it back (see home/index.html).
+  function noteGoingHome(event) {
+    const link = event.target.closest('a[href]');
+    if (!link || link.origin !== location.origin || !/\/home\/(index\.html)?$/.test(link.pathname)) return;
+    try { localStorage.setItem('ahs-left-page', String(Date.now())); } catch (error) { /* storage blocked */ }
+  }
+  document.addEventListener('click', noteGoingHome);
+  document.addEventListener('auxclick', noteGoingHome);
+
+  const sizes = measure();
+
+  if (cameFromHome()) {
+    // Start big (like the homepage), then shrink with the page following.
+    reserve(sizes.full);
+    root.classList.add('header-arriving');
+    setTimeout(() => {
+      header.classList.add('is-condensed');
+      reserve(sizes.thin);
+      setTimeout(() => root.classList.remove('header-arriving'), 700);
+    }, SHRINK_DELAY);
+  } else {
+    header.classList.add('no-transition');
+    header.classList.add('is-condensed');
+    reserve(sizes.thin);
+    void header.offsetHeight;
     header.classList.remove('no-transition');
   }
 
-  function update() {
-    header.classList.toggle('is-condensed', window.scrollY > SHRINK_AFTER);
+  // Slide the bar away at a third of the scroll speed.
+  let ticking = false;
+  function follow() {
+    ticking = false;
+    const limit = header.offsetHeight + 30; // a bit extra so the shadow clears too
+    const shift = Math.min(window.scrollY * PARALLAX, limit);
+    header.style.transform = shift ? `translateY(${-shift}px)` : '';
   }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(follow);
+    }
+  }, { passive: true });
+  follow();
 
-  measure();
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', measure);
-  if (document.fonts) document.fonts.ready.then(measure);
+  window.addEventListener('resize', () => {
+    const s = measure();
+    if (!root.classList.contains('header-arriving')) reserve(s.thin);
+  });
+  if (document.fonts) {
+    document.fonts.ready.then(() => {
+      const s = measure();
+      if (!root.classList.contains('header-arriving')) reserve(s.thin);
+    });
+  }
 })();
