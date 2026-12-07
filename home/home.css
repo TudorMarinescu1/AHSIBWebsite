@@ -1,10 +1,14 @@
 /* ---------- Transparent header over the hero photo ----------
    Sizes and spacing come from the shared header in styles.css, so the logo
-   and links line up with every other page. This only changes colors. */
+   and links line up with every other page. This changes colors, and lets
+   the bar scroll away slowly (see home.js). */
 
 .site-header--overlay {
-  position: absolute;
+  /* Fixed, but home.js slides it up at half the scroll speed (other
+     pages use a third). */
+  position: fixed;
   inset: 0 0 auto 0;
+  will-change: transform;
   color: #fff;
   background: transparent;
   border-bottom: 0;
@@ -30,9 +34,10 @@
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
 }
 
-/* Hovering one link keeps it white and fades the others to gray. */
-.site-header--overlay .nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > a:not(:hover, :focus-visible),
-.site-header--overlay .nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > .nav-dropdown:not(:hover, :focus-within) > summary {
+/* Pointing at a link (or opening a menu) keeps it white and fades the others
+   to gray. See styles.css. */
+.site-header--overlay .nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > a:not(:hover, :focus-visible),
+.site-header--overlay .nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > .nav-dropdown:not([open], :has(> summary:focus-visible)) > summary {
   color: rgba(255, 255, 255, 0.45);
 }
 

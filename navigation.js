@@ -9,6 +9,7 @@
   const background = [...document.body.children].filter(el => el.matches('main, footer'));
   const brand = header.querySelector('.brand');
   let menuOpen = false;
+  let restoringDropdownFocus = false;
 
   function closeDropdowns(except) {
     dropdowns.forEach(item => { if (item !== except) item.open = false; });
@@ -70,7 +71,12 @@
         mobilePanel(null);
         active.querySelector('summary').focus();
       } else if (mobile.matches && menuOpen) setMenu(false);
-      else if (active) { active.open = false; active.querySelector('summary').focus(); }
+      else if (active) {
+        active.open = false;
+        restoringDropdownFocus = true;
+        active.querySelector('summary').focus();
+        restoringDropdownFocus = false;
+      }
     }
     if (event.key === 'Tab' && mobile.matches && menuOpen) {
       const focusable = [toggle, ...nav.querySelectorAll('summary, a, button')].filter(el => el.getClientRects().length);
@@ -83,5 +89,47 @@
     if (!mobile.matches && menuOpen) setMenu(false, false);
     closeDropdowns();
     mobilePanel(null);
+  });
+
+  // Desktop with a mouse or trackpad: a menu opens while you point at it, and
+  // clicking its name (Home, Courses, IB Experiences) goes to its first page.
+  // On a touchscreen, tapping the name opens and closes the menu instead, and
+  // keyboard focus opens the dropdown on desktop.
+  let lastPointer = 'mouse';
+  document.addEventListener('pointerdown', event => { lastPointer = event.pointerType; }, true);
+
+  dropdowns.forEach(item => {
+    const summary = item.querySelector('summary');
+    const firstPage = item.querySelector('.nav-menu a[href]');
+    let closeTimer;
+
+    summary.addEventListener('focus', () => {
+      if (!mobile.matches && !restoringDropdownFocus && summary.matches(':focus-visible')) {
+        item.open = true;
+      }
+    });
+
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || mobile.matches) return;
+      clearTimeout(closeTimer);
+      item.open = true;
+    });
+    item.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || mobile.matches) return;
+      closeTimer = setTimeout(() => {
+        if (!item.contains(document.activeElement)) item.open = false;
+      }, 150);
+    });
+
+    summary.addEventListener('click', event => {
+      // event.detail is 0 for Enter or Space, so the keyboard keeps toggling.
+      if (mobile.matches || lastPointer !== 'mouse' || event.detail === 0 || !firstPage) return;
+      event.preventDefault();
+      // Click the real link, so new-tab clicks and the top bar animation work.
+      firstPage.dispatchEvent(new MouseEvent('click', {
+        bubbles: true, cancelable: true, view: window,
+        metaKey: event.metaKey, ctrlKey: event.ctrlKey, shiftKey: event.shiftKey, altKey: event.altKey,
+      }));
+    });
   });
 })();

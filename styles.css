@@ -130,17 +130,19 @@ a {
   transition: color 0.25s ease;
 }
 
-/* Marks the page you're on (the homepage's transparent header leaves this off). */
-.site-header:not(.site-header--overlay) .nav > a.is-active,
-.site-header:not(.site-header--overlay) .nav-dropdown.is-active > summary {
+/* Underlines the section you're in, including "Home" on the homepage. */
+.nav > a.is-active,
+.nav-dropdown.is-active > summary {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
 
-/* Hovering one link keeps it dark and fades the others to gray. */
-.nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > a:not(:hover, :focus-visible),
-.nav:has(> a:hover, > .nav-dropdown:hover, > a:focus-visible, > .nav-dropdown:focus-within) > .nav-dropdown:not(:hover, :focus-within) > summary {
+/* Pointing at a link (or opening a menu) keeps it dark and fades the others
+   to gray. Menus count while they're open, not while they have focus, so a
+   menu closed with a click or tap doesn't stay highlighted. */
+.nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > a:not(:hover, :focus-visible),
+.nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > .nav-dropdown:not([open], :has(> summary:focus-visible)) > summary {
   color: #a3adb9;
 }
 
@@ -485,11 +487,12 @@ h3 {
 
 /* ---------- Site footer (every page) ----------
    One ending for the whole site: two ways to get in touch (the IB coordinator
-   and the IB Student Board), then the school, its address and a
+   and the IB Student Board), then the school next to two ways to give
+   feedback (report a bug, suggestion box), then the address and a
    back-to-top link. */
 
 .site-footer {
-  padding: clamp(64px, 9vw, 120px) var(--header-pad-x) 28px;
+  padding: clamp(48px, 6.5vw, 92px) var(--header-pad-x) 24px;
   color: #fff;
   background: #0b1f36;
 }
@@ -500,7 +503,7 @@ h3 {
   align-items: flex-end;
   justify-content: space-between;
   gap: 40px;
-  padding-bottom: clamp(48px, 6vw, 80px);
+  padding-bottom: clamp(36px, 4.5vw, 60px);
 }
 
 .footer-kicker {
@@ -590,8 +593,68 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 18px 32px;
-  padding-top: 28px;
+  padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Report a bug / Suggestion box */
+.footer-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(24px, 4vw, 56px);
+}
+
+.footer-feedback-item {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  color: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-feedback-item strong {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.footer-feedback-item span {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* The new-tab icon goes after the title, not after the description. */
+.footer-feedback a.footer-feedback-item::after {
+  display: none;
+}
+
+a.footer-feedback-item strong::after {
+  width: 0.78em;
+  height: 0.78em;
+  background: currentColor;
+  content: "";
+  content: "" / " (opens in a new tab)";
+  -webkit-mask: var(--new-tab-icon) center / contain no-repeat;
+  mask: var(--new-tab-icon) center / contain no-repeat;
+}
+
+a.footer-feedback-item:hover strong,
+a.footer-feedback-item:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Address, school website and back to top, in small print. */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  margin-top: 18px;
 }
 
 .footer-brand {
@@ -667,9 +730,32 @@ h3 {
     width: 100%;
   }
 
+  .footer-cta {
+    gap: 28px;
+  }
+
+  .footer-contacts {
+    gap: 14px;
+  }
+
+  .footer-contact {
+    padding: 18px;
+  }
+
+  .site-footer .footer-contact-name {
+    margin-bottom: 10px;
+  }
+
   .footer-bottom {
     align-items: flex-start;
     flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer-feedback {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
   }
 }
 
