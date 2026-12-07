@@ -138,6 +138,8 @@
   content: "";
   position: absolute;
   inset: -8px;
+  /* Keep the button's hit area above the decorative arrow. */
+  z-index: 1;
 }
 
 .group-toggle:focus-visible {
