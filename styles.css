@@ -27,6 +27,25 @@ body {
   overscroll-behavior: none;
 }
 
+/* Reduced motion, site-wide: when someone turns on "reduce motion" in their
+   device settings, every animation and transition finishes instantly and
+   in-page links jump instead of gliding. Scripts check the same setting for
+   the motion they run themselves (the sliding top bar in site.js and
+   home.js, the homepage slideshow, the 404 card tilt, and the University
+   Admissions globes and orbits). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 body {
   margin: 0;
   color: var(--ink);

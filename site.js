@@ -76,12 +76,17 @@
     header.classList.remove('no-transition');
   }
 
-  // Slide the bar away at a third of the scroll speed.
+  // Slide the bar away at a third of the scroll speed. With "reduce motion"
+  // on in the device settings, it scrolls away with the page instead, like a
+  // normal top bar, since the slower-moving layer is the motion that bothers
+  // people.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let ticking = false;
   function follow() {
     ticking = false;
     const limit = header.offsetHeight + 30; // a bit extra so the shadow clears too
-    const shift = Math.min(window.scrollY * PARALLAX, limit);
+    const speed = reduceMotion.matches ? 1 : PARALLAX;
+    const shift = Math.min(window.scrollY * speed, limit);
     header.style.transform = shift ? `translateY(${-shift}px)` : '';
   }
   window.addEventListener('scroll', () => {
@@ -90,6 +95,7 @@
       requestAnimationFrame(follow);
     }
   }, { passive: true });
+  reduceMotion.addEventListener('change', follow);
   follow();
 
   window.addEventListener('resize', () => {

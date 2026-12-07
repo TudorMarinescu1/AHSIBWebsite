@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
-    <link rel="stylesheet" href="styles.css?v=row-menus-1">
+    <link rel="stylesheet" href="styles.css?v=motion-1">
     <style>
       /* Its own look: a light "class schedule" page with one empty period,
          instead of the homepage's full-bleed navy. */
@@ -332,10 +332,12 @@
         });
 
         // Tilt the card a little toward wherever the pointer is.
+        // Skipped while "reduce motion" is on in the device settings
+        // (checked on every move, so changing the setting applies right away).
         var card = document.querySelector(".schedule");
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         card.addEventListener("pointermove", function (event) {
-          if (event.pointerType !== "mouse") return;
+          if (event.pointerType !== "mouse" || reduceMotion.matches) return;
           var box = card.getBoundingClientRect();
           var x = (event.clientX - box.left) / box.width - 0.5;
           var y = (event.clientY - box.top) / box.height - 0.5;
