@@ -2,7 +2,8 @@
    - The top bar is the thin version. Coming straight from the homepage, it
      starts at the homepage's full size and shrinks as the page opens.
    - The bar isn't pinned: scrolling down slides it away at 1/3 the speed of
-     the page, so the page scrolls up underneath it until it's gone. */
+     the page, so the page scrolls up underneath it until it's gone. On
+     phones and narrow windows it stays pinned at the top. */
 (() => {
   const header = document.querySelector('.site-header:not(.site-header--overlay)');
   if (!header) return;
@@ -80,13 +81,16 @@
   // on in the device settings, it scrolls away with the page instead, like a
   // normal top bar, since the slower-moving layer is the motion that bothers
   // people.
+  // On phones and narrow windows (the ones with the menu button) the bar
+  // stays pinned at the top instead.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 760px)');
   let ticking = false;
   function follow() {
     ticking = false;
     const limit = header.offsetHeight + 30; // a bit extra so the shadow clears too
     const speed = reduceMotion.matches ? 1 : PARALLAX;
-    const shift = Math.min(window.scrollY * speed, limit);
+    const shift = narrow.matches ? 0 : Math.min(window.scrollY * speed, limit);
     header.style.transform = shift ? `translateY(${-shift}px)` : '';
   }
   window.addEventListener('scroll', () => {
@@ -96,6 +100,7 @@
     }
   }, { passive: true });
   reduceMotion.addEventListener('change', follow);
+  narrow.addEventListener('change', follow);
   follow();
 
   window.addEventListener('resize', () => {

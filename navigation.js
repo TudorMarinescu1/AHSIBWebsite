@@ -30,11 +30,29 @@
       mobilePanel(null);
       if (restoreFocus) toggle.focus();
     } else {
-      nav.querySelector('summary, a')?.focus();
+      nav.querySelector('a')?.focus();
     }
   }
 
   toggle.addEventListener('click', () => setMenu(!menuOpen));
+
+  // On phones every page is listed on one screen, and Home, Courses and
+  // IB Experiences are just labels over their pages (navigation.css), so
+  // they don't open or take focus there.
+  [...nav.querySelectorAll(':scope > a, :scope > .nav-dropdown > summary, .nav-menu a')]
+    .forEach((el, i) => el.style.setProperty('--rise', i));
+  function labelMode() {
+    dropdowns.forEach(item => {
+      const summary = item.querySelector('summary');
+      if (mobile.matches) summary.setAttribute('tabindex', '-1');
+      else summary.removeAttribute('tabindex');
+    });
+  }
+  labelMode();
+  mobile.addEventListener('change', labelMode);
+  dropdowns.forEach(item => item.querySelector('summary').addEventListener('click', event => {
+    if (mobile.matches) event.preventDefault();
+  }));
   dropdowns.forEach(item => {
     const summary = item.querySelector('summary');
     const back = item.querySelector('.mobile-nav-back');

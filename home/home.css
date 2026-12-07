@@ -446,3 +446,21 @@
     display: none;
 }
 }
+
+/* Phones: the bar stays pinned (home.js) and turns navy once you scroll,
+   so its white text reads over the page below. */
+@media (max-width: 760px) {
+  .site-header--overlay {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .site-header--overlay.is-scrolled {
+    background: #0b1f36;
+    box-shadow: 0 6px 24px rgba(16, 36, 60, 0.18);
+  }
+
+  .site-header--overlay.is-scrolled .brand,
+  .site-header--overlay.is-scrolled .brand-seal {
+    text-shadow: none;
+  }
+}

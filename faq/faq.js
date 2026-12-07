@@ -172,6 +172,73 @@
     }
   }
 
+  // Each topic shrinks to its name and expands again with the arrow beside
+  // it (down while shrunk, up while open). Topics the reader shrank stay
+  // shrunk when the doc's answers replace the built-in ones.
+  const collapsedTopics = new Set();
+
+  function setTopicOpen(group, open) {
+    const button = group.querySelector('.faq-topic-toggle');
+    if (!button) return;
+    button.setAttribute('aria-expanded', String(open));
+    group.classList.toggle('is-collapsed', !open);
+    group.querySelector('.faq-topic-body').inert = !open;
+    const name = button.querySelector('.faq-topic-name').textContent;
+    if (open) collapsedTopics.delete(name);
+    else collapsedTopics.add(name);
+  }
+
+  function makeCollapsible(group) {
+    const heading = group.querySelector('h2');
+    if (!heading || heading.querySelector('button')) return;
+    const name = heading.textContent;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'faq-topic-toggle';
+    button.setAttribute('aria-controls', `${group.id}-questions`);
+    const label = document.createElement('span');
+    label.className = 'faq-topic-name';
+    label.textContent = name;
+    const arrow = document.createElement('span');
+    arrow.className = 'expand-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(label, arrow);
+    heading.replaceChildren(button);
+
+    const body = document.createElement('div');
+    body.className = 'faq-topic-body';
+    body.id = `${group.id}-questions`;
+    const inner = document.createElement('div');
+    inner.append(...group.querySelectorAll(':scope > .faq-item'));
+    body.append(inner);
+    group.append(body);
+
+    button.addEventListener('click', () => {
+      setTopicOpen(group, group.classList.contains('is-collapsed'));
+    });
+    setTopicOpen(group, !collapsedTopics.has(name));
+  }
+
+  function setUpTopics() {
+    groupsBox.querySelectorAll('.faq-group').forEach(makeCollapsible);
+  }
+  setUpTopics();
+
+  // Jumping to a topic from the list, or to a question inside one, opens it.
+  function openTopicFor(hash) {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+    const group = target?.closest('.faq-group');
+    if (group?.classList.contains('is-collapsed')) setTopicOpen(group, true);
+  }
+  index.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) openTopicFor(link.hash);
+  });
+  window.addEventListener('hashchange', () => openTopicFor(location.hash));
+  if (location.hash) openTopicFor(location.hash);
+
   // Search: hide questions that don't match, and topics left empty.
   function search() {
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -187,6 +254,8 @@
     for (const group of groupsBox.querySelectorAll('.faq-group')) {
       const visible = group.querySelectorAll('.faq-item:not([hidden])').length;
       group.hidden = visible === 0;
+      // Show matches even inside a topic that was shrunk.
+      if (words.length && visible && group.classList.contains('is-collapsed')) setTopicOpen(group, true);
       const link = index.querySelector(`a[href="#${CSS.escape(group.id)}"]`);
       if (link) {
         link.hidden = visible === 0;
@@ -224,6 +293,7 @@
       if (!topics.length) return;
       const openQuestion = groupsBox.querySelector('.faq-item[open] .faq-q')?.textContent;
       render(topics);
+      setUpTopics();
       if (openQuestion) {
         for (const q of groupsBox.querySelectorAll('.faq-q')) {
           if (q.textContent === openQuestion) q.closest('details').open = true;
@@ -232,7 +302,10 @@
       watchTopics();
       search();
       // Jump to the topic in the address bar, now that it exists.
-      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      if (location.hash) {
+        openTopicFor(location.hash);
+        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      }
     })
     .catch(() => { /* keep the built-in answers */ })
     .finally(() => clearTimeout(timer));
