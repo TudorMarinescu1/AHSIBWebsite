@@ -216,29 +216,26 @@ const focusHeading = title || document.querySelector('#commitments-heading');
 const details = document.querySelector('#current-details');
 const back = document.querySelector('#back');
 const instructions = document.querySelector('#instructions');
-const motion = document.querySelector('#motion-toggle');
 let current = years.length - 1;
 let expanded = false;
 let flightTimer;
 let flights = [];
 let returning = false;
-let switchingClass = false;
 
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.body.classList.add('paused');
-  motion.textContent = 'Resume motion';
-  motion.setAttribute('aria-pressed', 'true');
-}
-motion.addEventListener('click', () => {
-  const paused = document.body.classList.toggle('paused');
-  motion.textContent = paused ? 'Resume motion' : 'Pause motion';
-  motion.setAttribute('aria-pressed', String(paused));
-});
+// Motion follows the device's "reduce motion" setting, checked each time it
+// matters, so turning it on or off applies right away. With it on, the orbits
+// and globes hold still (commitments.css) and every change happens instantly.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const animationsAllowed = () => !reduceMotion.matches && !document.hidden;
 
 function makeSystem(classData, miniature = false) {
   const system = document.createElement('div');
   system.className = 'system';
-  system.style.viewTransitionName = `class-planet-${classData.year}`;
+  system.dataset.year = classData.year;
+  // Start each orbit where it would be if it had been turning all along, so
+  // re-drawing a system (switching years) doesn't make its moons jump.
+  const seconds = performance.now() / 1000;
+  system.style.setProperty('--spin-delay', `${-(seconds % 24)}s`);
   if (!miniature && !expanded) {
     const zoomArea = document.createElement('button');
     zoomArea.type = 'button';
@@ -264,7 +261,7 @@ function makeSystem(classData, miniature = false) {
     planet.addEventListener('click', openExpanded);
   }
   planet.className = 'planet';
-  planet.innerHTML = `<span class="globe-surface" aria-hidden="true"></span><span class="class-label"><span>Class of</span><strong>${classData.year}</strong></span>`;
+  planet.innerHTML = `<canvas class="globe-surface" aria-hidden="true"></canvas><span class="class-label"><span>Class of</span><strong>${classData.year}</strong></span>`;
   system.append(planet);
   const schools = classData.schools;
   const sizes = radii.length > 3 ? [4, 5, Math.floor((schools.length - 9) / 2), Math.ceil((schools.length - 9) / 2)] : schools.length > 13 ? [4, 5, schools.length - 9] : [3, 4, schools.length - 7];
@@ -285,7 +282,9 @@ function makeSystem(classData, miniature = false) {
   sizes.forEach((amount, ring) => {
     const orbiting = document.createElement('div');
     orbiting.className = 'orbiting';
-    orbiting.style.setProperty('--duration', `${[120, 165, 210, 255][ring]}s`);
+    const orbitSeconds = [120, 165, 210, 255][ring];
+    orbiting.style.setProperty('--duration', `${orbitSeconds}s`);
+    orbiting.style.setProperty('--orbit-delay', `${-(seconds % orbitSeconds)}s`);
     for (let i = 0; i < amount; i++) {
       const [sourceName, count, domain] = ringSchools[ring][i];
       index++;
@@ -387,6 +386,7 @@ window.addEventListener('resize', () => { if (expanded) fitCardNames(); });
 
 function openExpanded() {
   if (expanded || returning) return;
+  settleSwitch(); // finish any year-switch slide first so positions are final
   // Read all current positions before changing visibility or moving focus.
   const stageBounds = stage.getBoundingClientRect();
   const targets = [...stage.querySelectorAll('.main-system .cluster-target')];
@@ -449,7 +449,7 @@ function openExpanded() {
   groups.forEach(group => { group.end = group.destination.getBoundingClientRect(); });
   stage.classList.add('is-expanded');
   back.focus({ preventScroll: true });
-  const animate = !matchMedia('(max-width: 700px)').matches && !document.body.classList.contains('paused') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = !matchMedia('(max-width: 700px)').matches && animationsAllowed();
   if (!animate) {
     list.classList.add('settled');
     return;
@@ -482,7 +482,8 @@ function render() {
   if (instructions) instructions.textContent = 'Hover over an emblem to see the university. Select anywhere within the outer orbit to see the full list.';
   back.hidden = !expanded;
   stage.classList.toggle('is-expanded', expanded);
-  stage.replaceChildren();
+  // Keep any small globes still sliding off the side (see switchClass).
+  [...stage.children].forEach(child => { if (!child.classList.contains('leaving')) child.remove(); });
   if (!expanded && current > 0) stage.append(makeNeighbor(years[current - 1], current - 1, 'previous'));
   else if (!expanded) stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
   const main = document.createElement('div');
@@ -491,6 +492,8 @@ function render() {
   stage.append(main);
   if (!expanded && current < years.length - 1) stage.append(makeNeighbor(years[current + 1], current + 1, 'next'));
   else if (!expanded) stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
+  // Paint the new globes right away (before any switch animation snapshots them).
+  globes.refresh();
 }
 function makeNeighbor(data, index, direction) {
   const button = document.createElement('button');
@@ -502,42 +505,119 @@ function makeNeighbor(data, index, direction) {
   button.append(visual);
   const label = document.createElement('span');
   label.className = 'neighbor-label';
-  label.style.viewTransitionName = `class-label-${data.year}`;
   label.textContent = `Class of ${data.year}`;
+  button.dataset.year = data.year;
   button.append(label);
-  button.addEventListener('click', () => switchClass(index));
+  // event.detail is 0 for Enter or Space: then keep focus on the arrow side.
+  button.addEventListener('click', event => switchClass(index, event.detail === 0));
   return button;
 }
-// Match each year's system across the large and small positions. The browser
-// interpolates their size and position while the surrounding page stays still.
-function switchClass(index) {
-  if (returning || switchingClass || expanded) return;
-  const move = () => {
+// Switching years. Every globe slides (and grows or shrinks) from wherever it
+// is on screen at the moment of the click to its new spot, with its "Class
+// of" label riding along underneath. Because it always starts from the
+// current position, a new click can redirect a slide that's still going:
+// click as fast as you like and the globes just keep moving.
+const SWITCH_MS = 800;
+const SWITCH_EASE = 'cubic-bezier(.25,.7,.25,1)';
+const switchAnimations = new Set();
+
+function boxInStage(element) {
+  const s = stage.getBoundingClientRect();
+  const r = element.getBoundingClientRect();
+  return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, top: r.top - s.top, left: r.left - s.left, width: r.width, height: r.height };
+}
+
+function track(animation, onDone) {
+  switchAnimations.add(animation);
+  // Clean up even if the slide gets cut short.
+  const done = () => { switchAnimations.delete(animation); onDone?.(); };
+  animation.finished.then(done, done);
+  return animation;
+}
+
+// Jump every running slide to its end (used before opening the list).
+function settleSwitch() {
+  [...switchAnimations].forEach(animation => animation.finish());
+  stage.querySelectorAll('.neighbor.leaving').forEach(node => node.remove());
+}
+
+function switchClass(index, fromKeyboard = false) {
+  if (returning || expanded) return;
+  if (index < 0 || index >= years.length || index === current) return;
+  const direction = index < current ? -1 : 1; // -1: an earlier class, everything moves right
+  const show = () => {
     current = index;
     render();
-    focusHeading?.focus({ preventScroll: true });
+    // Keyboard users land back on the same arrow, so Enter can be pressed again.
+    const sameSide = fromKeyboard && stage.querySelector(`:scope > .neighbor.${direction < 0 ? 'previous' : 'next'}`);
+    (sameSide || focusHeading)?.focus({ preventScroll: true });
   };
-  if (!document.startViewTransition || document.body.classList.contains('paused') ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    move();
+  if (!animationsAllowed()) {
+    settleSwitch();
+    show();
     return;
   }
-  const direction = index < current ? -1 : 1;
-  const incoming = years[index + direction];
-  const outgoing = years[current - direction];
-  const rules = document.createElement('style');
-  rules.textContent = `
-    ::view-transition-old(class-label-${years[index].year}) { animation: label-depart 120ms ease-out both; }
-    ${outgoing ? `::view-transition-old(class-label-${outgoing.year}) { animation: label-depart 120ms ease-out both; }` : ''}
-    ::view-transition-new(class-label-${years[current].year}) { animation: label-arrive 1100ms ease both; }
-    ${incoming ? `::view-transition-new(class-label-${incoming.year}) { animation: label-arrive 1100ms ease both; }` : ''}
-    ${incoming ? `::view-transition-new(class-planet-${incoming.year}) { animation: planet-arrive-${direction < 0 ? 'left' : 'right'} 1100ms cubic-bezier(.25,.7,.25,1) both; }` : ''}
-    ${outgoing ? `::view-transition-old(class-planet-${outgoing.year}) { animation: planet-depart-${direction < 0 ? 'right' : 'left'} 1100ms cubic-bezier(.25,.7,.25,1) both; }` : ''}
-  `;
-  document.head.append(rules);
-  switchingClass = true;
-  const transition = document.startViewTransition(move);
-  transition.finished.finally(() => { rules.remove(); switchingClass = false; });
+
+  // 1. Where every globe is right now, including ones mid-slide.
+  const was = new Map();
+  stage.querySelectorAll('.system[data-year]').forEach(system => was.set(system.dataset.year, boxInStage(system)));
+
+  // 2. Small globes that won't be shown anymore keep floating where they are
+  //    and slide off the side, instead of vanishing.
+  const shown = new Set([index - 1, index, index + 1].filter(i => i >= 0 && i < years.length).map(i => String(years[i].year)));
+  const leaving = [...stage.querySelectorAll(':scope > .neighbor')].filter(node => !shown.has(node.dataset.year));
+  leaving.forEach(node => {
+    if (node.classList.contains('leaving')) return; // already on its way out
+    const box = boxInStage(node);
+    node.classList.add('leaving');
+    node.disabled = true;
+    node.tabIndex = -1;
+    Object.assign(node.style, { position: 'absolute', left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, margin: '0' });
+    track(node.animate(
+      [{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${direction * -60}%)`, opacity: 0 }],
+      { duration: SWITCH_MS, easing: SWITCH_EASE, fill: 'forwards' }
+    ), () => node.remove());
+    // Backup in case the browser isn't drawing frames (like a background tab).
+    setTimeout(() => node.remove(), SWITCH_MS + 200);
+  });
+
+  // 3. Draw the new arrangement (the leaving globes stay where they are).
+  show();
+
+  // 4. Slide each globe from where it was to where it is now.
+  stage.querySelectorAll(':scope > .neighbor:not(.leaving) .system[data-year], :scope > .main-system .system[data-year]').forEach(system => {
+    const to = boxInStage(system);
+    const from = was.get(system.dataset.year);
+    const button = system.closest('.neighbor');
+    const label = button?.querySelector('.neighbor-label');
+    if (!from) {
+      if (!button) return;
+      // A class coming into view slides in from the side it's arriving on.
+      track(button.animate(
+        [{ transform: `translateX(${direction * 60}%)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+        { duration: SWITCH_MS, easing: SWITCH_EASE }
+      ));
+      return;
+    }
+    const dx = from.x - to.x;
+    const dy = from.y - to.y;
+    const scale = from.width / to.width;
+    track(system.animate(
+      [{ transform: `translate(${dx}px, ${dy}px) scale(${scale})`, transformOrigin: 'center' }, { transform: 'none', transformOrigin: 'center' }],
+      { duration: SWITCH_MS, easing: SWITCH_EASE }
+    ));
+    if (label) {
+      // The label starts under the globe's old position and rides along.
+      const spot = boxInStage(label);
+      const gap = spot.top - (to.top + to.height);
+      const startX = from.x - spot.x;
+      const startY = (from.top + from.height + gap) - spot.top;
+      track(label.animate(
+        [{ transform: `translate(${startX}px, ${startY}px)` }, { transform: 'none' }],
+        { duration: SWITCH_MS, easing: SWITCH_EASE }
+      ));
+    }
+  });
 }
 
 function restoreOrbitView() {
@@ -563,7 +643,7 @@ function closeExpanded() {
   // If Back was pressed during the outward flight, show the final icons first.
   const list = stage.querySelector('.expanded-list');
   clearFlights();
-  const animate = !matchMedia('(max-width: 700px)').matches && !document.body.classList.contains('paused') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = !matchMedia('(max-width: 700px)').matches && animationsAllowed();
   if (!animate) {
     stage.querySelector('.expanded-list')?.remove();
     stage.classList.remove('is-expanded');
@@ -603,6 +683,195 @@ function closeExpanded() {
     flightTimer = setTimeout(restoreOrbitView, 750);
   }, 180);
 }
+// ---------- Spinning globes ----------
+// Each class's planet is a globe. island-world.svg is a flat 2:1 map (like a
+// world map: across = longitude, down = latitude). To wrap it onto a sphere,
+// every pixel of the round planet is turned into spherical coordinates:
+//   x, y on the disk  ->  z = sqrt(1 - x² - y²)   (how far it bulges toward you)
+//   latitude  = asin(-y),  longitude = atan2(x, z)
+// and the map color at that latitude and longitude is copied in. That's an
+// orthographic projection, which is how a real ball looks from far away: land
+// moves fastest across the middle and squeezes together near the edges.
+// Spinning the globe only adds to the longitude, so the slow math (asin,
+// atan2) runs once per canvas size and each frame is just copying colors.
+const globes = (() => {
+  const SECONDS_PER_TURN = 60;
+  const MAP_W = 800;
+  const MAP_H = 400;
+  const views = new Map(); // canvas -> { size, longitude, row, image }
+  // Redraw a globe when its planet changes size (like the bigger planet in
+  // the phone list view).
+  const resized = new ResizeObserver(() => drawAll());
+  let map = null;
+  let frame = 0;
+  let lastDraw = 0;
+  let onScreen = true;
+
+  // Read the map's pixels once.
+  const source = new Image();
+  source.src = 'island-world.svg';
+  source.decode().then(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = MAP_W;
+    canvas.height = MAP_H;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(source, 0, 0, MAP_W, MAP_H);
+    map = context.getImageData(0, 0, MAP_W, MAP_H).data;
+    drawAll();
+    start();
+  }).catch(() => { /* no map: the planet keeps its plain ocean color */ });
+
+  // For a canvas of `size` pixels, where on the map each pixel comes from.
+  function project(size) {
+    const longitude = new Float32Array(size * size).fill(-1); // -1 = off the globe
+    const row = new Int32Array(size * size);
+    const radius = size / 2;
+    for (let py = 0; py < size; py++) {
+      for (let px = 0; px < size; px++) {
+        const x = (px + 0.5 - radius) / radius;
+        const y = (py + 0.5 - radius) / radius;
+        const flat = x * x + y * y;
+        if (flat > 1) continue;
+        const z = Math.sqrt(1 - flat);
+        const latitude = Math.asin(-y);          // -π/2 (bottom) … π/2 (top)
+        const i = py * size + px;
+        longitude[i] = Math.atan2(x, z) / (2 * Math.PI) + 0.5; // 0 … 1 around the map
+        const v = Math.min(MAP_H - 1, Math.floor((0.5 - latitude / Math.PI) * MAP_H));
+        row[i] = v * MAP_W;
+      }
+    }
+    return { longitude, row };
+  }
+
+  function prepare(canvas) {
+    const size = Math.max(8, Math.min(400, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
+    let view = views.get(canvas);
+    if (view && view.size === size) return view;
+    canvas.width = size;
+    canvas.height = size;
+    if (!views.has(canvas)) resized.observe(canvas);
+    view = { size, ...project(size), image: new ImageData(size, size) };
+    views.set(canvas, view);
+    return view;
+  }
+
+  function draw(canvas, turn) {
+    if (!map || !canvas.isConnected || !canvas.clientWidth) return;
+    const view = prepare(canvas);
+    const { longitude, row, image } = view;
+    const out = image.data;
+    for (let i = 0; i < longitude.length; i++) {
+      const lon = longitude[i];
+      if (lon < 0) continue;
+      let u = lon - turn;
+      u -= Math.floor(u);
+      const from = (row[i] + ((u * MAP_W) | 0)) * 4;
+      const to = i * 4;
+      out[to] = map[from];
+      out[to + 1] = map[from + 1];
+      out[to + 2] = map[from + 2];
+      out[to + 3] = map[from + 3];
+    }
+    canvas.getContext('2d').putImageData(image, 0, 0);
+  }
+
+  // How far round the globes are: one full turn per minute, shared by every
+  // globe so switching years doesn't make them jump. Still when motion is off.
+  const turnNow = () => reduceMotion.matches ? 0 : (performance.now() / 1000 / SECONDS_PER_TURN) % 1;
+
+  function drawAll() {
+    for (const canvas of views.keys()) {
+      if (!canvas.isConnected) { views.delete(canvas); resized.unobserve(canvas); }
+    }
+    const turn = turnNow();
+    stage.querySelectorAll('canvas.globe-surface').forEach(canvas => draw(canvas, turn));
+  }
+
+  function tick(now) {
+    frame = 0;
+    if (now - lastDraw >= 33) { // about 30 frames a second is plenty for a slow spin
+      lastDraw = now;
+      drawAll();
+    }
+    start();
+  }
+
+  function start() {
+    if (frame || !map || !onScreen || document.hidden || reduceMotion.matches) return;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    if (onScreen) start(); else stop();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  reduceMotion.addEventListener('change', () => { stop(); drawAll(); start(); });
+
+  return { refresh: drawAll };
+})();
+
+// ---------- Slowing a ring down on hover ----------
+// Pointing at (or tabbing to) an emblem eases that ring to a stop instead of
+// freezing it instantly, and leaving eases it back up to full speed. The
+// orbits are CSS animations; this changes how fast they play, a little each
+// frame, so the moons coast to a stop and pick up speed again.
+const ringSpeeds = (() => {
+  const EASE_MS = 600; // time to coast to a stop, or to get back up to speed
+  const rings = new Map(); // ring element -> { rate, from, to, start }
+  let frame = 0;
+
+  // Gentle at both ends: starts slowly, speeds up, then settles.
+  const easeInOut = t => 0.5 - Math.cos(Math.PI * t) / 2;
+
+  const orbitAnimations = ring => ring.getAnimations({ subtree: true })
+    .filter(animation => ['rotate', 'counter', 'counter-moon'].includes(animation.animationName));
+
+  function step(now) {
+    frame = 0;
+    for (const [ring, state] of rings) {
+      if (!ring.isConnected) { rings.delete(ring); continue; }
+      const t = Math.min(1, (now - state.start) / EASE_MS);
+      state.rate = state.from + (state.to - state.from) * easeInOut(t);
+      orbitAnimations(ring).forEach(animation => animation.updatePlaybackRate(state.rate));
+      if (t === 1 && state.to === 1) rings.delete(ring);
+    }
+    const moving = [...rings.values()].some(state => state.rate !== state.to);
+    if (moving) frame = requestAnimationFrame(step);
+  }
+
+  function aim(ring, target) {
+    if (!ring || reduceMotion.matches) return;
+    const state = rings.get(ring) || { rate: 1, to: 1 };
+    if (state.to === target) return;
+    // Start from the current speed, so changing your mind mid-way is smooth too.
+    Object.assign(state, { from: state.rate, to: target, start: performance.now() });
+    rings.set(ring, state);
+    if (!frame) frame = requestAnimationFrame(step);
+  }
+
+  // Which ring an event is about: only the big system's emblems react.
+  const ringOf = node => node?.closest?.('.main-system .cluster-target')?.closest('.orbiting');
+  stage.addEventListener('pointerover', event => {
+    const ring = ringOf(event.target);
+    if (ring && !ring.contains(event.relatedTarget)) aim(ring, 0);
+  });
+  stage.addEventListener('pointerout', event => {
+    const ring = ringOf(event.target);
+    if (ring && ringOf(event.relatedTarget) !== ring) aim(ring, 1);
+  });
+  stage.addEventListener('focusin', event => {
+    const target = event.target.closest?.('.main-system .cluster-target');
+    if (target?.matches(':focus-visible')) aim(ringOf(target), 0);
+  });
+  stage.addEventListener('focusout', event => aim(ringOf(event.target), 1));
+})();
+
 back.addEventListener('click', closeExpanded);
 render();
 
