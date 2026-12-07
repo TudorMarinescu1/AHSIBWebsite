@@ -1,10 +1,14 @@
 /* ---------- Transparent header over the hero photo ----------
    Sizes and spacing come from the shared header in styles.css, so the logo
-   and links line up with every other page. This only changes colors. */
+   and links line up with every other page. This changes colors, and lets
+   the bar scroll away slowly (see home.js). */
 
 .site-header--overlay {
-  position: absolute;
+  /* Fixed, but home.js slides it up at half the scroll speed (other
+     pages use a third). */
+  position: fixed;
   inset: 0 0 auto 0;
+  will-change: transform;
   color: #fff;
   background: transparent;
   border-bottom: 0;

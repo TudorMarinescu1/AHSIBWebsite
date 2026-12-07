@@ -113,4 +113,23 @@
       setTimeout(() => document.documentElement.classList.remove('header-returning'), 700);
     }, 180);
   }
+
+  // The bar isn't pinned: scrolling down slides it away at half the
+  // page's speed (other pages use a third; see site.js).
+  const bar = document.querySelector('.site-header--overlay');
+  if (bar) {
+    let ticking = false;
+    const follow = () => {
+      ticking = false;
+      const shift = Math.min(window.scrollY / 2, bar.offsetHeight + 30);
+      bar.style.transform = shift ? `translateY(${-shift}px)` : '';
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(follow);
+      }
+    }, { passive: true });
+    follow();
+  }
 })();
