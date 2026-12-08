@@ -216,17 +216,23 @@
 }
 
 .hero-content {
+  --space-below: clamp(96px, 14vh, 132px);
   position: relative;
   z-index: 1;
   width: min(1040px, calc(100% - 36px));
-  margin: 0 0 clamp(96px, 14vh, 132px) clamp(18px, 4vw, 56px);
+  margin: 0 0 var(--space-below) clamp(18px, 4vw, 56px);
   color: #fff;
+  transition: margin-bottom 0.25s ease;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-/* "11th and 12th graders": links to the For Students page, with a hover note. */
+/* "11th and 12th graders": links to the For Students page, with a hover note.
+   The words and the comma after them stay on one line. */
+.no-break {
+  white-space: nowrap;
+}
+
 .grade-note {
-  position: relative;
   display: inline-block;
 }
 
@@ -242,31 +248,52 @@
   text-decoration-style: solid;
 }
 
-.grade-note-tip {
-  position: absolute;
-  z-index: 3;
-  bottom: calc(100% + 12px);
-  left: 0;
-  width: min(300px, calc(100vw - 36px));
-  padding: 12px 14px;
-  color: var(--ink);
-  background: #fff;
-  border: 2px solid var(--ink);
-  font-size: 0.92rem;
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: 0;
-  text-shadow: none;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+/* The note is a line of gold text that opens under the sentence while the
+   link is hovered or focused, pushing the buttons down, so it never covers
+   the headline or runs off the screen. The grid row animates from 0 to the
+   line's own height. The text block is pinned to the bottom of the photo, so
+   the space under the buttons shrinks by the same height (--note-h, measured
+   in home.js); that keeps the headline and the link still, and the buttons
+   move down instead. It stops 66px above the bottom so the buttons never
+   reach the photo thumbnails. On short screens the sentence can still rise a
+   little, so home.js adds .note-open on hover and keeps it until the pointer
+   leaves both the sentence and the note, which stops it flickering. Phones
+   can't hover, so there a tap just opens the page. */
+.grade-note-line {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 900px;
+  transition: grid-template-rows 0.25s ease, margin-top 0.25s ease;
 }
 
-.grade-note:hover .grade-note-tip,
-.grade-note a:focus-visible + .grade-note-tip {
+.grade-note-line > div {
+  overflow: hidden;
+}
+
+.grade-note-line span {
+  display: block;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+  color: var(--gold);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hero-content:is(.note-open, :has(.grade-note a:is(:hover, :focus-visible))) {
+  margin-bottom: max(66px, calc(var(--space-below) - var(--note-h, 0px)));
+}
+
+.hero-content:is(.note-open, :has(.grade-note a:is(:hover, :focus-visible))) .grade-note-line {
+  grid-template-rows: 1fr;
+  margin-top: -12px;
+}
+
+.hero-content:is(.note-open, :has(.grade-note a:is(:hover, :focus-visible))) .grade-note-line span {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .hero h1 {
@@ -540,8 +567,8 @@
   }
 
   .hero-content {
+    --space-below: 88px;
     margin-right: 18px;
-    margin-bottom: 88px;
   }
 
   .hero-thumbs {
