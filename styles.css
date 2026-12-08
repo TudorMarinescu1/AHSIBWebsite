@@ -1062,19 +1062,27 @@ body > main {
   letter-spacing: -0.02em;
 }
 
-.site-footer .footer-ask .pill {
+/* The two links in the footer sentence are the words themselves ("Email
+   Todd Shipley", "IB Student Board"), not buttons: a gold underline marks
+   them, and the same gold highlighter as links in the page draws across
+   them on hover or keyboard focus. */
+.site-footer .footer-ask a {
   color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+  background: linear-gradient(var(--gold), var(--gold)) right bottom / 0 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.35s ease-out, color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.site-footer .footer-ask .pill:hover,
-.site-footer .footer-ask .pill:focus-visible {
+.site-footer .footer-ask a:is(:hover, :focus-visible) {
+  background-position: left bottom;
+  background-size: 100% 100%;
   color: var(--ink);
-  background: #fff;
-  border-color: #fff;
-}
-
-.site-footer .footer-ask .pill--gold {
-  color: var(--ink);
+  text-decoration-color: transparent;
 }
 
 .footer-row {
