@@ -317,3 +317,148 @@ window.siteDialog = (() => {
     alert: options => open({ confirmLabel: 'OK', ...options, cancelLabel: null }),
   };
 })();
+
+/* The site's own dropdown. Every <select> on the site is swapped for a
+   button that opens a list styled like the rest of the site, instead of the
+   browser's built-in menu. The <select> stays in the page (hidden), so
+   scripts keep reading and setting its value as usual and get its "change"
+   event; a script that changes the value itself should fire "change" too,
+   so the button shows it. Keyboard: Enter, Space or the arrow keys open
+   it; the arrows, Home and End move; Enter or Space picks; Esc closes;
+   typing a letter jumps to the option that starts with it. */
+(() => {
+  let count = 0;
+
+  function enhance(select) {
+    if (select.multiple || select.closest('.site-select')) return;
+    const n = ++count;
+    const label = select.getAttribute('aria-label')
+      || (select.labels && select.labels[0] ? select.labels[0].textContent.trim() : '');
+
+    const box = document.createElement('div');
+    box.className = 'site-select';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'site-select-button';
+    button.setAttribute('aria-haspopup', 'listbox');
+    button.setAttribute('aria-expanded', 'false');
+    const list = document.createElement('ul');
+    list.className = 'site-select-list';
+    list.id = `site-select-list-${n}`;
+    list.setAttribute('role', 'listbox');
+    list.tabIndex = -1;
+    if (label) list.setAttribute('aria-label', label);
+    list.hidden = true;
+    button.setAttribute('aria-controls', list.id);
+
+    const options = [...select.options].map((option, i) => {
+      const item = document.createElement('li');
+      item.id = `site-select-${n}-${i}`;
+      item.setAttribute('role', 'option');
+      item.textContent = option.textContent;
+      if (option.disabled) item.setAttribute('aria-disabled', 'true');
+      list.append(item);
+      return item;
+    });
+
+    select.before(box);
+    box.append(button, list, select);
+    select.hidden = true;
+    select.tabIndex = -1;
+    button.disabled = select.disabled;
+
+    let active = select.selectedIndex;
+    const usable = (i) => i >= 0 && i < options.length && !select.options[i].disabled;
+
+    const show = () => {
+      const chosen = select.options[select.selectedIndex];
+      button.textContent = chosen ? chosen.textContent : '';
+      button.setAttribute('aria-label', label ? `${label}: ${button.textContent}` : button.textContent);
+      options.forEach((item, i) => item.setAttribute('aria-selected', String(i === select.selectedIndex)));
+    };
+    const point = (i) => {
+      if (!usable(i)) return;
+      active = i;
+      options.forEach((item, k) => item.classList.toggle('is-active', k === i));
+      list.setAttribute('aria-activedescendant', options[i].id);
+      options[i].scrollIntoView({ block: 'nearest' });
+    };
+    const open = () => {
+      if (!list.hidden || button.disabled) return;
+      list.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      // Open upward when there's no room below.
+      box.classList.remove('is-up');
+      const room = window.innerHeight - button.getBoundingClientRect().bottom;
+      if (room < list.offsetHeight + 12 && button.getBoundingClientRect().top > list.offsetHeight + 12) box.classList.add('is-up');
+      point(select.selectedIndex >= 0 ? select.selectedIndex : 0);
+      list.focus({ preventScroll: true });
+    };
+    const close = (refocus) => {
+      if (list.hidden) return;
+      list.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      if (refocus) button.focus({ preventScroll: true });
+    };
+    const choose = (i) => {
+      if (!usable(i)) return;
+      const changed = select.selectedIndex !== i;
+      select.selectedIndex = i;
+      show();
+      close(true);
+      if (changed) select.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const step = (from, by) => {
+      let i = from + by;
+      while (i >= 0 && i < options.length && !usable(i)) i += by;
+      return usable(i) ? i : from;
+    };
+
+    button.addEventListener('click', () => (list.hidden ? open() : close(true)));
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        open();
+      }
+    });
+    list.addEventListener('keydown', (event) => {
+      const keys = {
+        ArrowDown: () => point(step(active, 1)),
+        ArrowUp: () => point(step(active, -1)),
+        Home: () => point(step(-1, 1)),
+        End: () => point(step(options.length, -1)),
+        Enter: () => choose(active),
+        ' ': () => choose(active),
+        Escape: () => close(true),
+      };
+      if (keys[event.key]) {
+        event.preventDefault();
+        keys[event.key]();
+      } else if (event.key === 'Tab') {
+        close(false);
+      } else if (event.key.length === 1) {
+        const letter = event.key.toLowerCase();
+        const match = options.findIndex((item, i) => usable(i) && item.textContent.trim().toLowerCase().startsWith(letter));
+        if (match >= 0) point(match);
+      }
+    });
+    list.addEventListener('pointermove', (event) => {
+      const item = event.target.closest('[role="option"]');
+      if (item) point(options.indexOf(item));
+    });
+    list.addEventListener('click', (event) => {
+      const item = event.target.closest('[role="option"]');
+      if (item) choose(options.indexOf(item));
+    });
+    list.addEventListener('focusout', (event) => {
+      if (!box.contains(event.relatedTarget)) close(false);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!box.contains(event.target)) close(false);
+    });
+    select.addEventListener('change', show);
+    show();
+  }
+
+  document.querySelectorAll('select').forEach(enhance);
+})();
