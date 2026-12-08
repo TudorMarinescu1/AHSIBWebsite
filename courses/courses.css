@@ -1,145 +1,153 @@
+/* Course Catalog: filter pills with counts, then each subject group as a
+   big ruled section that closes down to its heading (the round arrow on the
+   right). The classes inside are rows: the title with its level and length
+   on the left, the details and typical sequence on the right. Then why the
+   two-year plan matters, and a planning tip in blue. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The filter bar sits right under the intro. */
+.catalog-section {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ---------- Filter pills ---------- */
 .catalog-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: clamp(20px, 2.2vw, 26px) 0;
+  border-top: 2px solid var(--ink);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
 }
 
 .chip {
-  min-height: var(--pill-height);
-  padding: var(--pill-padding);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 11px 22px 12px;
   color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
   font: inherit;
-  font-weight: 600;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chip-count {
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+.chip:hover {
+  background: #ececf1;
 }
 
 .chip.is-active {
   color: #fff;
-  background: var(--navy);
-  border-color: var(--navy);
+  background: var(--ink);
 }
 
+.chip:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.catalog-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* ---------- Subject groups ---------- */
 .course-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-  align-items: start;
+  --group-label: clamp(96px, 13vw, 170px);
+  --group-gap: clamp(16px, 1.9vw, 24px);
+  border-bottom: 2px solid var(--ink);
 }
 
 .course-group {
-  padding: 22px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(24, 44, 70, 0.05);
+  border-top: 2px solid var(--ink);
 }
 
+/* Group number, big group name, arrow. The whole row is the button. */
 .course-group-heading {
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--group-label) minmax(0, 1fr) auto;
+  grid-template-areas: "num title arrow";
+  gap: var(--group-gap);
+  align-items: baseline;
+  padding: clamp(22px, 2.4vw, 30px) 0 clamp(26px, 2.7vw, 34px);
+}
+
+.group-number {
+  grid-area: num;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.group-title {
+  grid-area: title;
+  min-width: 0;
 }
 
 .course-group-heading h2 {
-  margin-bottom: 0;
-  font-size: clamp(1.35rem, 2vw, 1.9rem);
-}
-
-.course-stack {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.course-card {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  min-height: auto;
-  padding: 20px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: #edf2f8;
-  color: #2b435d;
-  font-size: 0.76rem;
-  font-weight: 900;
-}
-
-.tag.hl {
-  color: #17324f;
-  background: #d9e9fb;
-}
-
-.tag.sl {
-  color: #174838;
-  background: #dcf1e8;
-}
-
-.tag.core {
-  color: #6d4d05;
-  background: #fff1c7;
-}
-
-.course-card p {
-  color: var(--muted);
-  font-size: 1rem;
-}
-
-@media (max-width: 760px)  {
-.course-stack {
-    grid-template-columns: 1fr;
-}
-}
-
-/* Each group shrinks to its heading and expands again. The arrow points
-   down while a group is shrunk and up while it's open. */
-.course-group-heading {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  transition: padding-bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    margin-bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  max-width: 14em;
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.65rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .group-toggle {
+  display: block;
   padding: 0;
-  border: 0;
-  background: none;
   color: inherit;
+  background: none;
+  border: 0;
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
+  text-wrap: balance;
   cursor: pointer;
 }
 
 /* The whole heading row is clickable, not just the words. */
 .group-toggle::after {
-  content: "";
   position: absolute;
-  inset: -8px;
-  /* Keep the button's hit area above the decorative arrow. */
+  inset: 0;
   z-index: 1;
+  content: "";
 }
 
 .group-toggle:focus-visible {
@@ -147,59 +155,334 @@
 }
 
 .course-group-heading:has(.group-toggle:focus-visible) {
-  outline: 2px solid var(--navy);
-  outline-offset: 6px;
-  border-radius: 4px;
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
 }
 
+/* A closed group lists its classes in small gray type under its name. */
+.group-names-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.45s;
+}
+
+.course-group.is-collapsed .group-names-wrap {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.group-names-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.group-names {
+  margin: 14px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+  list-style: none;
+}
+
+/* Each name moves to the next line whole, with its slash. */
+.group-names li {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.group-names li:not(:last-child)::after {
+  padding: 0 0.1em 0 0.4em;
+  color: #c2c2cc;
+  content: "/";
+  content: "/" / "";
+}
+
+/* Round arrow: filled and pointing up while the group is open, outlined
+   and pointing down while it's closed. */
 .expand-arrow {
   display: grid;
-  flex: none;
+  grid-area: arrow;
+  align-self: start;
+  width: clamp(44px, 4.5vw, 58px);
+  height: clamp(44px, 4.5vw, 58px);
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  color: var(--navy);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  color: #fff;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.expand-arrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(2px) rotate(-135deg);
+.expand-arrow svg {
+  width: 46%;
+  height: 46%;
+  transform: rotate(180deg);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.course-group.is-collapsed .expand-arrow {
+  color: var(--ink);
+  background: #fff;
+}
+
+.course-group.is-collapsed .expand-arrow svg {
+  transform: none;
+}
+
 .course-group-heading:hover .expand-arrow {
-  border-color: var(--navy);
-  background: rgba(18, 60, 105, 0.05);
+  color: var(--ink);
+  background: var(--gold);
 }
 
-.course-group.is-collapsed .expand-arrow::before {
-  transform: translateY(-2px) rotate(45deg);
-}
-
+/* Open and close by animating the body's height. */
 .course-group-body {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.course-group-body > .course-stack {
-  min-height: 0;
-  overflow: hidden;
-}
-
 .course-group.is-collapsed .course-group-body {
   grid-template-rows: 0fr;
 }
 
-.course-group.is-collapsed .course-group-heading {
-  padding-bottom: 0;
-  margin-bottom: 0;
-  border-color: transparent;
+.course-stack {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Classes inside a group ---------- */
+.course-rows {
+  margin: 0 0 clamp(40px, 5vw, 64px) calc(var(--group-label) + var(--group-gap));
+  border-top-width: 1px;
+}
+
+.course-rows > .course-row {
+  grid-template-columns: minmax(170px, 0.34fr) minmax(0, 1fr);
+  padding: clamp(20px, 2.2vw, 26px) 0 clamp(22px, 2.3vw, 28px);
+}
+
+.course-row h3 {
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  line-height: 1.15;
+}
+
+.course-row h3 small {
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.course-text p {
+  max-width: 640px;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.55;
+}
+
+.course-text p.seq {
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.course-text p.seq span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Why the two-year plan matters ---------- */
+/* The catalog already ends with its own rule. */
+.section.split.sequencing {
+  border-top: 0;
+}
+
+.sequencing h2 {
+  text-wrap: balance;
+}
+
+/* HL and SL drawn as bars across the two years. */
+.year-bars {
+  max-width: 760px;
+  margin-top: clamp(24px, 3vw, 34px);
+  border-top: 1px solid var(--ink);
+}
+
+.year-bars-head,
+.year-bars-row {
+  display: grid;
+  grid-template-columns: clamp(56px, 7vw, 90px) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.year-bars-head {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.year-bars-row {
+  padding: 14px 0;
+}
+
+.year-bars-row b {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.bar {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bar--hl {
+  grid-column: 2 / span 2;
+  color: #fff;
+  background: var(--blue);
+}
+
+.bar--sl {
+  background: var(--gold);
+}
+
+/* ---------- Planning tip ---------- */
+.planning-tip p {
+  max-width: 1160px;
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 760px) {
+  .catalog-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog-hint {
+    text-align: left;
+  }
+
+  .chip {
+    padding: 10px 16px 11px;
+  }
+
+  /* Group number and arrow on top, the name below across the full width. */
+  .course-group-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num arrow"
+      "title title";
+    row-gap: 10px;
+    align-items: center;
+  }
+
+  .course-group-heading h2 {
+    font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+  }
+
+  .course-rows {
+    margin-left: 0;
+  }
+
+  .course-rows > .course-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .filter-pills {
+    gap: 8px;
+  }
+
+  .chip {
+    gap: 5px;
+    padding: 9px 13px 10px;
+    font-size: 0.95rem;
+  }
+
+  .catalog-hint br {
+    display: none;
+  }
+
+  .year-bars-head,
+  .year-bars-row {
+    grid-template-columns: 48px repeat(2, minmax(0, 1fr));
+  }
+
+  .bar {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- Jump links to each subject group ----------
+   A row of links under the filters. On wider screens it stays pinned to the
+   top while you scroll the long catalog, so any group is one click away. */
+.group-jump {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0 calc(-1 * var(--header-pad-x)) 8px;
+  padding: 12px var(--header-pad-x);
+  background: #fff;
+  border-top: 1px solid var(--line);
+  border-bottom: 2px solid var(--ink);
+}
+
+.group-jump a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.group-jump a:hover,
+.group-jump a:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.group-jump .jump-number {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+/* Land a jump just below the pinned row. */
+.course-group {
+  scroll-margin-top: 70px;
+}
+
+/* Phones: one line you can swipe sideways, not pinned (the top bar is). */
+@media (max-width: 760px) {
+  .group-jump {
+    position: static;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .group-jump::-webkit-scrollbar {
+    display: none;
+  }
+
+  .course-group {
+    scroll-margin-top: 80px;
+  }
 }

@@ -1,54 +1,391 @@
-.score-grid article {
-  display: grid;
-  gap: 8px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+/* Exams page: a statement about how assessment works, when it happens, the
+   assessment types as a table, scoring set as a sum on blue, registration
+   and the busy seasons, and how universities use IB scores. Shared pieces
+   (page intro, .statement, .pair, .block, .split, .prose, table.t, .cols,
+   .huge, .steps, .band) come from styles.css. */
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-.score-grid strong {
-  color: var(--navy);
-  font-size: 1.55rem;
+/* No lone words at the end of headings and paragraphs. */
+main h1,
+main h2,
+main h3 {
+  text-wrap: balance;
 }
 
-.score-grid span {
+main p {
+  text-wrap: pretty;
+}
+
+/* Big section headings on this page. */
+.types h2,
+.score-head h2,
+.uni h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6.25vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- More than one May exam ---------- */
+.more {
+  padding-top: clamp(8px, 1.9vw, 24px);
+  padding-bottom: clamp(40px, 5.6vw, 72px);
+}
+
+/* ---------- During the year / In May ---------- */
+.when {
+  padding-top: 0;
+  padding-bottom: clamp(56px, 6.9vw, 88px);
+}
+
+.when .block {
+  display: flex;
+  min-height: clamp(180px, 18vw, 230px);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.when .block h3 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.when .block p {
+  max-width: 480px;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Assessment types table ---------- */
+.types h2 {
+  margin-bottom: clamp(24px, 2.8vw, 36px);
+}
+
+.types table.t {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.types table.t tbody th {
+  width: 21%;
+  padding-top: 18px;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.types table.t tbody th small {
+  display: block;
+  margin-top: 6px;
   color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 
-.exam-grid p {
-  color: var(--muted);
-  font-size: 1rem;
+.types table.t td {
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
-.exam-grid article {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(24, 44, 70, 0.05);
+.types table.t td.w {
+  width: 15%;
+  font-weight: 700;
 }
 
-.exam-grid,
-.score-grid {
+/* ---------- Scoring, set as a sum on blue ---------- */
+.score-head {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: clamp(20px, 4.5vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3.4vw, 44px);
 }
 
-.exam-grid article,
-.score-grid article {
-  padding: 22px;
+.score-head p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.45;
 }
 
-@media (max-width: 1050px)  {
-.exam-grid,
-.score-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+.sum > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-@media (max-width: 760px)  {
-.exam-grid,
-.score-grid {
+.sum h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.1vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.sum h3 small {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.sum .pts {
+  min-width: clamp(0px, 22vw, 280px);
+  margin: 0;
+  font-size: clamp(3.4rem, 10.3vw, 8.25rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sum .calc {
+  margin-right: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.48em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  vertical-align: 0.12em;
+}
+
+.sum .total {
+  border-top: 4px solid #fff;
+}
+
+.sum .min {
+  margin-top: 28px;
+  padding: clamp(20px, 2.4vw, 26px) clamp(20px, 2.6vw, 32px);
+  color: var(--ink);
+  background: var(--gold);
+  border-top: 0;
+}
+
+.sum .min h3 small {
+  color: var(--ink);
+}
+
+/* ---------- Registration ---------- */
+.reg {
+  padding-bottom: clamp(40px, 5.6vw, 72px);
+}
+
+/* The blue band already separates this section, so no rule on top. */
+.section.score + .section.split.reg {
+  border-top: 0;
+}
+
+.reg .cols {
+  margin: 28px 0 22px;
+}
+
+.reg .huge {
+  font-size: clamp(2.6rem, 5.9vw, 4.75rem);
+}
+
+.reg .cols p {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+}
+
+/* ---------- The busy seasons ---------- */
+.seasons {
+  padding-top: 0;
+}
+
+.seasons .say {
+  max-width: 1060px;
+  margin: 0 0 clamp(28px, 3.2vw, 40px);
+  font-size: clamp(1.35rem, 2.7vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.seasons .steps h3.num {
+  margin: 0 0 22px;
+  font-size: clamp(2.4rem, 6.9vw, 5.5rem);
+}
+
+.seasons .steps p {
+  font-size: 1.125rem;
+}
+
+/* ---------- How universities use IB scores ---------- */
+.uni .say {
+  max-width: 1000px;
+  margin: 24px 0 clamp(28px, 3.4vw, 44px);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.uni .cols h3 {
+  font-size: clamp(1.3rem, 2vw, 1.625rem);
+}
+
+.uni .cols p {
+  max-width: 480px;
+  font-size: clamp(1.1rem, 1.65vw, 1.3rem);
+}
+
+.uni .pill {
+  margin: 6px 0 0;
+}
+
+/* The two side-by-side sections here have long headings, so their heading
+   column is a little wider than the shared one. */
+@media (min-width: 901px) {
+  .criteria,
+  .reg {
+    grid-template-columns: minmax(260px, 0.46fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 900px) {
+  .score-head {
     grid-template-columns: 1fr;
+  }
+
 }
+
+/* Tablets: juniors and seniors stay side by side until phone width, the
+   two university notes until the pill link no longer fits. */
+@media (min-width: 521px) and (max-width: 900px) {
+  .reg .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reg .cols > div {
+    padding: 22px 24px 8px 0;
+  }
+
+  .reg .cols > div + div {
+    padding-left: 24px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+  .uni .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uni .cols > div {
+    padding: 22px 24px 8px 0;
+  }
+
+  .uni .cols > div + div {
+    padding-left: 24px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* The three seasons stay in one row down to 600px, then stack (never two
+   and one). */
+@media (min-width: 600px) and (max-width: 900px) {
+  .seasons .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .seasons .steps > div {
+    padding-right: clamp(16px, 2.6vw, 24px);
+  }
+
+  .seasons .steps > div + div {
+    padding-left: clamp(16px, 2.6vw, 24px);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 599px) {
+  .seasons .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .seasons .steps > div,
+  .seasons .steps > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .seasons .steps > div + div {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 760px) {
+  .when .block {
+    min-height: 0;
+  }
+
+  /* The table stacks into one block per assessment. */
+  .types table.t tbody tr {
+    padding: 18px 0;
+  }
+
+  .types table.t tbody th {
+    width: auto;
+    margin-bottom: 10px;
+    padding-top: 0;
+  }
+
+  .types table.t td {
+    padding: 4px 0;
+  }
+
+  .types table.t td.w {
+    width: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Smaller title on phones so it breaks into three even lines. */
+  .page-hero h1 {
+    font-size: clamp(2.2rem, 10.6vw, 2.7rem);
+  }
+
+  .page-hero h1 br {
+    display: none;
+  }
+
+  .sum > div {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sum .pts {
+    min-width: 0;
+    text-align: left;
+  }
 }

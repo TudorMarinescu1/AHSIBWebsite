@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
-    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png?v=2">
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="manifest" href="../site.webmanifest">
     <title>Exams | Agoura High School IB Program</title>
     <meta name="description" content="IB exams, assessments, registration, and college credit information.">
     <meta property="og:type" content="website">
@@ -20,153 +22,133 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=reveal-3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+    <link rel="stylesheet" href="../styles.css?v=revamp-8">
     <script src="../site.js?v=pin-3" defer></script>
-    <link rel="stylesheet" href="exams.css?v=9a9535a">
-    <link rel="stylesheet" href="../navigation.css?v=4">
-    <script src="../navigation.js?v=footer-focus-1" defer></script>
+    <link rel="stylesheet" href="exams.css?v=revamp-1">
+    <link rel="stylesheet" href="../navigation.css?v=revamp-1">
+    <script src="../navigation.js?v=revamp-3" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="../home/index.html" aria-label="Agoura High School IB home"><span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span><span><strong>Agoura High School</strong><small>International Baccalaureate</small></span></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span class="mobile-menu-icon" aria-hidden="true"></span></button>
       <nav id="primary-nav" class="nav" aria-label="Primary">
-        <details class="nav-dropdown"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a href="../faq/index.html">FAQ</a></div></details><a href="../diploma/index.html">Diploma</a><details class="nav-dropdown is-active"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a class="is-active" href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
+        <details class="nav-dropdown"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a href="../faq/index.html">FAQ</a></div></details><details class="nav-dropdown"><summary>Pathways<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../diploma/index.html">IB Diploma</a><a href="../certificate/index.html">IB Certificate</a><a href="../merit-scholar/index.html">IB Merit Scholar</a></div></details><details class="nav-dropdown is-active"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a class="is-active" href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
       </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <section class="page-hero">
-        <p class="eyebrow">Assessments</p>
-        <h1>Exams, assessment, and college credit</h1>
-        <p>IB classes combine school-year internal assessments with externally evaluated work and May exams. The structure helps keep standards consistent across IB schools worldwide.</p>
+        <p class="crumb">Courses › <b>Exams</b></p>
+        <h1>Exams, assessment,<br> and college credit</h1>
+        <p class="lead">IB classes combine school-year internal assessments with externally evaluated work and May exams. The structure helps keep standards consistent across IB schools worldwide.</p>
       </section>
-      <section class="section two-column">
-        <div>
-          <p class="eyebrow">How Assessment Works</p>
-          <h2>More than one May exam</h2>
-          <p>
-            IB assessment is spread across the course. Students complete classroom
-            work, internal assessments, externally assessed tasks, and final exams.
-            This means the grade is not based only on one test day; students build
-            evidence of learning through several formats.
-          </p>
-          <p>
-            The assessment model is designed around set criteria. Students are not
-            ranked against classmates. Instead, their work is evaluated against IB
-            expectations for the subject, and work may be reviewed by examiners
-            outside the school to support consistency across IB programs.
-          </p>
-        </div>
-        <div class="callout">
-          <h3>Key idea</h3>
-          <p>
-            Internal assessments happen during the year. External assessments and
-            most written exams happen near the end of the course in May.
-          </p>
+
+      <section class="section statement more">
+        <h2 class="visually-hidden">How assessment works</h2>
+        <p>It's more than one May exam. IB assessment is spread across the course: <b>classroom work, internal assessments, externally assessed tasks,</b> and <b>final exams</b>. So your grade isn't based only on one test&nbsp;day.</p>
+      </section>
+
+      <section class="section pair when">
+        <div class="block gold"><h3>During the year</h3><p>Internal assessments happen during the year.</p></div>
+        <div class="block blue"><h3>In May</h3><p>External assessments and most written exams happen near the end of the course in May.</p></div>
+      </section>
+
+      <section class="section split criteria">
+        <h2>Judged against criteria, not classmates</h2>
+        <div class="prose">
+          <p class="big">The assessment model is designed around set criteria. Students are not ranked against classmates.</p>
+          <p>Your work is evaluated against IB expectations for the subject, and it may be reviewed by examiners outside the school to support consistency across IB programs. You build evidence of learning through several formats.</p>
         </div>
       </section>
 
-      <section class="section band">
-        <div class="section-heading">
-          <p class="eyebrow">Assessment Types</p>
-          <h2>What students complete</h2>
-        </div>
-        <div class="exam-grid">
-          <article><h3>Internal assessments</h3><p>Each IB subject includes an internal assessment, often called an IA. Depending on the class, this may be a research paper, oral exam, presentation, lab investigation, historical investigation, performance element, film production work, or mathematical exploration. Teachers mark IAs using IB criteria, and samples can be submitted to IB for moderation.</p></article>
-          <article><h3>External exams</h3><p>Most IB courses end with written exams in May. These exams are proctored at school, then sent to IB for scoring by trained examiners. The questions usually ask students to apply knowledge, interpret sources or data, solve problems, and construct written responses rather than simply recall facts.</p></article>
-          <article><h3>Externally assessed coursework</h3><p>Some subjects include major work completed during the year and submitted externally instead of being scored only by the classroom teacher. Arts, language, and other performance or production-based courses may include supervised work, portfolios, recordings, or written components sent to IB examiners.</p></article>
-          <article><h3>Core assessments</h3><p>The Extended Essay and Theory of Knowledge are assessed separately from subject exams and can contribute bonus points. CAS is not scored with points, but it must be completed for diploma eligibility. Students should track core milestones alongside class assessments.</p></article>
-        </div>
+      <section class="section ruled types">
+        <h2>What students complete</h2>
+        <table class="t">
+          <thead><tr><th scope="col">Assessment</th><th scope="col">When</th><th scope="col">Who scores it</th><th scope="col">What it looks like</th></tr></thead>
+          <tbody>
+            <tr id="ia">
+              <th scope="row">Internal assessments<small>Often called an IA. Every IB subject includes one.</small></th>
+              <td class="w" data-label="When">During the year</td>
+              <td data-label="Who scores it">Your teacher marks it using IB criteria. Samples can be submitted to IB for moderation.</td>
+              <td data-label="What it looks like">Depends on the class: a research paper, oral exam, presentation, lab investigation, historical investigation, performance element, film production work, or mathematical exploration.</td>
+            </tr>
+            <tr>
+              <th scope="row">External exams<small>Most IB courses end with them.</small></th>
+              <td class="w" data-label="When">May</td>
+              <td data-label="Who scores it">Proctored at school, then sent to IB for scoring by trained examiners.</td>
+              <td data-label="What it looks like">Written exams. Questions usually ask you to apply knowledge, interpret sources or data, solve problems, and construct written responses rather than simply recall facts.</td>
+            </tr>
+            <tr>
+              <th scope="row">Externally assessed coursework<small>In some subjects.</small></th>
+              <td class="w" data-label="When">Completed during the year</td>
+              <td data-label="Who scores it">Submitted to IB examiners instead of being scored only by the classroom teacher.</td>
+              <td data-label="What it looks like">Major work done during the year. Arts, language, and other performance or production-based courses may include supervised work, portfolios, recordings, or written components.</td>
+            </tr>
+            <tr>
+              <th scope="row">Core assessments<small><a href="../diploma/index.html#ee">Extended Essay</a>, <a href="../diploma/index.html#tok">TOK</a>, and <a href="../diploma/index.html#cas">CAS</a>.</small></th>
+              <td class="w" data-label="When">Track core milestones alongside class assessments</td>
+              <td data-label="Who scores it">The Extended Essay and TOK are assessed separately from subject exams and can add bonus points.</td>
+              <td data-label="What it looks like">CAS is not scored with points, but it must be completed for diploma eligibility.</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
-      <section class="section">
-        <div class="section-heading">
-          <p class="eyebrow">Scoring</p>
+      <section class="section band blue score">
+        <div class="score-head">
           <h2>How results are reported</h2>
-          <p>
-            IB subject scores use a 1-7 scale. The Extended Essay and Theory of
-            Knowledge use letter grades that can add up to 3 bonus points. The full
-            diploma is awarded with a minimum of 24 out of 45 possible points when
-            all diploma conditions are met.
-          </p>
+          <p>Each IB subject is scored on a 1-7 scale. The Extended Essay and Theory of Knowledge get letter grades that can add up to 3 bonus points.</p>
         </div>
-        <div class="score-grid">
-          <article><strong>6 subjects</strong><span>Each subject can earn up to 7 points.</span></article>
-          <article><strong>42 subject points</strong><span>Six subjects times 7 points each.</span></article>
-          <article><strong>3 core points</strong><span>Possible bonus points from TOK and the Extended Essay.</span></article>
-          <article><strong>24 minimum</strong><span>Minimum diploma score when conditions are met.</span></article>
+        <div class="sum">
+          <div><h3>Subject points<small>6 subjects, and each subject can earn up to 7 points.</small></h3><p class="pts"><span class="calc">6 × 7 =</span> 42</p></div>
+          <div><h3>Core bonus points<small>Possible bonus points from TOK and the Extended Essay.</small></h3><p class="pts">+3</p></div>
+          <div class="total"><h3>Possible points</h3><p class="pts">45</p></div>
+          <div class="min"><h3>Minimum diploma score<small>Out of 45, when all diploma conditions are met.</small></h3><p class="pts">24</p></div>
         </div>
       </section>
 
-      <section class="section band two-column">
-        <div>
-          <p class="eyebrow">Registration and Timing</p>
-          <h2>What happens during junior and senior year</h2>
-          <p>
-            Students register for IB assessments through the school. Juniors
-            generally register for SL courses they are completing that year. Seniors
-            register for all IB courses they are taking or finishing in senior year.
-            Students should always confirm language-course timing and exceptions
-            with the coordinator.
-          </p>
-          <p>
-            The busiest assessment windows often overlap with college applications,
-            CAS reviews, Extended Essay drafts, TOK work, and final exam
-            preparation. A strong plan spreads work across the two years and avoids
-            treating May exams as the only deadline that matters.
-          </p>
-        </div>
-        <div class="feature-list">
-          <div><h3>Fall</h3><p>Exam registration, senior college applications, IA topic selection, TOK planning, CAS progress checks, and EE drafting can overlap.</p></div>
-          <div><h3>Winter</h3><p>Students may complete oral work, research, lab drafts, TOK submissions, and Extended Essay milestones.</p></div>
-          <div><h3>Spring</h3><p>Internal assessment scores, predicted grades, submitted samples, CAS interviews, and May exams become the focus.</p></div>
+      <section class="section split reg" id="register">
+        <h2>What happens during junior and senior year</h2>
+        <div class="prose">
+          <p class="big">Students register for IB assessments through the school.</p>
+          <div class="cols" style="--n: 2">
+            <div><span class="huge">Juniors</span><p>Generally register for the SL courses they are completing that year.</p></div>
+            <div><span class="huge">Seniors</span><p>Register for all IB courses they are taking or finishing in senior year.</p></div>
+          </div>
+          <p>Always confirm language-course timing and exceptions with the coordinator.</p>
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-heading">
-          <p class="eyebrow">College Credit</p>
-          <h2>How universities use IB scores</h2>
-          <p>
-            Colleges and universities set their own IB credit policies. UC campuses
-            may award credit for a completed IB Diploma with qualifying scores and
-            often award credit for individual Higher Level exams. Students should
-            check policies for each college, major, and exam level because rules can
-            differ by campus and department.
-          </p>
+      <section class="section seasons">
+        <p class="say">The busiest assessment windows often overlap with college applications, CAS reviews, Extended Essay drafts, TOK work, and final exam preparation. A strong plan spreads the work across both years and doesn't treat May exams as the only deadline that matters.</p>
+        <div class="steps" style="--n: 3">
+          <div><h3 class="num">Fall</h3><p>Exam registration, senior college applications, IA topic selection, TOK planning, CAS progress checks, and EE drafting can overlap.</p></div>
+          <div><h3 class="num">Winter</h3><p>You may complete oral work, research, lab drafts, TOK submissions, and Extended Essay milestones.</p></div>
+          <div><h3 class="num">Spring</h3><p>Internal assessment scores, predicted grades, submitted samples, CAS interviews, and May exams become the focus.</p></div>
+        </div>
+      </section>
+
+      <section class="section ruled uni">
+        <h2>How universities use IB scores</h2>
+        <p class="say">Colleges and universities set their own IB credit policies.</p>
+        <div class="cols" style="--n: 2">
+          <div><h3>UC campuses</h3><p>May award credit for a completed IB Diploma with qualifying scores, and often award credit for individual Higher Level exams.</p></div>
+          <div><h3>Check each one</h3><p>Look up the policy for each college, major, and exam level, because rules can differ by campus and department.</p><p><a class="pill" href="../university-admissions/index.html">University Admissions <span aria-hidden="true">→</span></a></p></div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-cta">
-        <div>
-          <p class="footer-kicker">Contact</p>
-          <h2>Questions about IB at AHS?</h2>
-        </div>
-        <div class="footer-contacts">
-          <div class="footer-contact">
-            <p class="footer-contact-role">IB Diploma Program Coordinator</p>
-            <p class="footer-contact-name">Todd Shipley</p>
-            <a class="footer-button" href="mailto:tshipley@lvusd.org">Email the coordinator</a>
-          </div>
-          <div class="footer-contact">
-            <p class="footer-contact-role">IB Student Board</p>
-            <p class="footer-contact-name">Student presidents</p>
-            <a class="footer-button footer-button--outline" href="../student-board/index.html">Contact the board</a>
-          </div>
-        </div>
-      </div>
+      <p class="footer-ask">Questions about IB at AHS? Email Todd Shipley, the IB Diploma Program Coordinator <a class="pill pill--gold" href="mailto:tshipley@lvusd.org">Email the coordinator</a> or ask the student presidents of the IB Student Board. <a class="pill" href="../student-board/index.html">Contact the board</a></p>
 
-      <div class="footer-bottom">
+      <div class="footer-row">
         <a class="footer-brand" href="../home/index.html" aria-label="Agoura High School IB home">
           <span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span>
           <p><strong>Agoura High School</strong><span>An IB World School</span></p>
         </a>
-        <div class="footer-feedback">
-          <a class="footer-feedback-item" href="https://github.com/TudorMarinescu1/AHSIBWebsite/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Something broken on this site?</span></a>
-          <a class="footer-feedback-item" href="https://docs.google.com/forms/d/e/1FAIpQLSffCVQtUunm7ODuhY-BcAkSlTtlQu4CC2NP4nTqhvu0m_oLRw/viewform" target="_blank" rel="noopener noreferrer"><strong>Suggestion box</strong><span>Ideas for IB at AHS or this site.</span></a>
-        </div>
+        <a class="footer-feedback-item" href="https://github.com/TudorMarinescu1/AHSIBWebsite/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Something broken on this site?</span></a>
+        <a class="footer-feedback-item" href="https://docs.google.com/forms/d/e/1FAIpQLSffCVQtUunm7ODuhY-BcAkSlTtlQu4CC2NP4nTqhvu0m_oLRw/viewform" target="_blank" rel="noopener noreferrer"><strong>Suggestion box</strong><span>Ideas for IB at AHS or this site.</span></a>
       </div>
 
       <div class="footer-meta">
