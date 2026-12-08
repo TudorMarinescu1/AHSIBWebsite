@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
-    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png?v=2">
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="manifest" href="../site.webmanifest">
     <title>FAQ | Agoura High School IB Program</title>
     <meta name="description" content="Answers to common questions about the IB Program at Agoura High School: sign-up, the diploma, workload, exams, and college.">
     <meta property="og:type" content="website">
@@ -20,176 +22,228 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=reveal-3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+    <link rel="stylesheet" href="../styles.css?v=revamp-8">
     <script src="../site.js?v=pin-3" defer></script>
-    <link rel="stylesheet" href="faq.css?v=expand-2">
-    <script src="faq.js?v=expand-1" defer></script>
-    <link rel="stylesheet" href="../navigation.css?v=4">
-    <script src="../navigation.js?v=footer-focus-1" defer></script>
+    <link rel="stylesheet" href="faq.css?v=revamp-2">
+    <script src="faq.js?v=revamp-7" defer></script>
+    <link rel="stylesheet" href="../navigation.css?v=revamp-1">
+    <script src="../navigation.js?v=revamp-3" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="../home/index.html" aria-label="Agoura High School IB home"><span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span><span><strong>Agoura High School</strong><small>International Baccalaureate</small></span></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span class="mobile-menu-icon" aria-hidden="true"></span></button>
       <nav id="primary-nav" class="nav" aria-label="Primary">
-        <details class="nav-dropdown is-active"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a class="is-active" href="../faq/index.html">FAQ</a></div></details><a href="../diploma/index.html">Diploma</a><details class="nav-dropdown"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
+        <details class="nav-dropdown is-active"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a class="is-active" href="../faq/index.html">FAQ</a></div></details><details class="nav-dropdown"><summary>Pathways<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../diploma/index.html">IB Diploma</a><a href="../certificate/index.html">IB Certificate</a><a href="../merit-scholar/index.html">IB Merit Scholar</a></div></details><details class="nav-dropdown"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
       </nav>
     </header>
 
-    <main>
-      <section class="page-hero faq-hero">
-        <p class="eyebrow">FAQ</p>
+    <main id="main" tabindex="-1">
+      <section class="page-hero">
+        <p class="crumb"><a href="../home/index.html">Home</a> › <b>FAQ</b></p>
         <h1>Questions, answered.</h1>
-        <p>The things students and families ask most about IB at Agoura High: signing up, the diploma, workload, exams, and college.</p>
-        <label class="faq-search">
-          <span class="visually-hidden">Search the questions</span>
-          <input type="search" placeholder="Search questions, like &ldquo;GPA&rdquo; or &ldquo;exams&rdquo;" autocomplete="off">
-        </label>
+        <p class="lead">The things students and families ask most about IB at Agoura High: signing up, the diploma, workload, exams, and college.</p>
       </section>
 
-      <section class="faq">
+      <section class="section band blue faq-finder" aria-label="Search and topics">
+        <label class="faq-search">
+          <input type="search" placeholder="Search questions, like &ldquo;GPA&rdquo; or &ldquo;exams&rdquo;" autocomplete="off">
+          <span class="faq-search-name">Search<span class="visually-hidden"> the questions</span></span>
+        </label>
         <nav class="faq-index" aria-label="FAQ topics">
-          <p class="faq-index-label">Topics</p>
+          <span class="faq-index-label">25 questions in six topics:</span>
           <a href="#signing-up"><span>Signing up</span><small>5</small></a>
           <a href="#the-diploma"><span>The diploma</span><small>4</small></a>
           <a href="#workload"><span>Workload</span><small>3</small></a>
           <a href="#exams-and-scores"><span>Exams and scores</span><small>4</small></a>
           <a href="#college"><span>College</span><small>3</small></a>
+          <a href="#ib-terms"><span>IB terms</span><small>6</small></a>
         </nav>
+      </section>
 
-        <div class="faq-groups">
-          <p class="faq-empty" hidden>No questions match that search. Try another word, or email the coordinator below.</p>
+      <div class="faq-groups">
+        <p class="faq-empty" hidden>No questions match that search. Try another word, or email the coordinator below.</p>
 
-          <section class="faq-group" id="signing-up">
+        <section class="faq-group section split" id="signing-up">
+          <div class="faq-group-head">
             <h2>Signing up</h2>
-            <details class="faq-item">
-              <summary><span class="faq-num">01</span><span class="faq-q">Do I need a certain GPA or a teacher recommendation to take IB?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>No. IB at AHS is open to any junior or senior who wants the challenge. There&rsquo;s no GPA cutoff or recommendation to collect. Talk with your counselor about whether your schedule and workload make sense.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">02</span><span class="faq-q">IB starts in 11th grade. What should I do in 9th and 10th?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Build a strong base: keep going in a world language, stay on track in math, and try honors classes in subjects you might take at HL. The <a href="../students/index.html">For Students</a> page has a fuller prep checklist.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">03</span><span class="faq-q">Which world languages can I take for IB?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>AHS offers IB Spanish and IB Chinese. If you&rsquo;re new to Chinese, IB Chinese Ab Initio is built for beginners. See the <a href="../courses/index.html">course catalog</a> for levels and sequences.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">04</span><span class="faq-q">Can I take an IB class over the summer?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>No. IB courses run during the regular school year because they lead to exams and assessments the IB schedules each spring.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">05</span><span class="faq-q">Will my 504 plan or IEP carry over to IB classes and exams?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Yes, support carries over in class. For IB exams, the IB has its own approval process for accommodations (like extra time), so let the coordinator know early in the year.</p></div>
-            </details>
-          </section>
+            <p class="faq-count note">5 questions</p>
+          </div>
+          <div class="faq-topic-body" id="signing-up-questions">
+            <div>
+              <details class="faq-item">
+                <summary><span class="faq-q">Is there a GPA requirement in order to take IB?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>No. IB at AHS is open to any junior or senior. There is no GPA cutoff. Talk with <a href="https://sites.google.com/lvusd.org/ahscounseling/home" target="_blank" rel="noopener noreferrer">your counselor</a> about whether your schedule and workload make sense.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">IB starts in 11th grade. What should I do in 9th and 10th?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Build a strong base: keep going in a world language, stay on track in math, and try honors classes in subjects you might take at HL. The <a href="../students/index.html">For Students</a> page has a fuller prep checklist.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Which world languages can I take for IB?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>AHS offers IB Spanish and IB Chinese. If you&rsquo;re new to Chinese, IB Chinese Ab Initio is built for beginners. See the <a href="../courses/index.html">course catalog</a> for levels and sequences.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Can I take an IB class over the summer?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>No. IB courses run during the regular school year because they lead to exams and assessments the IB schedules each spring.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Will my 504 plan or IEP carry over to IB classes and exams?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Yes, support carries over in class. For IB exams, the IB has its own approval process for accommodations (like extra time), so let the coordinator know early in the year.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
 
-          <section class="faq-group" id="the-diploma">
+        <section class="faq-group section split" id="the-diploma">
+          <div class="faq-group-head">
             <h2>The diploma</h2>
-            <details class="faq-item">
-              <summary><span class="faq-num">06</span><span class="faq-q">What does it take to earn the full IB Diploma?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Six subjects (three at Higher Level and three at Standard Level) plus the core: Theory of Knowledge, the Extended Essay, and CAS (Creativity, Activity, Service). The <a href="../diploma/index.html">Diploma page</a> lays it out.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">07</span><span class="faq-q">What&rsquo;s the difference between the diploma and course certificates?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Diploma students follow the full two-year plan. Certificate students pick individual IB classes that fit their interests and take those exams. Each passed exam earns a certificate for that subject.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">08</span><span class="faq-q">What&rsquo;s the difference between HL and SL?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Higher Level goes deeper and lasts longer: about 240 hours of class versus about 150 for Standard Level. At AHS, HL classes take both junior and senior year, and most SL classes take one.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">09</span><span class="faq-q">Do I need extra credits to graduate with the IB Diploma?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>No. IB classes also count toward your AHS graduation requirements, so diploma students graduate with both.</p></div>
-            </details>
-          </section>
+            <p class="faq-count note">4 questions</p>
+          </div>
+          <div class="faq-topic-body" id="the-diploma-questions">
+            <div>
+              <details class="faq-item">
+                <summary><span class="faq-q">What does it take to earn the full IB Diploma?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Six subjects (three at <a href="../courses/index.html#hl-sl">Higher Level and three at Standard Level</a>) plus the core: <a href="../diploma/index.html#tok">Theory of Knowledge</a>, the <a href="../diploma/index.html#ee">Extended Essay</a>, and <a href="../diploma/index.html#cas">CAS</a> (Creativity, Activity, Service). The <a href="../diploma/index.html">Diploma page</a> lays it out.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What&rsquo;s the difference between the diploma and course certificates?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Diploma students follow the full two-year plan. <a href="../certificate/index.html">Certificate students</a> pick individual IB classes that fit their interests and take those exams. Each passed exam earns a certificate for that subject.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What&rsquo;s the difference between HL and SL?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Higher Level goes deeper and lasts longer: about 240 hours of class versus about 150 for Standard Level. At AHS, HL classes take both junior and senior year, and most SL classes take one.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Do I need extra credits to graduate with the IB Diploma?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>No. IB classes also count toward your AHS graduation requirements, so diploma students graduate with both.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
 
-          <section class="faq-group" id="workload">
+        <section class="faq-group section split" id="workload">
+          <div class="faq-group-head">
             <h2>Workload</h2>
-            <details class="faq-item">
-              <summary><span class="faq-num">10</span><span class="faq-q">How hard is IB, honestly?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>It&rsquo;s demanding, especially the diploma, but it&rsquo;s spread across two years and lots of the work is long projects rather than nightly busywork. Time management matters more than being a genius.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">11</span><span class="faq-q">Can I still take AP classes and electives?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Usually, yes. Many students mix IB with AP or electives. Try your plan in the <a href="../planner/index.html">Schedule Builder</a> to see what fits.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">12</span><span class="faq-q">Will I still have time for sports, arts, and a job?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Plenty of IB students do. CAS even counts many of those activities. Ask the <a href="../student-board/index.html">IB Student Board</a> how current students balance it.</p></div>
-            </details>
-          </section>
+            <p class="faq-count note">3 questions</p>
+          </div>
+          <div class="faq-topic-body" id="workload-questions">
+            <div>
+              <details class="faq-item">
+                <summary><span class="faq-q">How hard is IB, honestly?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>It&rsquo;s demanding, especially the diploma, but it&rsquo;s spread across two years and lots of the work is long projects rather than nightly busywork. Time management matters more than being a genius.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Can I still take AP classes and electives?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Usually, yes. Many students mix IB with AP or electives. Try your plan in the <a href="../planner/index.html">Schedule Builder</a> to see what fits.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Will I still have time for sports, arts, and a job?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Plenty of IB students do. CAS even counts many of those activities. Ask the <a href="../student-board/index.html">IB Student Board</a> how current students balance it.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
 
-          <section class="faq-group" id="exams-and-scores">
+        <section class="faq-group section split" id="exams-and-scores">
+          <div class="faq-group-head">
             <span id="exams" aria-hidden="true"></span>
             <h2>Exams and scores</h2>
-            <details class="faq-item">
-              <summary><span class="faq-num">13</span><span class="faq-q">When are IB exams, and who signs me up?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Exams are in May. The school registers you. Juniors test in SL classes they finish that year, and seniors test in all their IB classes. See <a href="../exams/index.html">Exams</a> for details.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">14</span><span class="faq-q">How is IB scored?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Each subject is scored 1 to 7, and Theory of Knowledge plus the Extended Essay add up to 3 more points, for 45 total. The diploma takes at least 24 points, plus a few other conditions.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">15</span><span class="faq-q">What happens if I don&rsquo;t earn the diploma?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>You still graduate from AHS, and you keep a certificate for each IB exam you pass. Colleges see the challenging classes you took either way.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">16</span><span class="faq-q">Do IB classes count as weighted in my GPA?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Most do. A few first-year language classes may not, so check the course notes in the <a href="../courses/index.html">catalog</a> or ask your counselor.</p></div>
-            </details>
-          </section>
+            <p class="faq-count note">4 questions</p>
+          </div>
+          <div class="faq-topic-body" id="exams-and-scores-questions">
+            <div>
+              <details class="faq-item">
+                <summary><span class="faq-q">When are IB exams, and who signs me up?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Exams are in May. The school registers you. Juniors test in SL classes they finish that year, and seniors test in all their IB classes. See <a href="../exams/index.html">Exams</a> for details.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">How is IB scored?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Each subject is scored 1 to 7, and Theory of Knowledge plus the Extended Essay add up to 3 more points, for 45 total. The diploma takes at least 24 points, plus a few other conditions.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What happens if I don&rsquo;t earn the diploma?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>You still graduate from AHS, and you keep a certificate for each IB exam you pass. Colleges see the challenging classes you took either way.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Do IB classes count as weighted in my GPA?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Most do. A few first-year language classes may not, so check the course notes in the <a href="../courses/index.html">catalog</a> or ask <a href="https://sites.google.com/lvusd.org/ahscounseling/home" target="_blank" rel="noopener noreferrer">your counselor</a>.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
 
-          <section class="faq-group" id="college">
+        <section class="faq-group section split" id="college">
+          <div class="faq-group-head">
             <h2>College</h2>
-            <details class="faq-item">
-              <summary><span class="faq-num">17</span><span class="faq-q">Will I get college credit for IB?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>It depends on the college. The UCs give credit for strong HL exam scores and for a completed diploma. Most colleges don&rsquo;t give credit for SL exams. Check each school&rsquo;s IB policy.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">18</span><span class="faq-q">Does IB help with college admissions?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>Colleges want to see that you took the hardest classes that made sense for you, and IB is one clear way to show that. It&rsquo;s a strong signal, not a guarantee.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-num">19</span><span class="faq-q">Where have AHS IB students gone to college?</span><span class="faq-toggle" aria-hidden="true"><span>Open</span><span>Close</span></span></summary>
-              <div class="faq-a"><p>See <a href="../university-admissions/index.html">University Admissions</a> for recent commitments, and <a href="../alumni/index.html">Alumni</a> for stories from past IB students.</p></div>
-            </details>
-          </section>
-        </div>
-      </section>
+            <p class="faq-count note">3 questions</p>
+          </div>
+          <div class="faq-topic-body" id="college-questions">
+            <div>
+              <details class="faq-item">
+                <summary><span class="faq-q">Will I get college credit for IB?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>It depends on the college. The UCs give credit for strong HL exam scores and for a completed diploma. Most colleges don&rsquo;t give credit for SL exams. Check each school&rsquo;s IB policy.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Does IB help with college admissions?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>Colleges want to see that you took the hardest classes that made sense for you, and IB is one clear way to show that. It&rsquo;s a strong signal, not a guarantee.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">Where have AHS IB students gone to college?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>See <a href="../university-admissions/index.html">University Admissions</a> for recent commitments, and <a href="../alumni/index.html">Alumni</a> for stories from past IB students.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
+        <section class="faq-group section split" id="ib-terms">
+          <div class="faq-group-head">
+            <h2>IB terms</h2>
+            <p class="faq-count note">6 questions</p>
+          </div>
+          <div class="faq-topic-body" id="ib-terms-questions">
+            <div>
+              <details class="faq-item">
+                <summary><span class="faq-q">What do HL and SL mean?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p><a href="../courses/index.html#hl-sl">Higher Level (HL) and Standard Level (SL)</a> are the two levels of an IB class. HL goes deeper: about 240 hours of class versus about 150 for SL. At AHS, HL classes generally take both junior and senior year, and most SL classes take one. Diploma students take three or four of their six subjects at HL and the rest at SL.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What is the core?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>The <a href="../diploma/index.html#core">core</a> is the three parts of the diploma outside your six subjects: Theory of Knowledge, the Extended Essay and CAS. Diploma students do all three. Together, TOK and the Extended Essay can add up to 3 points to your diploma score.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What is TOK?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p><a href="../diploma/index.html#tok">Theory of Knowledge</a> (TOK) is a diploma class about how we know what we know. You compare ways of knowing, such as reason, language, emotion and perception, and apply them across your subjects. At AHS, TOK is a zero period class, so it meets before first period. It&rsquo;s assessed with an exhibition and a 1,600-word essay.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What is the Extended Essay (EE)?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>The <a href="../diploma/index.html#ee">Extended Essay</a> is a 4,000-word independent research paper on a topic you choose, approved by an AHS advisor. It&rsquo;s practice for university-style research: narrowing a question, finding sources, drafting and revising. Every diploma student writes one.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What is CAS?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p><a href="../diploma/index.html#cas">CAS</a> stands for Creativity, Activity, Service. Diploma students take part in meaningful experiences outside class, from the arts to sports to volunteering, and reflect on how they&rsquo;ve grown. CAS runs for at least 18 months and includes one longer CAS project. It isn&rsquo;t graded, but you need to finish it to earn the diploma.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary><span class="faq-q">What is an IA?</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+                <div class="faq-a"><p>An <a href="../exams/index.html#ia">internal assessment</a> (IA) is the coursework part of an IB class, and every IB subject has one. Depending on the class, it&rsquo;s a research paper, oral exam, presentation, lab investigation, mathematical exploration or another project. Your teacher marks it using IB criteria, the IB checks a sample of the marks, and it counts toward your IB score in that subject.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-cta">
-        <div>
-          <p class="footer-kicker">Contact</p>
-          <h2>Questions about IB at AHS?</h2>
-        </div>
-        <div class="footer-contacts">
-          <div class="footer-contact">
-            <p class="footer-contact-role">IB Diploma Program Coordinator</p>
-            <p class="footer-contact-name">Todd Shipley</p>
-            <a class="footer-button" href="mailto:tshipley@lvusd.org">Email the coordinator</a>
-          </div>
-          <div class="footer-contact">
-            <p class="footer-contact-role">IB Student Board</p>
-            <p class="footer-contact-name">Student presidents</p>
-            <a class="footer-button footer-button--outline" href="../student-board/index.html">Contact the board</a>
-          </div>
-        </div>
-      </div>
+      <p class="footer-ask">Questions about IB at AHS? Email Todd Shipley, the IB Diploma Program Coordinator <a class="pill pill--gold" href="mailto:tshipley@lvusd.org">Email the coordinator</a> or ask the student presidents of the IB Student Board. <a class="pill" href="../student-board/index.html">Contact the board</a></p>
 
-      <div class="footer-bottom">
+      <div class="footer-row">
         <a class="footer-brand" href="../home/index.html" aria-label="Agoura High School IB home">
           <span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span>
           <p><strong>Agoura High School</strong><span>An IB World School</span></p>
         </a>
-        <div class="footer-feedback">
-          <a class="footer-feedback-item" href="https://github.com/TudorMarinescu1/AHSIBWebsite/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Something broken on this site?</span></a>
-          <a class="footer-feedback-item" href="https://docs.google.com/forms/d/e/1FAIpQLSffCVQtUunm7ODuhY-BcAkSlTtlQu4CC2NP4nTqhvu0m_oLRw/viewform" target="_blank" rel="noopener noreferrer"><strong>Suggestion box</strong><span>Ideas for IB at AHS or this site.</span></a>
-        </div>
+        <a class="footer-feedback-item" href="https://github.com/TudorMarinescu1/AHSIBWebsite/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Something broken on this site?</span></a>
+        <a class="footer-feedback-item" href="https://docs.google.com/forms/d/e/1FAIpQLSffCVQtUunm7ODuhY-BcAkSlTtlQu4CC2NP4nTqhvu0m_oLRw/viewform" target="_blank" rel="noopener noreferrer"><strong>Suggestion box</strong><span>Ideas for IB at AHS or this site.</span></a>
       </div>
 
       <div class="footer-meta">

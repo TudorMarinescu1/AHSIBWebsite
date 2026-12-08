@@ -1,37 +1,184 @@
-.timeline {
+/* For Students: the four grades as a big timeline (order matters), with
+   the two IB years in solid blue, then the IB Student Board on gold. */
+
+.page-hero .lead {
+  text-wrap: pretty;
+}
+
+/* What to do in each grade */
+.years-head {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: auto minmax(0, 380px);
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 56px;
+  margin-bottom: clamp(28px, 3.4vw, 40px);
 }
 
-.timeline article {
-  padding: 22px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(24, 44, 70, 0.05);
+.years-head h2 {
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
-.timeline span {
-  display: inline-flex;
-  margin-bottom: 22px;
-  color: var(--blue);
-  font-size: 1.45rem;
-  font-weight: 950;
-}
-
-.timeline p {
+.years-head p {
+  margin: 0;
   color: var(--muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-@media (max-width: 1050px)  {
-.timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+.years .steps {
+  border-top: 0;
 }
 
-@media (max-width: 760px)  {
-.timeline {
+.years .steps > div {
+  padding: 26px 26px 30px;
+  border-top: 2px solid var(--ink);
+}
+
+.years .steps > div:first-child {
+  padding-left: 0;
+}
+
+.years .steps .num {
+  font-size: clamp(3.4rem, 8.6vw, 7rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+
+.years .steps h3 {
+  margin-top: 22px;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+}
+
+.years .steps p {
+  text-wrap: pretty;
+}
+
+/* 11th and 12th grade: the IB years, in solid blue. */
+.years .steps > .ib-year {
+  padding-right: 26px;
+  padding-left: 26px;
+  color: #fff;
+  background: var(--blue);
+  border-top-color: var(--blue);
+  border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+.years .steps > .ib-year .num {
+  color: var(--gold);
+}
+
+/* IB Student Board, on gold */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(32px, 5vw, 64px);
+}
+
+.board-grid h2 {
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.board-grid .prose p {
+  text-wrap: pretty;
+}
+
+.board-grid .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.instagram {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.instagram .handle {
+  display: inline-block;
+  max-width: 100%;
+  font-size: clamp(2.4rem, 11.2vw, 9.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.instagram .handle:hover,
+.instagram .handle:focus-visible {
+  color: var(--blue);
+}
+
+.instagram .handle:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* The new-tab icon, scaled to sit beside the giant handle. */
+.instagram .handle::after {
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.1em;
+  vertical-align: 0.42em;
+}
+
+.instagram .cols {
+  margin-top: clamp(22px, 3vw, 34px);
+  border-top: 1px solid rgba(13, 13, 18, 0.35);
+}
+
+.instagram .cols > div + div {
+  border-left-color: rgba(13, 13, 18, 0.35);
+}
+
+.instagram .cols p {
+  max-width: 520px;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+}
+
+.instagram .cols .pill {
+  margin: 6px 0 0;
+}
+
+/* Keeps a comma or full stop on the same line as the pill before it. */
+.nobr {
+  white-space: nowrap;
+}
+
+/* Narrower screens */
+@media (max-width: 900px) {
+  .years-head,
+  .board-grid {
     grid-template-columns: 1fr;
+  }
+
+  .instagram .cols > div + div {
+    border-top-color: rgba(13, 13, 18, 0.35);
+  }
 }
+
+@media (max-width: 520px) {
+  .years .steps > div:not(.ib-year) {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .years .steps > .ib-year {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .years .steps > .ib-year + .ib-year {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
 }
