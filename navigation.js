@@ -38,17 +38,21 @@
 
   // The footer waits behind the page and is uncovered as you scroll to the
   // end (styles.css), but only when it fits on screen; a taller footer
-  // scrolls normally so its top isn't hidden. On phones the top bar stays
-  // pinned (site.js, home.js), so the footer has to fit below it.
+  // scrolls normally so its top isn't hidden.
+  // Only with a mouse or trackpad on a wide screen: on phones and tablets the
+  // browser's toolbars grow and shrink the screen while you scroll, which
+  // flipped the footer between fixed and normal right at the bottom of the
+  // page and looked like a second bounce.
   const footer = document.querySelector('body > .site-footer');
   if (footer) {
+    const roomy = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
     const fit = () => {
-      const room = innerHeight - (mobile.matches ? header.offsetHeight : 0);
-      document.documentElement.classList.toggle('footer-reveal', footer.offsetHeight <= room);
+      document.documentElement.classList.toggle('footer-reveal', roomy.matches && footer.offsetHeight <= innerHeight);
       document.documentElement.style.setProperty('--footer-space', `${footer.offsetHeight}px`);
     };
     new ResizeObserver(fit).observe(footer, { box: 'border-box' });
     addEventListener('resize', fit);
+    roomy.addEventListener('change', fit);
     fit();
 
     // A fixed footer can receive focus while it is still covered by <main>.
@@ -207,4 +211,112 @@
       }));
     });
   });
+})();
+
+/* A bounce at the top and bottom of the page for mouse wheels.
+   Browsers only rubber-band for trackpads and touch screens. A mouse wheel
+   that scrolls in steps (even with the browser smoothing it) just stops dead
+   at the ends, so this adds a short spring that moves the page the same way
+   the real bounce does: past the top it pulls down to show the dark
+   background, past the bottom it pushes up. Trackpads keep their own bounce,
+   and nothing moves when the device asks for reduced motion. */
+(() => {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const main = document.querySelector('body > main');
+  const footer = document.querySelector('body > .site-footer');
+  const header = document.querySelector('.site-header');
+  if (!main || !('animate' in main)) return;
+
+  let lastBounce = 0;
+
+  // A wheel click reports whole "lines" (Firefox) or steps of 120 (Chrome,
+  // Safari, Edge). Trackpads send small, uneven amounts.
+  const isWheel = event => event.deltaMode !== 0
+    || (Math.abs(event.wheelDeltaY || 0) >= 120 && event.wheelDeltaY % 120 === 0);
+
+  addEventListener('wheel', event => {
+    if (reduceMotion.matches || event.ctrlKey || !event.deltaY || !isWheel(event)) return;
+    if (document.documentElement.classList.contains('mobile-nav-open')) return;
+    const root = document.documentElement;
+    const atTop = scrollY <= 0 && event.deltaY < 0;
+    const atBottom = scrollY + innerHeight >= root.scrollHeight - 1 && event.deltaY > 0;
+    if (!atTop && !atBottom) return;
+
+    // One bounce per burst of wheel clicks.
+    const now = performance.now();
+    if (now - lastBounce < 700) return;
+    lastBounce = now;
+
+    const distance = atTop ? 42 : -42;
+    const moving = [main];
+    // The top bar rides along when it's attached to the page (every page but
+    // the homepage); the footer rides along unless it's fixed behind the page.
+    if (atTop && header && !header.classList.contains('site-header--overlay')) moving.push(header);
+    if (atBottom && footer && !root.classList.contains('footer-reveal')) moving.push(footer);
+
+    // A quick push out, then a slower settle back, like the real bounce.
+    moving.forEach(el => el.animate(
+      [
+        { translate: '0 0', easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+        { translate: `0 ${distance}px`, offset: 0.3, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
+        { translate: '0 0' }
+      ],
+      { duration: 650 }
+    ));
+  }, { passive: true });
+})();
+
+/* The site's own popup, used instead of the browser's confirm() and alert()
+   boxes so every message looks like the rest of the site.
+     await siteDialog.confirm({ title, message, confirmLabel, cancelLabel })
+       resolves true (confirm) or false (cancel, Esc, or a click outside).
+     await siteDialog.alert({ title, message, confirmLabel })
+   Built on <dialog>, so focus stays inside it while it's open and returns
+   to where it was afterward. */
+window.siteDialog = (() => {
+  let dialog;
+
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'site-dialog';
+    dialog.setAttribute('aria-labelledby', 'site-dialog-title');
+    dialog.setAttribute('aria-describedby', 'site-dialog-message');
+    dialog.innerHTML = `
+      <form method="dialog">
+        <h2 id="site-dialog-title"></h2>
+        <p id="site-dialog-message"></p>
+        <div class="site-dialog-actions">
+          <button class="button secondary" value="cancel" type="submit"></button>
+          <button class="button primary" value="confirm" type="submit"></button>
+        </div>
+      </form>`;
+    // A click on the dimmed area outside the box counts as cancel.
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close('cancel');
+    });
+    document.body.append(dialog);
+  }
+
+  function open({ title, message = '', confirmLabel = 'OK', cancelLabel = null }) {
+    if (!dialog) build();
+    dialog.querySelector('h2').textContent = title;
+    const text = dialog.querySelector('p');
+    text.textContent = message;
+    text.hidden = !message;
+    const [cancel, confirm] = dialog.querySelectorAll('button');
+    confirm.textContent = confirmLabel;
+    cancel.textContent = cancelLabel || '';
+    cancel.hidden = !cancelLabel;
+    dialog.returnValue = '';
+    return new Promise(resolve => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
+      dialog.showModal();
+      (cancelLabel ? cancel : confirm).focus();
+    });
+  }
+
+  return {
+    confirm: options => open({ confirmLabel: 'OK', cancelLabel: 'Cancel', ...options }),
+    alert: options => open({ confirmLabel: 'OK', ...options, cancelLabel: null }),
+  };
 })();
