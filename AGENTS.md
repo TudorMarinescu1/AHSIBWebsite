@@ -70,6 +70,7 @@ Use these before writing new CSS. Each one has a comment in `styles.css`.
 
 - `section.section` adds standard spacing that lines up with the top bar. Add `ruled` for a black rule on top.
 - `.statement` is one big sentence. Put links inside it as `<a class="pill" href="…">Text</a>` (or `pill pill--gold`).
+- When a sentence already names the page it points to (the Course Catalog, the IB Student Board, Todd Shipley's email), link those words instead of adding a pill or button after the sentence. Keep buttons for actions (Build a schedule, Print) and for a link that stands alone on its own line.
 - `.split` puts the heading on the left and the content on the right. Use `.prose p` (and `p.big`) for text.
 - `.rows > div` gives a row heading on the left and text on the right, with rules between.
 - `.cols` (with `style="--n: 3"`) makes columns separated by thin rules. `.huge` sets a giant word or number.
