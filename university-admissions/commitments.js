@@ -1,39 +1,39 @@
 const classes = [
   { year: 2026, schools: [
-    ["Michigan - Ann Harbor", 2, "umich.edu"], ["UCLA", 1, "ucla.edu"], ["Georgetown", 1, "georgetown.edu"], ["Northwestern", 1, "northwestern.edu"], ["Oregon State", 1, "oregonstate.edu"], ["Northeastern", 2, "northeastern.edu"], ["Berkeley", 1, "berkeley.edu"], ["UCSC", 1, "ucsc.edu"], ["Boulder University", 1, "colorado.edu"], ["Bangor University", 1, "bangor.ac.uk"], ["CSUN", 1, "csun.edu"]
+    ["University of Michigan", 2, "umich.edu"], ["UCLA", 1, "ucla.edu"], ["Georgetown", 1, "georgetown.edu"], ["Northwestern", 1, "northwestern.edu"], ["Oregon State", 1, "oregonstate.edu"], ["Northeastern", 2, "northeastern.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["CU Boulder", 1, "colorado.edu"], ["Bangor University", 1, "bangor.ac.uk"], ["CSUN", 1, "csun.edu"]
   ]},
   { year: 2025, schools: [
-    ["UCLA", 4, "ucla.edu"], ["UCSB", 1, "ucsb.edu"], ["UCSD", 1, "ucsd.edu"], ["UCIrvine", 1, "uci.edu"], ["SLO", 1, "calpoly.edu"], ["SJSU", 1, "sjsu.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["University of Georgia", 1, "uga.edu"], ["University of Indiana", 1, "iu.edu"], ["Viterbo Conservatory", 1, "viterbo.edu"], ["University of Michigan (state)", 1, "msu.edu"], ["Washington State University", 1, "wsu.edu"], ["Barnard College", 1, "barnard.edu"], ["SBCC", 1, "sbcc.edu"], ["Moorpark", 1, "moorparkcollege.edu"]
+    ["UCLA", 4, "ucla.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UC Irvine", 1, "uci.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["San Jose State", 1, "sjsu.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["University of Georgia", 1, "uga.edu"], ["Indiana University", 1, "iu.edu"], ["Viterbo University", 1, "viterbo.edu"], ["Michigan State", 1, "msu.edu"], ["Washington State University", 1, "wsu.edu"], ["Barnard College", 1, "barnard.edu"], ["Santa Barbara City College", 1, "sbcc.edu"], ["Moorpark College", 1, "moorparkcollege.edu"]
   ]},
   { year: 2024, schools: [
-    ["Cornell", 1, "cornell.edu"], ["Princeton", 1, "princeton.edu"], ["Pepperdine", 1, "pepperdine.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UCLA", 1, "ucla.edu"], ["UCSB", 1, "ucsb.edu"], ["University of Montana", 1, "umt.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["USC", 1, "usc.edu"], ["Moorpark College", 1, "moorparkcollege.edu"]
+    ["Cornell", 1, "cornell.edu"], ["Princeton", 1, "princeton.edu"], ["Pepperdine", 1, "pepperdine.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UCLA", 1, "ucla.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["University of Montana", 1, "umt.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["USC", 1, "usc.edu"], ["Moorpark College", 1, "moorparkcollege.edu"]
   ]},
   { year: 2023, schools: [
     ["Cornell", 1, "cornell.edu"], ["Tulane", 1, "tulane.edu"], ["UC Berkeley", 2, "berkeley.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["UCLA", 3, "ucla.edu"], ["University of Illinois", 1, "illinois.edu"], ["University of St. Andrews", 1, "st-andrews.ac.uk"], ["University of Virginia", 1, "virginia.edu"], ["Whitman College", 1, "whitman.edu"], ["Fashion Institute of Design & Merchandising", 1, "fidm.edu"]
   ]},
   { year: 2022, schools: [
-    ["Boston University", 1, "bu.edu"], ["CSU Channel Islands", 1, "csuci.edu"], ["Duke University", 1, "duke.edu"], ["New York University", 1, "nyu.edu"], ["San Diego State University", 1, "sdsu.edu"], ["University of Colorado Boulder", 1, "colorado.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UCLA", 3, "ucla.edu"], ["UC Berkeley", 2, "berkeley.edu"], ["University of Michigan", 1, "umich.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["Chandler Gilbert Community College", 1, "cgc.edu"]
+    ["Boston University", 1, "bu.edu"], ["Cal State Channel Islands", 1, "csuci.edu"], ["Duke University", 1, "duke.edu"], ["New York University", 1, "nyu.edu"], ["San Diego State University", 1, "sdsu.edu"], ["CU Boulder", 1, "colorado.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UCLA", 3, "ucla.edu"], ["UC Berkeley", 2, "berkeley.edu"], ["University of Michigan", 1, "umich.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["Chandler Gilbert Community College", 1, "cgc.edu"]
   ]},
   { year: 2021, schools: [
-    ["American University", 1, "american.edu"], ["Cal State Channel Islands", 1, "csuci.edu"], ["Cornell University", 1, "cornell.edu"], ["Duke University", 1, "duke.edu"], ["Loyola Marymount University", 1, "lmu.edu"], ["San Diego State University", 1, "sdsu.edu"], ["UC Davis", 3, "ucdavis.edu"], ["UC Irvine", 1, "uci.edu"], ["UC Merced", 1, "ucmerced.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of Georgia", 1, "uga.edu"]
+    ["American University", 1, "american.edu"], ["Cal State Channel Islands", 1, "csuci.edu"], ["Cornell", 1, "cornell.edu"], ["Duke University", 1, "duke.edu"], ["Loyola Marymount University", 1, "lmu.edu"], ["San Diego State University", 1, "sdsu.edu"], ["UC Davis", 3, "ucdavis.edu"], ["UC Irvine", 1, "uci.edu"], ["UC Merced", 1, "ucmerced.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of Georgia", 1, "uga.edu"]
   ]},
   { year: 2020, schools: [
-    ["Cal Poly SLO", 2, "calpoly.edu"], ["Cal State Sacramento", 1, "csus.edu"], ["Concordia University - Montréal", 1, "concordia.ca"], ["Lewis & Clarke College", 1, "lclark.edu"], ["Moorpark College", 1, "moorparkcollege.edu"], ["Pierce College", 1, "piercecollege.edu"], ["Purdue University", 1, "purdue.edu"], ["San Francisco State", 1, "sfsu.edu"], ["Santa Monica College", 1, "smc.edu"], ["SUNY Fashion Institute of Technology", 1, "fitnyc.edu"], ["University of Michigan", 1, "umich.edu"], ["UC Davis", 1, "ucdavis.edu"], ["UCLA", 1, "ucla.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of Denver", 1, "du.edu"], ["University of San Francisco", 1, "usfca.edu"], ["University of Wisconsin - Madison", 1, "wisc.edu"], ["USC", 1, "usc.edu"]
+    ["Cal Poly SLO", 2, "calpoly.edu"], ["Cal State Sacramento", 1, "csus.edu"], ["Concordia University - Montréal", 1, "concordia.ca"], ["Lewis & Clark College", 1, "lclark.edu"], ["Moorpark College", 1, "moorparkcollege.edu"], ["Pierce College", 1, "piercecollege.edu"], ["Purdue University", 1, "purdue.edu"], ["San Francisco State", 1, "sfsu.edu"], ["Santa Monica College", 1, "smc.edu"], ["SUNY Fashion Institute of Technology", 1, "fitnyc.edu"], ["University of Michigan", 1, "umich.edu"], ["UC Davis", 1, "ucdavis.edu"], ["UCLA", 1, "ucla.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of Denver", 1, "du.edu"], ["University of San Francisco", 1, "usfca.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["USC", 1, "usc.edu"]
   ]},
   { year: 2019, schools: [
-    ["Cal Poly SLO", 3, "calpoly.edu"], ["Georgetown University", 1, "georgetown.edu"], ["Lehigh University", 1, "lehigh.edu"], ["Loyola Marymount University", 1, "lmu.edu"], ["Northeastern University", 1, "northeastern.edu"], ["Pratt Institute", 1, "pratt.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC Davis", 1, "ucdavis.edu"], ["UC Irvine", 1, "uci.edu"], ["UCLA", 1, "ucla.edu"], ["UC Riverside", 1, "ucr.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of New Hampshire", 1, "unh.edu"], ["University of St. Andrews", 1, "st-andrews.ac.uk"], ["University of Wisconsin - Madison", 1, "wisc.edu"], ["USC", 2, "usc.edu"], ["Utah State University", 1, "usu.edu"], ["Washington University in St. Louis", 1, "wustl.edu"]
+    ["Cal Poly SLO", 3, "calpoly.edu"], ["Georgetown", 1, "georgetown.edu"], ["Lehigh University", 1, "lehigh.edu"], ["Loyola Marymount University", 1, "lmu.edu"], ["Northeastern", 1, "northeastern.edu"], ["Pratt Institute", 1, "pratt.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC Davis", 1, "ucdavis.edu"], ["UC Irvine", 1, "uci.edu"], ["UCLA", 1, "ucla.edu"], ["UC Riverside", 1, "ucr.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of New Hampshire", 1, "unh.edu"], ["University of St. Andrews", 1, "st-andrews.ac.uk"], ["University of Wisconsin", 1, "wisc.edu"], ["USC", 2, "usc.edu"], ["Utah State University", 1, "usu.edu"], ["Washington University in St. Louis", 1, "wustl.edu"]
   ]},
   { year: 2018, schools: [
-    ["Abeline Christian University", 1, "acu.edu"], ["Boston University", 1, "bu.edu"], ["BYU", 1, "byu.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["Cal State Fullerton", 1, "fullerton.edu"], ["Cornell", 1, "cornell.edu"], ["Complutense University of Madrid", 1, "ucm.es"], ["Cal State Northridge", 1, "csun.edu"], ["Florida State University", 1, "fsu.edu"], ["Illinois Wesleyan University", 1, "iwu.edu"], ["Lehigh University", 1, "lehigh.edu"], ["OTIS College of Art & Design", 1, "otis.edu"], ["Pepperdine", 1, "pepperdine.edu"], ["Southern Methodist University", 1, "smu.edu"], ["UC Davis", 1, "ucdavis.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["University of Colorado at Boulder", 1, "colorado.edu"], ["University of Colorado at Denver", 1, "ucdenver.edu"], ["University of Michigan", 3, "umich.edu"], ["University of New Haven", 1, "newhaven.edu"], ["University of North Carolina School of the Arts", 1, "uncsa.edu"], ["University of Oregon", 1, "uoregon.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["University of St. Andrews, Scotland", 1, "st-andrews.ac.uk"], ["US Military Academy at West Point", 1, "westpoint.edu"]
+    ["Abilene Christian University", 1, "acu.edu"], ["Boston University", 1, "bu.edu"], ["BYU", 1, "byu.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["Cal State Fullerton", 1, "fullerton.edu"], ["Cornell", 1, "cornell.edu"], ["Complutense University of Madrid", 1, "ucm.es"], ["CSUN", 1, "csun.edu"], ["Florida State University", 1, "fsu.edu"], ["Illinois Wesleyan University", 1, "iwu.edu"], ["Lehigh University", 1, "lehigh.edu"], ["Otis College of Art and Design", 1, "otis.edu"], ["Pepperdine", 1, "pepperdine.edu"], ["Southern Methodist University", 1, "smu.edu"], ["UC Davis", 1, "ucdavis.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["CU Boulder", 1, "colorado.edu"], ["University of Colorado at Denver", 1, "ucdenver.edu"], ["University of Michigan", 3, "umich.edu"], ["University of New Haven", 1, "newhaven.edu"], ["University of North Carolina School of the Arts", 1, "uncsa.edu"], ["University of Oregon", 1, "uoregon.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["University of St. Andrews", 1, "st-andrews.ac.uk"], ["US Military Academy at West Point", 1, "westpoint.edu"]
   ]},
   { year: 2017, schools: [
-    ["American University of Paris", 1, "aup.edu"], ["Boston University", 1, "bu.edu"], ["Bryn Mawr University", 1, "brynmawr.edu"], ["California Lutheran University", 1, "callutheran.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["Cornell", 1, "cornell.edu"], ["Duke", 1, "duke.edu"], ["Howard University", 1, "howard.edu"], ["Lawrence University", 1, "lawrence.edu"], ["New York University", 3, "nyu.edu"], ["UCLA", 1, "ucla.edu"], ["Queen’s University, Canada", 1, "queensu.ca"], ["Kings College London", 1, "kcl.ac.uk"], ["University of London", 1, "london.ac.uk"], ["University College, Dublin", 1, "ucd.ie"], ["University of Arizona", 1, "arizona.edu"], ["University of Calgary, Canada", 1, "ucalgary.ca"], ["UC Berkeley", 4, "berkeley.edu"], ["UC Davis", 2, "ucdavis.edu"], ["UC Riverside", 1, "ucr.edu"], ["UCSD", 2, "ucsd.edu"], ["UC Santa Cruz", 4, "ucsc.edu"], ["University of Mississippi", 1, "olemiss.edu"], ["University of San Francisco", 1, "usfca.edu"], ["USC", 1, "usc.edu"], ["University of Washington", 1, "uw.edu"]
+    ["American University of Paris", 1, "aup.edu"], ["Boston University", 1, "bu.edu"], ["Bryn Mawr College", 1, "brynmawr.edu"], ["California Lutheran University", 1, "callutheran.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["Cornell", 1, "cornell.edu"], ["Duke University", 1, "duke.edu"], ["Howard University", 1, "howard.edu"], ["Lawrence University", 1, "lawrence.edu"], ["New York University", 3, "nyu.edu"], ["UCLA", 1, "ucla.edu"], ["Queen’s University, Canada", 1, "queensu.ca"], ["King’s College London", 1, "kcl.ac.uk"], ["University of London", 1, "london.ac.uk"], ["University College, Dublin", 1, "ucd.ie"], ["University of Arizona", 1, "arizona.edu"], ["University of Calgary, Canada", 1, "ucalgary.ca"], ["UC Berkeley", 4, "berkeley.edu"], ["UC Davis", 2, "ucdavis.edu"], ["UC Riverside", 1, "ucr.edu"], ["UC San Diego", 2, "ucsd.edu"], ["UC Santa Cruz", 4, "ucsc.edu"], ["University of Mississippi", 1, "olemiss.edu"], ["University of San Francisco", 1, "usfca.edu"], ["USC", 1, "usc.edu"], ["University of Washington", 1, "uw.edu"]
   ]},
   { year: 2016, schools: [
     ["Baylor University", 1, "baylor.edu"], ["Boston University", 1, "bu.edu"], ["Cal State Channel Islands", 1, "csuci.edu"], ["Clark University", 1, "clarku.edu"], ["Indiana University", 1, "iu.edu"], ["Lehigh University", 1, "lehigh.edu"], ["New York University", 2, "nyu.edu"], ["Purdue University", 1, "purdue.edu"], ["Sarah Lawrence College", 1, "sarahlawrence.edu"], ["Suffolk University", 1, "suffolk.edu"], ["UC Berkeley", 3, "berkeley.edu"], ["University of Maryland", 1, "umd.edu"], ["USC", 1, "usc.edu"], ["University of Wisconsin", 2, "wisc.edu"], ["Virginia Tech", 1, "vt.edu"]
   ]},
   { year: 2015, schools: [
-    ["Brown University", 1, "brown.edu"], ["CUNY - Hunter College", 1, "hunter.cuny.edu"], ["California Lutheran", 1, "callutheran.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["Colorado College", 1, "coloradocollege.edu"], ["Concordia University - Montreal", 1, "concordia.ca"], ["Dickinson College", 1, "dickinson.edu"], ["Duke University", 1, "duke.edu"], ["Indiana University", 3, "iu.edu"], ["McGill University, Canada", 1, "mcgill.ca"], ["North Carolina State University", 1, "ncsu.edu"], ["Ohio State University", 1, "osu.edu"], ["San Jose State", 1, "sjsu.edu"], ["Siena College", 1, "siena.edu"], ["Syracuse University", 1, "syracuse.edu"], ["Tufts University", 1, "tufts.edu"], ["UC Berkeley", 2, "berkeley.edu"], ["UC Irvine", 1, "uci.edu"], ["UC Riverside", 1, "ucr.edu"], ["UCSB", 2, "ucsb.edu"], ["UCSD", 1, "ucsd.edu"], ["University of Colorado at Boulder", 2, "colorado.edu"], ["University of Washington", 2, "uw.edu"]
+    ["Brown University", 1, "brown.edu"], ["CUNY - Hunter College", 1, "hunter.cuny.edu"], ["California Lutheran University", 1, "callutheran.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["Colorado College", 1, "coloradocollege.edu"], ["Concordia University - Montréal", 1, "concordia.ca"], ["Dickinson College", 1, "dickinson.edu"], ["Duke University", 1, "duke.edu"], ["Indiana University", 3, "iu.edu"], ["McGill University, Canada", 1, "mcgill.ca"], ["North Carolina State University", 1, "ncsu.edu"], ["Ohio State University", 1, "osu.edu"], ["San Jose State", 1, "sjsu.edu"], ["Siena College", 1, "siena.edu"], ["Syracuse University", 1, "syracuse.edu"], ["Tufts University", 1, "tufts.edu"], ["UC Berkeley", 2, "berkeley.edu"], ["UC Irvine", 1, "uci.edu"], ["UC Riverside", 1, "ucr.edu"], ["UC Santa Barbara", 2, "ucsb.edu"], ["UC San Diego", 1, "ucsd.edu"], ["CU Boulder", 2, "colorado.edu"], ["University of Washington", 2, "uw.edu"]
   ]}
 ];
 
@@ -187,9 +187,38 @@ const schoolColors = {
   'lclark.edu': ['#d45b00', '#ffffff'], 'piercecollege.edu': ['#a91d32', '#ffffff'],
   'purdue.edu': ['#252525', '#ceb888'], 'sfsu.edu': ['#3e2868', '#cdb361'],
   'smc.edu': ['#004481', '#ffffff'], 'fitnyc.edu': ['#0054a6', '#ffffff'],
-  'du.edu': ['#8b1734', '#cfb77b'], 'usfca.edu': ['#00543c', '#fdbb30']
+  'du.edu': ['#8b1734', '#cfb77b'], 'usfca.edu': ['#00543c', '#fdbb30'],
+  // Classes of 2015 to 2019. Most come from the school's own logo image in
+  // university-emblems/. Where that logo is plain black or gray, they are the
+  // school's published colors (Florida State, Oregon, West Point, Bryn Mawr,
+  // Washington, Maryland, Brown, Hunter, Tufts, Cal State Fullerton).
+  'lehigh.edu': ['#4f2b0d', '#fed149'], 'pratt.edu': ['#ffb900', '#0d0d12'],
+  'ucr.edu': ['#003ba4', '#feb91c'], 'unh.edu': ['#003592', '#ffffff'],
+  'usu.edu': ['#0e2439', '#ffffff'], 'wustl.edu': ['#a30e11', '#ffffff'],
+  'acu.edu': ['#4d2582', '#b3b5b3'], 'byu.edu': ['#002b5b', '#ffffff'],
+  'fullerton.edu': ['#00264c', '#ff7900'], 'ucm.es': ['#988854', '#e9325a'],
+  'fsu.edu': ['#782f40', '#ceb888'], 'iwu.edu': ['#015136', '#ffffff'],
+  'otis.edu': ['#212121', '#cccccc'], 'smu.edu': ['#cc0135', '#354ca2'],
+  'ucdenver.edu': ['#221e1f', '#d1b97c'], 'newhaven.edu': ['#094268', '#ffffff'],
+  'uncsa.edu': ['#252728', '#ffffff'], 'uoregon.edu': ['#154733', '#fee123'],
+  'westpoint.edu': ['#000000', '#d4bf91'], 'aup.edu': ['#010101', '#e20222'],
+  'brynmawr.edu': ['#03335f', '#ffc600'], 'callutheran.edu': ['#3c2362', '#ffc422'],
+  'howard.edu': ['#003763', '#ffffff'], 'lawrence.edu': ['#0a2637', '#ffffff'],
+  'queensu.ca': ['#c80938', '#ffffff'], 'kcl.ac.uk': ['#335d9e', '#c5a355'],
+  'london.ac.uk': ['#1d1d1b', '#e20613'], 'ucd.ie': ['#004179', '#0089cf'],
+  'arizona.edu': ['#0c224b', '#ab061f'], 'ucalgary.ca': ['#e6292d', '#fedb11'],
+  'olemiss.edu': ['#c7002a', '#12284b'], 'uw.edu': ['#4b2d83', '#b7a57a'],
+  'baylor.edu': ['#144633', '#ffb91c'], 'clarku.edu': ['#cb0202', '#ffffff'],
+  'sarahlawrence.edu': ['#085441', '#ffffff'], 'suffolk.edu': ['#122d52', '#c7a140'],
+  'umd.edu': ['#c70d2c', '#ffd200'], 'vt.edu': ['#8b1e41', '#ff6600'],
+  'brown.edu': ['#4e3629', '#c00404'], 'hunter.cuny.edu': ['#5e249e', '#ffc72c'],
+  'coloradocollege.edu': ['#030201', '#fab626'], 'dickinson.edu': ['#db1a33', '#ffffff'],
+  'mcgill.ca': ['#ee3e33', '#ffffff'], 'ncsu.edu': ['#ce0000', '#ffffff'],
+  'osu.edu': ['#ba0101', '#676767'], 'siena.edu': ['#006e4f', '#ffffff'],
+  'syracuse.edu': ['#d34400', '#ffffff'], 'tufts.edu': ['#3e8ede', '#63493a']
 };
-// Approximate display order, not an official ranking. Different types of schools
+// Approximate display order for the list of each class's colleges under the
+// globes (class-list.js), not an official ranking. Different types of schools
 // and specialized programs are not directly comparable. Edit these lists as needed.
 const prestigeOrder = {
   2026: ['northwestern.edu', 'berkeley.edu', 'ucla.edu', 'umich.edu', 'georgetown.edu', 'northeastern.edu', 'colorado.edu', 'ucsc.edu', 'oregonstate.edu', 'bangor.ac.uk', 'csun.edu'],
@@ -214,13 +243,7 @@ const stage = document.querySelector('#stage');
 const title = document.querySelector('#current-title');
 const focusHeading = title || document.querySelector('#commitments-heading');
 const details = document.querySelector('#current-details');
-const back = document.querySelector('#back');
-const instructions = document.querySelector('#instructions');
 let current = years.length - 1;
-let expanded = false;
-let flightTimer;
-let flights = [];
-let returning = false;
 
 // Motion follows the device's "reduce motion" setting, checked each time it
 // matters, so turning it on or off applies right away. With it on, the orbits
@@ -236,35 +259,30 @@ function makeSystem(classData, miniature = false) {
   // re-drawing a system (switching years) doesn't make its moons jump.
   const seconds = performance.now() / 1000;
   system.style.setProperty('--spin-delay', `${-(seconds % 24)}s`);
-  if (!miniature && !expanded) {
-    const zoomArea = document.createElement('button');
-    zoomArea.type = 'button';
-    zoomArea.className = 'zoom-area';
-    zoomArea.setAttribute('aria-label', `Enlarge Class of ${classData.year}`);
-    zoomArea.addEventListener('click', openExpanded);
-    system.append(zoomArea);
-  }
   const radii = (classData.year <= 2019 && classData.schools.length > 18) ? [18.5, 27, 35.5, 44.5] : [18.5, 31.5, 44.5];
   if (radii.length > 3) system.classList.add('dense-system');
-  for (const [ring, radius] of radii.entries()) {
+  for (const radius of radii) {
     const line = document.createElement('span');
     line.className = 'orbit';
-    line.style.setProperty('--restore-delay', `${ring * 180}ms`);
     line.style.width = `${radius * 2}%`;
     line.style.height = `${radius * 2}%`;
     system.append(line);
   }
-  const planet = document.createElement(miniature ? 'span' : 'button');
-  if (!miniature) {
-    planet.type = 'button';
-    planet.setAttribute('aria-label', `Enlarge Class of ${classData.year}`);
-    planet.addEventListener('click', openExpanded);
-  }
+  // The globes are a picture to look at, not buttons: the big list under them
+  // (class-list.js) has the same colleges for every reader.
+  const planet = document.createElement('span');
   planet.className = 'planet';
   planet.innerHTML = `<canvas class="globe-surface" aria-hidden="true"></canvas><span class="class-label"><span>Class of</span><strong>${classData.year}</strong></span>`;
   system.append(planet);
   const schools = classData.schools;
   const sizes = radii.length > 3 ? [4, 5, Math.floor((schools.length - 9) / 2), Math.ceil((schools.length - 9) / 2)] : schools.length > 13 ? [4, 5, schools.length - 9] : [3, 4, schools.length - 7];
+  // A class with only a few colleges so far (one just added to the sheet)
+  // fills the rings from the inside out instead of leaving moons missing.
+  let left = schools.length;
+  sizes.forEach((amount, ring) => {
+    sizes[ring] = ring === sizes.length - 1 ? Math.max(left, 0) : Math.min(Math.max(amount, 0), left);
+    left -= sizes[ring];
+  });
   // Reserve the middle ring for multi-moon groups, keeping the inner and
   // outer rings clear of the largest collision envelopes.
   const ringSchools = sizes.map(() => []);
@@ -278,7 +296,6 @@ function makeSystem(classData, miniature = false) {
     const ring = ringSchools.findIndex((items, i) => items.length < sizes[i]);
     ringSchools[ring].push(school);
   });
-  let index = 0;
   sizes.forEach((amount, ring) => {
     const orbiting = document.createElement('div');
     orbiting.className = 'orbiting';
@@ -287,7 +304,6 @@ function makeSystem(classData, miniature = false) {
     orbiting.style.setProperty('--orbit-delay', `${-(seconds % orbitSeconds)}s`);
     for (let i = 0; i < amount; i++) {
       const [sourceName, count, domain] = ringSchools[ring][i];
-      index++;
       const name = fullNames[domain] || sourceName;
       const angle = (360 / amount * i + ring * 26 - 90) * Math.PI / 180;
       const cluster = document.createElement('div');
@@ -296,23 +312,13 @@ function makeSystem(classData, miniature = false) {
       const offsetY = Math.sin(angle) * radii[ring];
       cluster.style.left = `${50 + offsetX}%`;
       cluster.style.top = `${50 + offsetY}%`;
-      // Move this group from the exact center to its normal orbital position.
-      cluster.style.setProperty('--restore-x', `${-offsetX}cqi`);
-      cluster.style.setProperty('--restore-y', `${-offsetY}cqi`);
-      cluster.style.setProperty('--restore-delay', `${(index - 1) * 65}ms`);
       const counter = document.createElement('div');
       counter.className = 'counter';
-      // One focusable target and one label represent the entire university group.
-      const target = document.createElement(miniature ? 'span' : 'button');
+      // One hover target and one label represent the entire university group.
+      const target = document.createElement('span');
       target.className = 'cluster-target';
-      target.school = { name, count, domain };
       const groupDiameter = 1 + 0.2 * (count - 1);
       target.style.setProperty('--group-diameter', groupDiameter);
-      if (!miniature) {
-        target.type = 'button';
-        target.setAttribute('aria-label', `${count > 1 ? `${count}x ` : ''}${name}${expanded ? '' : '. Enlarge class view'}`);
-        target.addEventListener('click', openExpanded);
-      }
       const clusterSpin = document.createElement('span');
       clusterSpin.className = count > 1 ? 'cluster-spin multiple' : 'cluster-spin';
       for (let moonIndex = 0; moonIndex < count; moonIndex++) {
@@ -359,141 +365,26 @@ function makeSystem(classData, miniature = false) {
   return system;
 }
 
-function clearFlights() {
-  clearTimeout(flightTimer);
-  flights.forEach(animation => animation.cancel());
-  flights = [];
-  stage.querySelectorAll('.flying-moon').forEach(node => node.remove());
-}
-
-function fitCardNames() {
-  if (matchMedia('(max-width: 700px)').matches) {
-    stage.querySelectorAll('.card-name').forEach(label => { label.style.fontSize = ''; });
-    return;
-  }
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  context.font = '700 14px Inter, system-ui, sans-serif';
-  stage.querySelectorAll('.card-name').forEach(label => {
-    const needed = context.measureText(label.textContent).width;
-    if (needed > 0 && label.clientWidth > 0) {
-      label.style.fontSize = `${Math.max(6, Math.min(14, 14 * label.clientWidth / needed))}px`;
-    }
-  });
-}
-window.addEventListener('resize', () => { if (expanded) fitCardNames(); });
-
-function openExpanded() {
-  if (expanded || returning) return;
-  settleSwitch(); // finish any year-switch slide first so positions are final
-  // Read all current positions before changing visibility or moving focus.
-  const stageBounds = stage.getBoundingClientRect();
-  const targets = [...stage.querySelectorAll('.main-system .cluster-target')];
-  const positions = prestigeIndexes[years[current].year];
-  const groups = targets.map((target, sourceIndex) => ({
-    ...target.school,
-    sourceIndex,
-    moons: [...target.querySelectorAll('.moon')].map(moon => ({
-      bounds: moon.getBoundingClientRect(),
-      visual: moon.cloneNode(true)
-    }))
-  })).sort((a, b) => (positions?.get(a.domain) ?? Infinity) - (positions?.get(b.domain) ?? Infinity) || a.sourceIndex - b.sourceIndex);
-  expanded = true;
-  back.hidden = false;
-  if (instructions) instructions.textContent = 'University commitments for this class.';
-  const list = document.createElement('div');
-  list.className = 'expanded-list';
-  list.setAttribute('aria-label', `Class of ${years[current].year} university commitments`);
-  const perColumn = Math.ceil(groups.length / 2);
-  list.style.setProperty('--rows', perColumn);
-  groups.forEach((group, index) => {
-    const card = document.createElement('div');
-    card.className = 'university-card';
-    card.style.gridColumn = index % 2 === 0 ? '1' : '3';
-    card.style.gridRow = `${Math.floor(index / 2) + 1}`;
-    const [background, accent] = schoolColors[group.domain] || ['#123c69', '#ffffff'];
-    card.style.setProperty('--school-color', background);
-    card.style.setProperty('--school-accent', accent);
-    const icon = document.createElement('span');
-    icon.className = 'card-icon';
-    const imageFile = emblems[group.domain];
-    if (imageFile) {
-      const img = document.createElement('img');
-      img.src = `university-emblems/${imageFile}`;
-      img.alt = '';
-      icon.append(img);
-    }
-    if (!imageFile) {
-      icon.textContent = fallbackAbbreviations[group.domain] || group.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
-    }
-    const text = document.createElement('span');
-    text.className = 'card-name';
-    text.textContent = `${group.count > 1 ? `${group.count}x ` : ''}${group.name}`;
-    card.title = text.textContent;
-    card.append(icon, text);
-    list.append(card);
-    group.destination = icon;
-    group.card = card;
-  });
-  stage.append(list);
-  // On small screens the list participates in page flow and needs no flight animation.
-  if (matchMedia('(max-width: 700px)').matches) {
-    stage.classList.add('is-expanded');
-    list.classList.add('settled');
-    back.focus({ preventScroll: true });
-    return;
-  }
-  fitCardNames();
-  // Position destinations before hiding the orbits; the central planet stays in place.
-  groups.forEach(group => { group.end = group.destination.getBoundingClientRect(); });
-  stage.classList.add('is-expanded');
-  back.focus({ preventScroll: true });
-  const animate = !matchMedia('(max-width: 700px)').matches && animationsAllowed();
-  if (!animate) {
-    list.classList.add('settled');
-    return;
-  }
-  groups.forEach(group => group.moons.forEach(({bounds, visual}) => {
-    visual.className = 'flying-moon';
-    visual.setAttribute('aria-hidden', 'true');
-    visual.style.left = `${bounds.left - stageBounds.left}px`;
-    visual.style.top = `${bounds.top - stageBounds.top}px`;
-    visual.style.width = `${bounds.width}px`;
-    visual.style.height = `${bounds.height}px`;
-    stage.append(visual);
-    const dx = group.end.left + group.end.width / 2 - (bounds.left + bounds.width / 2);
-    const dy = group.end.top + group.end.height / 2 - (bounds.top + bounds.height / 2);
-    const scale = group.end.width / bounds.width;
-    flights.push(visual.animate([
-      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-      { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 1 }
-    ], { duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
-  }));
-  flightTimer = setTimeout(() => {
-    list.classList.add('settled');
-    clearFlights();
-  }, 850);
-}
 function render() {
   const data = years[current];
   if (title) title.textContent = `Class of ${data.year}`;
   if (details) details.textContent = `${data.schools.reduce((sum, school) => sum + school[1], 0)} commitments`;
-  if (instructions) instructions.textContent = 'Hover over an emblem to see the university. Select anywhere within the outer orbit to see the full list.';
-  back.hidden = !expanded;
-  stage.classList.toggle('is-expanded', expanded);
   // Keep any small globes still sliding off the side (see switchClass).
   [...stage.children].forEach(child => { if (!child.classList.contains('leaving')) child.remove(); });
-  if (!expanded && current > 0) stage.append(makeNeighbor(years[current - 1], current - 1, 'previous'));
-  else if (!expanded) stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
+  if (current > 0) stage.append(makeNeighbor(years[current - 1], current - 1, 'previous'));
+  else stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
   const main = document.createElement('div');
   main.className = 'main-system';
   main.append(makeSystem(data));
   stage.append(main);
-  if (!expanded && current < years.length - 1) stage.append(makeNeighbor(years[current + 1], current + 1, 'next'));
-  else if (!expanded) stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
+  if (current < years.length - 1) stage.append(makeNeighbor(years[current + 1], current + 1, 'next'));
+  else stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
   // Paint the new globes right away (before any switch animation snapshots them).
   globes.refresh();
+  // Tell the list of colleges under the globes (class-list.js) which class
+  // is showing. It reads stage.dataset.year when it starts, then listens.
+  stage.dataset.year = data.year;
+  stage.dispatchEvent(new CustomEvent('classchange', { bubbles: true, detail: { year: data.year } }));
 }
 function makeNeighbor(data, index, direction) {
   const button = document.createElement('button');
@@ -535,14 +426,13 @@ function track(animation, onDone) {
   return animation;
 }
 
-// Jump every running slide to its end (used before opening the list).
+// Jump every running slide to its end (used when motion is off).
 function settleSwitch() {
   [...switchAnimations].forEach(animation => animation.finish());
   stage.querySelectorAll('.neighbor.leaving').forEach(node => node.remove());
 }
 
 function switchClass(index, fromKeyboard = false) {
-  if (returning || expanded) return;
   if (index < 0 || index >= years.length || index === current) return;
   const direction = index < current ? -1 : 1; // -1: an earlier class, everything moves right
   const show = () => {
@@ -620,69 +510,6 @@ function switchClass(index, fromKeyboard = false) {
   });
 }
 
-function restoreOrbitView() {
-  clearFlights();
-  stage.querySelector('.expanded-list')?.remove();
-  stage.classList.remove('is-closing', 'is-expanded');
-  expanded = false;
-  back.hidden = true;
-  focusHeading?.focus({ preventScroll: true });
-  if (instructions) instructions.textContent = 'Hover over an emblem to see the university. Select anywhere within the outer orbit to see the full list.';
-  stage.classList.add('is-restoring');
-  flightTimer = setTimeout(() => {
-    stage.classList.remove('is-restoring');
-    returning = false;
-    back.disabled = false;
-  }, 750 + Math.max(0, years[current].schools.length - 1) * 65 + 100);
-}
-
-function closeExpanded() {
-  if (!expanded || returning) return;
-  returning = true;
-  back.disabled = true;
-  // If Back was pressed during the outward flight, show the final icons first.
-  const list = stage.querySelector('.expanded-list');
-  clearFlights();
-  const animate = !matchMedia('(max-width: 700px)').matches && animationsAllowed();
-  if (!animate) {
-    stage.querySelector('.expanded-list')?.remove();
-    stage.classList.remove('is-expanded');
-    expanded = false;
-    returning = false;
-    back.hidden = true;
-    back.disabled = false;
-    if (instructions) instructions.textContent = 'Hover over an emblem to see the university. Select anywhere within the outer orbit to see the full list.';
-    focusHeading?.focus({ preventScroll: true });
-    return;
-  }
-  list.classList.add('settled');
-  stage.classList.add('is-closing');
-  flightTimer = setTimeout(() => {
-    const stageBounds = stage.getBoundingClientRect();
-    const planetBounds = stage.querySelector('.main-system .planet').getBoundingClientRect();
-    const centerX = planetBounds.left + planetBounds.width / 2;
-    const centerY = planetBounds.top + planetBounds.height / 2;
-    list.querySelectorAll('.card-icon').forEach(icon => {
-      const bounds = icon.getBoundingClientRect();
-      const visual = icon.cloneNode(true);
-      visual.className = 'flying-moon';
-      visual.setAttribute('aria-hidden', 'true');
-      visual.style.left = `${bounds.left - stageBounds.left}px`;
-      visual.style.top = `${bounds.top - stageBounds.top}px`;
-      visual.style.width = `${bounds.width}px`;
-      visual.style.height = `${bounds.height}px`;
-      stage.append(visual);
-      const dx = centerX - (bounds.left + bounds.width / 2);
-      const dy = centerY - (bounds.top + bounds.height / 2);
-      flights.push(visual.animate([
-        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-        { transform: `translate(${dx}px, ${dy}px) scale(.3)`, opacity: 1 }
-      ], { duration: 750, easing: 'cubic-bezier(.4,0,.8,.5)', fill: 'forwards' }));
-    });
-    list.classList.add('icons-flying');
-    flightTimer = setTimeout(restoreOrbitView, 750);
-  }, 180);
-}
 // ---------- Spinning globes ----------
 // Each class's planet is a globe. island-world.svg is a flat 2:1 map (like a
 // world map: across = longitude, down = latitude). To wrap it onto a sphere,
@@ -699,8 +526,8 @@ const globes = (() => {
   const MAP_W = 800;
   const MAP_H = 400;
   const views = new Map(); // canvas -> { size, longitude, row, image }
-  // Redraw a globe when its planet changes size (like the bigger planet in
-  // the phone list view).
+  // Redraw a globe when its planet changes size (like when the window is
+  // resized).
   const resized = new ResizeObserver(() => drawAll());
   let map = null;
   let frame = 0;
@@ -817,10 +644,10 @@ const globes = (() => {
 })();
 
 // ---------- Slowing a ring down on hover ----------
-// Pointing at (or tabbing to) an emblem eases that ring to a stop instead of
-// freezing it instantly, and leaving eases it back up to full speed. The
-// orbits are CSS animations; this changes how fast they play, a little each
-// frame, so the moons coast to a stop and pick up speed again.
+// Pointing at an emblem eases that ring to a stop instead of freezing it
+// instantly, and leaving eases it back up to full speed. The orbits are CSS
+// animations; this changes how fast they play, a little each frame, so the
+// moons coast to a stop and pick up speed again.
 const ringSpeeds = (() => {
   const EASE_MS = 600; // time to coast to a stop, or to get back up to speed
   const rings = new Map(); // ring element -> { rate, from, to, start }
@@ -865,13 +692,31 @@ const ringSpeeds = (() => {
     const ring = ringOf(event.target);
     if (ring && ringOf(event.relatedTarget) !== ring) aim(ring, 1);
   });
-  stage.addEventListener('focusin', event => {
-    const target = event.target.closest?.('.main-system .cluster-target');
-    if (target?.matches(':focus-visible')) aim(ringOf(target), 0);
-  });
-  stage.addEventListener('focusout', event => aim(ringOf(event.target), 1));
 })();
 
-back.addEventListener('click', closeExpanded);
 render();
+
+// The Colleges and College list tabs of the "AHS IB Website – Content" sheet
+// (content-sheet.js) have the same class lists as `classes` above, so the IB
+// team can add a class or fix a college without editing this file. If they
+// can be read and differ, the lists are swapped in place and the globes
+// redrawn, staying on the class being looked at. class-list.js hears
+// `classesupdate` and redoes the totals and the big list. Keep `classes`
+// close to the sheet: it's what shows if the sheet can't load. The websites
+// in `classes` stand in for the College list if only it fails to load.
+const knownWebsites = new Map(classes.flatMap(c => c.schools.map(([name, , site]) => [name.toLowerCase(), site])));
+window.contentSheet?.collegeClasses(knownWebsites).then(fresh => {
+  const same = (a, b) => JSON.stringify([...a].sort((x, y) => x.year - y.year)) === JSON.stringify([...b].sort((x, y) => x.year - y.year));
+  if (!fresh.length || same(fresh, classes)) return;
+  const wasNewest = current === years.length - 1;
+  const showing = years[current].year;
+  settleSwitch();
+  classes.splice(0, classes.length, ...fresh);
+  years.splice(0, years.length, ...[...classes].sort((a, b) => a.year - b.year));
+  const kept = years.findIndex(c => c.year === showing);
+  current = wasNewest || kept < 0 ? years.length - 1 : kept;
+  stage.dataset.year = years[current].year;
+  stage.dispatchEvent(new CustomEvent('classesupdate', { bubbles: true }));
+  render();
+}).catch(() => { /* keep the lists above */ });
 

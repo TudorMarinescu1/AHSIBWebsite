@@ -1,14 +1,125 @@
-.commitments-heading-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-bottom: 12px;
+/* University Admissions: the value of IB as rows, the commitments heading
+   with real totals, the interactive globes (commitments.css and
+   commitments.js), the colleges of the class picked in the globes as a big
+   list in each college's colors, then college-credit advice and a gold
+   planning tip. */
+
+/* ---------- The value of an IB education ---------- */
+.ua-value .prose p.big,
+.ua-credit .prose p.big {
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
-.commitments-section .section-heading {
-  margin-bottom: 0;
+.ua-value .prose p.big {
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.ua-value .rows {
+  margin-top: clamp(28px, 3.4vw, 40px);
+}
+
+/* ---------- Commitments heading and totals ---------- */
+.ua-chapter {
+  padding-bottom: 0;
+}
+
+.ua-chapter-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.ua-chapter-top h2 {
+  max-width: 10.5em;
+  margin: 0;
+  font-size: clamp(2.5rem, 6.6vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.ua-chapter-top p {
+  flex: 0 1 250px;
+  margin: 0 0 8px;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ua-totals[hidden] {
+  display: none;
+}
+
+.ua-totals p {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .ua-chapter-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ua-chapter-top p {
+    flex: none;
+    margin: 0;
+  }
+}
+
+/* The three totals stay side by side until phone width... */
+@media (min-width: 601px) and (max-width: 900px) {
+  .ua-totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ua-totals > div {
+    padding: 22px 20px 8px 0;
+  }
+
+  .ua-totals > div + div {
+    padding-left: 20px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* ...and on phones each number sits beside its words. */
+@media (max-width: 600px) {
+  .ua-totals > div,
+  .ua-totals > div + div {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+  }
+
+  .ua-totals .huge {
+    flex: 0 0 2.1em;
+    margin: 0;
+    font-size: 3.1rem;
+  }
+
+  .ua-totals p {
+    margin: 0;
+  }
+}
+
+/* ---------- The globes ---------- */
+/* Turning orbits and globes sliding off the side can poke past the edge of
+   the window on phones; clip them so the page never scrolls sideways. */
+.ua-globes {
+  margin-top: clamp(40px, 4.5vw, 56px);
+  padding: clamp(32px, 4vw, 56px) var(--header-pad-x);
+  overflow-x: clip;
+  background: #fbfcfe;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .commitments-frame {
@@ -27,25 +138,155 @@
 
 .commitments-frame .main-system { width: 100%; }
 
-.commitments-controls {
-  margin-left: auto;
-  justify-content: flex-end;
-  flex-shrink: 0;
-}
-
 @media (max-width: 700px) {
   .commitments-frame .stage { grid-template-columns: minmax(35px, min(16vw, 100px)) minmax(0, min(60vw, 64svh)) minmax(35px, min(16vw, 100px)); gap: 0; height: min(65svh, 70vw); padding: 0; }
-  .commitments-controls button { padding: 6px 10px; font-size: .8rem; }
 }
 
-@media (max-width: 700px) {
-  .commitments-frame .stage.is-expanded { display: block; height: auto; min-height: 0; }
-  .stage.is-expanded .main-system { width: 180px; margin: 0 auto 8px; }
-  .stage.is-expanded .main-system .planet { width: 72%; }
-  .stage.is-expanded .main-system .planet span { font-size: 14px; }
-  .stage.is-expanded .main-system .planet strong { font-size: 27px; }
-  .stage.is-expanded .expanded-list { position: static; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
-  .stage.is-expanded .university-card { width: 100%; max-height: none; min-height: 52px; height: auto; padding: 6px 10px 6px 6px; gap: 10px; border-width: 2px; border-radius: 8px; }
-  .stage.is-expanded .card-icon { width: 38px; height: 38px; }
-  .stage.is-expanded .card-name { overflow: visible; white-space: normal; text-overflow: clip; font-size: 15px; line-height: 1.25; }
+/* ---------- The colleges of the class picked in the globes ----------
+   class-list.js fills this in and refills it whenever another class is
+   picked. The heading sits on the white page. Each college gets a
+   full-width row in its own colors from commitments.js, with white or ink
+   text (whichever reads better) and its logo; colleges without colors there
+   use the site's blue and gold. */
+.ua-year {
+  padding-bottom: 0;
+  color: var(--ink);
+  background: #fff;
+}
+
+.ua-year h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.ua-year-summary {
+  margin: 12px 0 clamp(28px, 3.4vw, 40px);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+}
+
+/* The rows run the full width of the window, edge to edge. */
+.ua-year ul {
+  margin: 0 calc(var(--header-pad-x) * -1);
+  border-top: 0;
+}
+
+.ua-year li {
+  --row-bg: var(--blue);
+  --row-text: #fff;
+  --row-mark: var(--gold);
+  color: var(--row-text);
+  background: var(--row-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--row-text) 30%, var(--row-bg));
+}
+
+/* Logo, name, then "2 students" and the full name on the right. */
+.ua-year li > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px clamp(18px, 2.4vw, 32px);
+  padding: clamp(14px, 1.5vw, 20px) var(--header-pad-x);
+}
+
+.ua-year li b {
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  text-wrap: balance;
+}
+
+/* The college's logo on a white disc, like its moon on the globes. The
+   initials underneath show only if the picture doesn't load. */
+.ua-year li .ua-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 5.2vw, 68px);
+  max-width: none;
+  aspect-ratio: 1;
+  overflow: hidden;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  opacity: 1;
+}
+
+.ua-year .ua-logo img {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.ua-year li .ua-detail {
+  max-width: 22rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-align: right;
+  text-wrap: balance;
+  opacity: 1;
+}
+
+/* "2 students" above the full name, in the college's second color. */
+.ua-year .ua-detail em {
+  display: block;
+  color: var(--row-mark);
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* Tablets and phones: the logo stays left of the name, and the details
+   go under the name. */
+@media (max-width: 900px) {
+  .ua-year li > div {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 18px;
+  }
+
+  .ua-year li .ua-logo {
+    grid-row: 1;
+  }
+
+  .ua-year li .ua-detail {
+    grid-column: 2;
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .ua-year li > div {
+    column-gap: 14px;
+  }
+
+  .ua-year li b {
+    font-size: clamp(1.6rem, 7.6vw, 2rem);
+  }
+
+  .ua-year li .ua-logo {
+    width: 46px;
+    font-size: 0.8rem;
+  }
+
+  .ua-year li .ua-detail {
+    font-size: 0.98rem;
+  }
+}
+
+/* ---------- College-credit questions and the planning tip ---------- */
+/* No rule right under the list of colleges. */
+.section.split.ua-credit {
+  border-top: 0;
+}
+
+.ua-credit .prose p.big {
+  font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+  line-height: 1.15;
 }
