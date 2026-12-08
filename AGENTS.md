@@ -79,6 +79,7 @@ Use these before writing new CSS. Each one has a comment in `styles.css`.
 - `.steps` (with `--n`) is for things in order (grades, seasons), with a big `.num` each.
 - `.button`, `.button.primary` (gold) and `.button.secondary` are buttons. `.visually-hidden` is for text only screen readers should read.
 - **Popups: never use the browser's own `alert()`, `confirm()` or `prompt()`, or a form's built-in "Please fill out this field" bubble.** Use the site's popup from `navigation.js`: `if (await siteDialog.confirm({ title, message, confirmLabel, cancelLabel })) { … }` (or `siteDialog.alert({ title, message })`). It's styled by `.site-dialog` in `styles.css`. For form mistakes, add `novalidate` to the form and show a `.field-error` line under the field (set `aria-invalid="true"` on the field and `role="alert"` on the message).
+- **Dropdowns and other form controls: never show the browser's built-in look.** Write a plain `<select>` with an `aria-label` or `<label>`; `navigation.js` swaps it for the site's own dropdown (`.site-select` in `styles.css`): bold text with an arrow and a line under it, opening a white list with a black border, gold for the option you're on and a check on the chosen one. The `<select>` stays hidden in the page, so scripts read `.value` and listen for `change` as usual; if a script sets the value itself, it should fire `change` so the dropdown shows it.
 
 ### Motion (`motion.js` and the "Motion" part of `styles.css`)
 

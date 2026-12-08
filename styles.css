@@ -1529,3 +1529,115 @@ a.pill[target="_blank"]::after {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }
+
+/* ---------- The site's own dropdown (navigation.js) ----------
+   Every <select> becomes this: bold text with an arrow and a line under
+   it, opening a ruled white list with a black border. The option under
+   the mouse or keyboard is gold; the chosen one has a check. Never show
+   the browser's built-in menu. */
+.site-select {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+}
+
+.site-select-button {
+  display: block;
+  width: 100%;
+  padding: 6px 28px 9px 0;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 9l6.5 6.5 6.5-6.5'/%3E%3C/svg%3E") no-repeat right 2px center / 16px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-select-button[aria-expanded="true"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 15l6.5-6.5 6.5 6.5'/%3E%3C/svg%3E");
+  border-bottom-color: var(--blue);
+}
+
+.site-select-button:focus {
+  outline: none;
+}
+
+.site-select-button:focus-visible {
+  border-bottom-color: var(--blue);
+  box-shadow: 0 2px 0 var(--blue);
+}
+
+.site-select-list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: max(100%, 9rem);
+  max-height: min(320px, 60vh);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: #fff;
+  border: 2px solid var(--ink);
+  animation: site-select-open 0.14s ease-out;
+}
+
+.site-select.is-up .site-select-list {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.site-select-list:focus {
+  outline: none;
+}
+
+.site-select-list [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-select-list [role="option"] + [role="option"] {
+  border-top: 1px solid var(--line);
+}
+
+.site-select-list [role="option"].is-active {
+  background: var(--gold);
+}
+
+.site-select-list [aria-selected="true"]::after {
+  width: 0.9em;
+  height: 0.9em;
+  background: currentColor;
+  content: "";
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.site-select-list [aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+@keyframes site-select-open {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@media print {
+  .site-select-list {
+    display: none;
+  }
+}
