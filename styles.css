@@ -63,6 +63,38 @@ a {
   color: inherit;
 }
 
+/* Underlined links in the text: a gold highlighter draws across the words
+   from left to right on hover or keyboard focus, like a real highlighter,
+   and wipes off the same way when you leave. The text turns ink so it reads
+   on gold (even on a blue band). The trick: at rest the gold is anchored
+   right with no width; on hover it jumps to the left anchor and grows, and
+   only the width animates. Only links inside a sentence get it (links in headings turn blue, below);
+   buttons, pills, block links and big lists keep their own hovers. */
+main :is(p, small) > a:not([class]):not(.hero a, .crumb a) {
+  background: linear-gradient(var(--gold), var(--gold)) right bottom / 0 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.35s ease-out, color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+main :is(p, small) > a:not([class]):not(.hero a, .crumb a):is(:hover, :focus-visible) {
+  background-position: left bottom;
+  background-size: 100% 100%;
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+
+/* Links that are headings (the subject groups on the Diploma page, "internal
+   assessment" on the Certificate page) turn royal blue instead, so a big
+   heading doesn't become a big gold bar. */
+main h3 > a:not([class]) {
+  transition: color 0.2s ease;
+}
+
+main h3 > a:not([class]):is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+
 /* Links to a spot on a page (diploma/index.html#tok) stop below the top bar. */
 :target {
   scroll-margin-top: 96px;
@@ -1528,6 +1560,13 @@ a.pill[target="_blank"]::after {
 @keyframes wipe-reveal {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
+}
+
+/* A part of a [data-jump-center] box gets focus after a jump (site.js) so
+   the keyboard carries on from there; it isn't a control, so no ring. */
+[data-jump-center] [tabindex="-1"]:focus,
+[data-jump-center][tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* ---------- The site's own dropdown (navigation.js) ----------

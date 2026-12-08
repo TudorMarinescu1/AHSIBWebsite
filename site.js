@@ -120,3 +120,64 @@
     });
   }
 })();
+
+/* Jumping to a part of a box marked data-jump-center (the diploma page's
+   gold core, for #tok, #ee, #cas and #core) shows the whole box in the
+   middle of the screen instead of cutting off its top. If the box is taller
+   than the screen (phones), its top goes just under the top bar, unless
+   that would leave the part you jumped to off screen; then that part goes
+   at the top. Works for links on the page and links from other pages. */
+(() => {
+  const boxes = document.querySelectorAll('[data-jump-center]');
+  if (!boxes.length) return;
+  const header = document.querySelector('.site-header');
+  const narrow = matchMedia('(max-width: 760px)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const targetOf = (hash) => {
+    let id = '';
+    try { id = decodeURIComponent(hash.slice(1)); } catch (error) { return null; }
+    const target = id && document.getElementById(id);
+    const box = target && target.closest('[data-jump-center]');
+    return box ? { target, box } : null;
+  };
+
+  const jump = ({ target, box }, smooth) => {
+    // The top bar stays pinned on phones; on wider screens it has slid away.
+    const top = narrow.matches && header ? header.offsetHeight : 0;
+    const room = window.innerHeight - top;
+    const boxBox = box.getBoundingClientRect();
+    const boxTop = boxBox.top + window.scrollY;
+    let y;
+    if (boxBox.height <= room) {
+      y = boxTop - top - (room - boxBox.height) / 2;
+    } else {
+      y = boxTop - top;
+      const part = target.getBoundingClientRect();
+      if (part.bottom + window.scrollY > y + window.innerHeight) y = part.top + window.scrollY - top - 16;
+    }
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
+  };
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[href*="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const found = targetOf(link.hash);
+    if (!found) return;
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
+    jump(found, true);
+    // Keyboard users continue from the part they jumped to.
+    if (!found.target.hasAttribute('tabindex')) found.target.setAttribute('tabindex', '-1');
+    found.target.focus({ preventScroll: true });
+  });
+
+  // Arriving from another page with #tok (or #ee, #cas, #core) in the address.
+  const arrived = targetOf(location.hash);
+  if (arrived) {
+    const settle = () => jump(arrived, false);
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true });
+  }
+})();
