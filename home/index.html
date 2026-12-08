@@ -20,16 +20,15 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="The IB World School seal with the words Agoura High School IB Program">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://imagescdn.homes.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
     <link rel="stylesheet" href="../styles.css?v=links-1">
     <!-- Hides the main heading until motion.js raises it word by word (styles.css, "Motion"). -->
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("heading-rise");</script>
-    <link rel="stylesheet" href="home.css?v=motion-1">
+    <link rel="stylesheet" href="home.css?v=note-1">
     <script src="../content-sheet.js?v=sheet-6" defer></script>
-    <script src="home.js?v=motion-1" defer></script>
+    <script src="home.js?v=note-1" defer></script>
     <link rel="stylesheet" href="../navigation.css?v=revamp-2">
     <script src="../navigation.js?v=select-1" defer></script>
     <script src="../motion.js?v=motion-1" defer></script>
@@ -75,11 +74,10 @@
       <section class="hero" aria-roledescription="carousel" aria-label="Agoura High School campus photos">
         <div class="hero-slides">
           <figure class="hero-slide hero-slide--sign is-active">
-            <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/116/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="Agoura High School sign beside the stadium">
+            <img src="../assets/hero/sign.jpg" alt="Agoura High School sign beside the stadium">
           </figure>
-          <!-- Stand-in aerial: swap for the tennis-court aerial once we have the file. -->
           <figure class="hero-slide">
-            <img src="https://imagescdn.homes.com/i2/BEpJ1L1i90ZIwA6nThbmT0PXtDMKz7Mg6HtW0WunAig/116/agoura-high-school-agoura-ca-6-schoolphoto.jpg?p=1" alt="Aerial view of the Agoura High School campus and stadium with the Santa Monica Mountains behind">
+            <img src="../assets/hero/stadium-aerial.jpg" alt="Aerial view of the Agoura High School campus and stadium with the Santa Monica Mountains behind">
           </figure>
           <figure class="hero-slide hero-slide--paec">
             <img data-day-src="../assets/hero/paec-day.jpg" data-night-src="../assets/hero/paec-dusk.jpg" src="../assets/hero/paec-day.jpg" alt="The Agoura High School Performing Arts Education Center">
@@ -88,7 +86,8 @@
 
         <div class="hero-content">
           <h1>Agoura High School IB Program</h1>
-          <p>An IB World School. IB classes are for <span class="grade-note"><a href="../students/index.html" aria-describedby="grade-note-tip">11th and 12th graders</a><span class="grade-note-tip" id="grade-note-tip" role="tooltip">Agoura High is a 9th–12th grade school. The IB Program covers the last two years, so students take IB classes in 11th and 12th grade. Click to see how to prepare in 9th and 10th.</span></span>, and you can graduate with both an AHS diploma and an IB Diploma.</p>
+          <p>An IB World School. IB classes are for <span class="no-break"><span class="grade-note"><a href="../students/index.html" aria-describedby="grade-note-tip">11th and 12th graders</a></span>,</span> and you can graduate with both an AHS diploma and an IB Diploma.</p>
+          <div class="grade-note-line" id="grade-note-tip" role="tooltip"><div><span>Agoura High is a 9th–12th grade school. The IB Program covers the last two years, so students take IB classes in 11th and 12th grade. Click to see how to prepare in 9th and 10th.</span></div></div>
           <div class="hero-actions">
             <a class="button primary" href="../planner/index.html" target="_blank" rel="noopener noreferrer">Build a schedule</a>
             <a class="hero-link" href="../diploma/index.html" target="_blank" rel="noopener noreferrer">See diploma requirements</a>
@@ -97,10 +96,10 @@
 
         <div class="hero-thumbs" aria-label="Choose a photo">
           <button class="hero-thumb is-active" type="button" aria-label="Photo 1: school sign and stadium" aria-current="true">
-            <img src="https://imagescdn.homes.com/i2/O7eUbTNy4rsJzrhml7KQ2sJF7PYiEwQchPyE5wGvgqE/117/agoura-high-school-agoura-ca-schoolphoto.jpg?p=1" alt="">
+            <img src="../assets/hero/sign-thumb.jpg" alt="">
           </button>
-          <button class="hero-thumb" type="button" aria-label="Photo 2: campus aerial">
-            <img src="https://imagescdn.homes.com/i2/BEpJ1L1i90ZIwA6nThbmT0PXtDMKz7Mg6HtW0WunAig/117/agoura-high-school-agoura-ca-6-schoolphoto.jpg?p=1" alt="">
+          <button class="hero-thumb" type="button" aria-label="Photo 2: stadium aerial">
+            <img src="../assets/hero/stadium-aerial-thumb.jpg" alt="">
           </button>
           <button class="hero-thumb hero-thumb--paec" type="button" aria-label="Photo 3: Performing Arts Education Center">
             <img data-day-src="../assets/hero/paec-day.jpg" data-night-src="../assets/hero/paec-dusk.jpg" src="../assets/hero/paec-day.jpg" alt="">
@@ -115,8 +114,8 @@
       </section>
 
       <section class="section who pair" aria-label="Pages for students and families">
-        <a class="block gold" href="../students/index.html" target="_blank" rel="noopener noreferrer"><h2>For students</h2><p>Compare pathways, prepare in 9th and 10th grade, track exams, and connect with the IB Student Board.</p></a>
-        <a class="block blue" href="../families/index.html" target="_blank" rel="noopener noreferrer"><h2>For families</h2><p>Understand pathways, exam registration, college credit, and how to help your student plan.</p></a>
+        <a class="block gold" href="../students/index.html"><h2>For students</h2><p>Compare pathways, prepare in 9th and 10th grade, track exams, and connect with the IB Student Board.</p></a>
+        <a class="block blue" href="../families/index.html"><h2>For families</h2><p>Understand pathways, exam registration, college credit, and how to help your student plan.</p></a>
       </section>
 
       <section class="section split ruled">

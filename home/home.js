@@ -265,3 +265,29 @@
     list.replaceChildren(...items);
   }).catch(() => { /* keep the numbers written into the page */ });
 })();
+
+// The "11th and 12th graders" note opens under the sentence (home.css). Its
+// height goes in --note-h so the space under the buttons can shrink by the
+// same amount, which keeps the headline still while the buttons move down.
+(() => {
+  const content = document.querySelector('.hero-content');
+  const inner = content?.querySelector('.grade-note-line > div');
+  if (!inner) return;
+  // The line opens with a 12px pull-up (margin-top: -12px), so subtract it.
+  const measure = () => content.style.setProperty('--note-h', `${Math.max(0, inner.scrollHeight - 12)}px`);
+  measure();
+  window.addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+
+  // Opening the note can lift the sentence a few pixels on short screens, so
+  // once a mouse opens it, keep it open until the pointer leaves both the
+  // sentence and the note.
+  const link = content.querySelector('.grade-note a');
+  const zone = [link.closest('p'), inner.parentElement];
+  link.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') content.classList.add('note-open');
+  });
+  zone.forEach((part) => part.addEventListener('pointerleave', (event) => {
+    if (!zone.some((other) => other.contains(event.relatedTarget))) content.classList.remove('note-open');
+  }));
+})();
