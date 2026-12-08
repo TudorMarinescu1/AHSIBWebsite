@@ -1,0 +1,136 @@
+# AHS IB Website: style guide and conventions
+
+Read this before changing anything on the site, by hand or with an AI coding tool. New pages and UI changes should look and behave like the rest of the site. If a change needs a pattern that isn't here, add it here in the same pull request.
+
+## The site in one paragraph
+
+A static website (plain HTML, CSS and JavaScript, no build step) for the Agoura High School IB Program, served by GitHub Pages from `main`. Its readers are AHS students (mostly 9th to 12th graders planning IB), their families, and staff. Every page should help someone plan, understand a requirement, or find a person to ask.
+
+## Files
+
+- One folder per page, each with `index.html` and its own CSS (for example `diploma/index.html` and `diploma/diploma.css`). The root `index.html` redirects to `home/`. `404.html` is the not-found page.
+- The menu has four groups: Home (About IB at AHS, For Families, For Students, FAQ), Pathways (IB Diploma, IB Certificate, IB Merit Scholar), Courses (Course Catalog, Schedule Builder, Exams) and IB Experiences (Alumni, University Admissions, IB Student Board). A new page goes in the menu on every page; the phone menu is built from the same HTML.
+- Shared by every page: `styles.css` (design tokens, type, top bar, footer, shared components), `navigation.css` and `navigation.js` (menus, phone menu, footer reveal, mouse-wheel bounce), `site.js` (the top bar's size and scroll behavior on every page except the homepage).
+- Page scripts: `home/home.js` (photo slideshow, homepage top bar, the numbers over the stadium photo and the newest class), `app.js` (Course Catalog and Schedule Builder, including all course data), `faq/faq.js` (the FAQ), `student-board/student-board.js` (the board roster), `university-admissions/commitments.js` and `class-list.js` (the globes and college lists).
+- `content-sheet.js` reads the "AHS IB Website – Content" Google Sheet for the pages that use it (FAQ, Student Board, homepage, University Admissions). The sheet has one tab for each kind of content: FAQ (gid 0), Student Board (gid 2), Colleges (gid 3: Class, College, Students), College list (gid 5: each college's name and website, which the Colleges tab's dropdown picks from), and Dates (coming soon) (gid 4, not on the site yet). Each tab is a Google Sheets table with dropdowns, and the Colleges tab has one row group per class that editors can fold up. Its "How to edit" tab explains each one to editors.
+- `assets/`: logo, favicons, share image, photos. `favicon.ico` and `site.webmanifest` sit at the root.
+- Photos live in `assets/photos/` and are loaded from there. Don't hotlink images from other websites: they can disappear, change, or be someone else's copyrighted photo. Use photos the school or a student owns and has said the site can use.
+- `university-admissions/commitments.js` and `commitments.css` use CRLF (Windows) line endings. Keep them that way.
+
+## Design language
+
+The look follows award-winning school websites (VCUarts, a 2025 Webby winner, and Wellington College): one font with character used very large, solid blocks of the school's colors, big typographic lists instead of grids of cards, thin rules instead of boxes, and real photos, names and numbers instead of generic copy.
+
+### Tokens (in `styles.css`)
+
+| Token | Value | Use |
+|---|---|---|
+| `--ink` | `#0d0d12` | Text, rules, the footer, the page background behind everything |
+| `--blue` (also `--navy`) | `#0b1aa0` | Royal blue blocks, the phone menu, big numbers, links in lists |
+| `--gold` | `#ffc72c` | Charger gold blocks, the "you are here" line, primary buttons |
+| `--muted` | `#5b5b66` | Secondary text |
+| `--line` | `#d6d6de` | Thin rules between rows |
+| `--font` | Schibsted Grotesk | The only font. Loaded from Google Fonts on every page (`wght@400..900`) |
+
+Pages are plain white. Never use a cream or beige background, gradients as decoration, soft drop shadows, glows, or rounded cards.
+
+### Type
+
+- Headings are weight 800 with tight letter spacing; `h1` is huge (up to 6rem) and set with `clamp()` so it scales down on phones.
+- Big statement sentences are weight 500 at 1.7 to 3.1rem.
+- Headings and big sentences use `text-wrap: balance` (already global), so no heading ends on a single word.
+- Sentence case for every heading, button and link ("Diploma requirements", not "Diploma Requirements"). Page names in the menu and breadcrumbs keep their title case.
+
+### Page structure
+
+Every page except the homepage has the same frame:
+
+```html
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">…same on every page…</header>
+<main id="main" tabindex="-1">
+  <section class="page-hero">
+    <p class="crumb">Courses › <b>Exams</b></p>
+    <h1>Exams, assessment, and college credit</h1>
+    <p class="lead">One or two plain sentences about the page.</p>
+  </section>
+  …sections…
+</main>
+<footer class="site-footer">…same on every page…</footer>
+```
+
+- The breadcrumb names the page's menu group, then the page. Only pages in the Home menu (For Families, For Students, FAQ) start with a "Home" link: `<a href="../home/index.html">Home</a> › <b>FAQ</b>`.
+- Keep the class `page-hero` on the intro: `site.js` uses it to leave room for the top bar.
+- Copy the header and footer from an existing page. They are identical everywhere except the menu item marked `is-active`.
+- One `<h1>` per page, and headings in order.
+
+### Shared components (`styles.css`)
+
+Use these before writing new CSS. Each one has a comment in `styles.css`.
+
+- `section.section` adds standard spacing that lines up with the top bar. Add `ruled` for a black rule on top.
+- `.statement` is one big sentence. Put links inside it as `<a class="pill" href="…">Text</a>` (or `pill pill--gold`).
+- `.split` puts the heading on the left and the content on the right. Use `.prose p` (and `p.big`) for text.
+- `.rows > div` gives a row heading on the left and text on the right, with rules between.
+- `.cols` (with `style="--n: 3"`) makes columns separated by thin rules. `.huge` sets a giant word or number.
+- `.block.gold`, `.block.blue` and `.block.ink` are solid color blocks. `.pair` puts two side by side. `.band` and `.band.blue` color a whole section.
+- `.biglist` is a giant list of links on blue (`.biglist.ink` on black). Use it instead of grids of link cards.
+- `table.t` is a ruled table. Give each `<td>` a `data-label` so it stacks readably on phones.
+- `.steps` (with `--n`) is for things in order (grades, seasons), with a big `.num` each.
+- `.button`, `.button.primary` (gold) and `.button.secondary` are buttons. `.visually-hidden` is for text only screen readers should read.
+- **Popups: never use the browser's own `alert()`, `confirm()` or `prompt()`, or a form's built-in "Please fill out this field" bubble.** Use the site's popup from `navigation.js`: `if (await siteDialog.confirm({ title, message, confirmLabel, cancelLabel })) { … }` (or `siteDialog.alert({ title, message })`). It's styled by `.site-dialog` in `styles.css`. For form mistakes, add `novalidate` to the form and show a `.field-error` line under the field (set `aria-invalid="true"` on the field and `role="alert"` on the message).
+
+### Things that make a site look AI-made or template-made, so don't use them
+
+- Small all-caps labels above headings ("WHY IB AT AHS").
+- Grids of identical cards with shadows and an icon on top, or cards numbered 01, 02, 03 when the order doesn't matter.
+- A colored stripe on one edge of a box.
+- One word of a heading in a different color, or gradient text.
+- Emoji as decoration, or icons in colored circles.
+- Generic copy that would fit any school ("A challenging program with a clear purpose"). Write what's true at AHS, with real names, numbers and dates.
+
+### Writing
+
+- Plain, specific sentences. Short paragraphs. Second person ("you") for students and families.
+- No em dashes; use a comma, colon, period or parentheses.
+- Never invent facts, names, dates, quotes or numbers. If something is unknown, leave it out or ask.
+- When a page mentions another page's topic (exam registration, the Schedule Builder, Theory of Knowledge), link to that page. Link the first mention in each section, not every one, and never inside a heading that is already a link or a big number. Where IB words point:
+
+| Word | Link to |
+|---|---|
+| IB Diploma, full diploma | `diploma/index.html` |
+| IB Certificate, course certificates, certificate students | `certificate/index.html` |
+| IB Merit Scholar | `merit-scholar/index.html` |
+| Theory of Knowledge, TOK / Extended Essay, EE / CAS / the core | `diploma/index.html#tok`, `#ee`, `#cas`, `#core` |
+| Higher Level and Standard Level, HL and SL | `courses/index.html#hl-sl` |
+| Internal assessment, IA | `exams/index.html#ia` |
+| Exam registration | `exams/index.html#register` |
+| Your counselor, counselors | the AHS Counseling site, `https://sites.google.com/lvusd.org/ahscounseling/home` (new tab) |
+| A subject group (Group 4, Sciences) | `courses/index.html#group-4` (`#group-1` to `#group-6`, `#core`) |
+
+- The FAQ's answers come from the FAQ tab of the "AHS IB Website – Content" Google Sheet, so add links there, not in `faq/index.html` (that copy only shows if the sheet can't load). In the sheet, select the words and press Cmd+K (Ctrl+K) to link them, using the full address; a link to the live site (`https://tudormarinescu1.github.io/AHSIBWebsite/diploma/#tok`) becomes a link to the local page. Typed `[text](address)` links also work. The sheet's "How to edit" tab explains the rest.
+
+## Behavior that's easy to break
+
+- **Top bar.** On every page but the homepage it's `position: sticky` with a negative bottom margin (`--header-live`, set by `site.js`), so the page starts behind it and it moves with the page when you bounce past the top. `site.js` slides it away at 1/3 of the scroll speed on desktop and pins it on phones. On the homepage it's fixed and see-through over the photo (`home.css`, `home.js`).
+- **Menus.** Desktop dropdowns open on hover (mouse) or focus (keyboard) as a second row of links under the top bar: white with a black line under it on most pages, and see-through (white links, no background) over the homepage photo. `navigation.js` lines the links up under the menu name. Clicking a menu name with a mouse goes to its first page. Phones get a full-screen blue menu that lists every page.
+- **Footer reveal.** With a mouse or trackpad on a wide screen, the footer is fixed behind the page and uncovered as you reach the end (`footer-reveal` class, set in `navigation.js`). It's off on phones and tablets, because their toolbars resize the screen mid-scroll.
+- **Bounce.** The page background is `--ink`, so the browser's rubber-band bounce shows dark at both ends. `navigation.js` adds a matching bounce for mouse wheels, which browsers don't bounce on their own.
+- **Homepage photo on phones.** `home.js` locks its height when the page loads, so in-app browsers don't make it grow as their toolbars hide.
+- **Reduced motion.** Every animation must stop when the device asks for reduced motion. CSS handles this globally in `styles.css`; scripts check `matchMedia('(prefers-reduced-motion: reduce)')`.
+- **Links.** On the homepage, links to other pages open in a new tab (the site owner's choice). Elsewhere, links to pages on this site open in the same tab. Links to other websites always open in a new tab with `rel="noopener noreferrer"`; a small icon is added automatically.
+- **Course Catalog links.** Each subject group has an id (`#group-1` to `#group-6`, and `#core`), and the row of group links under the filters jumps to them. A link with one of those ids opens that group if it's collapsed, so links from other pages land on the classes, not a closed heading.
+- **Content sheet.** `content-sheet.js` reads each tab's CSV export (`export?format=csv`, by gid), which has every row even when a class is folded up in the sheet, and adds the Cmd+K links from the sheet's web view (`htmlview`, by gid), which drops folded rows. If the CSV fails it uses the web view alone, then Google's chart-data address (`gviz`, by tab name), which drops links. It rejects a tab without the headings the page needs, because the web view shows the first tab when a gid doesn't exist. All three only work while the sheet is shared as "Anyone with the link can view", so it must stay that way. If the sheet can't be read, each page quietly keeps the copy written into it (the FAQ and roster in `index.html`, the class lists and college websites in `commitments.js`, the homepage numbers in `home/index.html`), so keep those copies close to the sheet.
+- **Saved data.** The Schedule Builder saves plans in `localStorage` under `ahs-ib-planner-v2`. Don't rename the key, or everyone's saved plan disappears.
+
+## Caching
+
+Browsers keep old CSS and JS files. When you change a CSS or JS file, bump the `?v=` on every `<link>` or `<script>` that loads it (for example `styles.css?v=revamp-4` to `?v=revamp-5`).
+
+## Before you open a pull request
+
+1. Check every page you touched at about 375px (phone), 900px (tablet) and 1280px (desktop) wide. Nothing should scroll sideways, overlap, or leave a heading ending on one word.
+2. Use it: hover and click the menus, tab through with the keyboard (focus must stay visible), and try anything interactive.
+3. Turn on reduced motion in your device settings and make sure nothing moves.
+4. Check the browser console for errors.
+5. Keep pull requests focused; split big changes into a few PRs so each is easy to review.
