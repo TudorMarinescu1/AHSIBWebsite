@@ -24,12 +24,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=revamp-8">
-    <link rel="stylesheet" href="home.css?v=revamp-5">
+    <link rel="stylesheet" href="../styles.css?v=motion-1">
+    <!-- Hides the main heading until motion.js raises it word by word (styles.css, "Motion"). -->
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("heading-rise");</script>
+    <link rel="stylesheet" href="home.css?v=motion-1">
     <script src="../content-sheet.js?v=sheet-6" defer></script>
-    <script src="home.js?v=sheet-3" defer></script>
+    <script src="home.js?v=motion-2" defer></script>
     <link rel="stylesheet" href="../navigation.css?v=revamp-2">
     <script src="../navigation.js?v=revamp-4" defer></script>
+    <script src="../motion.js?v=motion-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -129,9 +132,11 @@
            the "AHS IB Website – Content" sheet (home.js). This copy shows if
            the sheet can't load. -->
       <section class="campus" aria-label="Where AHS IB Diploma students go next">
-        <img class="campus-photo" src="../assets/photos/students-a-field.jpg" alt="Agoura High students standing on the football field in the shape of a giant letter A, seen from above" loading="lazy">
-        <div class="fact block gold fact--one"><strong>239</strong><p>IB Diploma students from Agoura High in the Classes of 2015 through 2026.</p><a href="../university-admissions/index.html" target="_blank" rel="noopener noreferrer">See where they went</a></div>
-        <div class="fact block blue fact--two"><strong>104</strong><p>different colleges they committed to, from UCLA to Bangor University in Wales.</p><a href="../university-admissions/index.html" target="_blank" rel="noopener noreferrer">University Admissions</a></div>
+        <div class="campus-frame">
+          <img class="campus-photo" src="../assets/photos/students-a-field.jpg" alt="Agoura High students standing on the football field in the shape of a giant letter A, seen from above" loading="lazy">
+        </div>
+        <div class="fact block gold fact--one"><strong data-scoreboard>239</strong><p>IB Diploma students from Agoura High in the Classes of 2015 through 2026.</p><a href="../university-admissions/index.html" target="_blank" rel="noopener noreferrer">See where they went</a></div>
+        <div class="fact block blue fact--two"><strong data-scoreboard>104</strong><p>different colleges they committed to, from UCLA to Bangor University in Wales.</p><a href="../university-admissions/index.html" target="_blank" rel="noopener noreferrer">University Admissions</a></div>
         <p class="campus-credit">Students spell out an A at the stadium. Photo: Agoura High School</p>
       </section>
 
