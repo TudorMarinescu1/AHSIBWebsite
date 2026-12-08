@@ -178,13 +178,13 @@
   const campus = document.querySelector('.campus');
   if (!campus || !campus.querySelector('.campus-frame')) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = window.matchMedia('(max-width: 760px)');
+  const desktopPointer = window.matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
   let ticking = false;
   let near = false;
 
   const place = () => {
     ticking = false;
-    const on = near && !reduceMotion.matches && !narrow.matches;
+    const on = near && !reduceMotion.matches && desktopPointer.matches;
     campus.classList.toggle('is-layered', on);
     if (!on) return;
     const box = campus.getBoundingClientRect();
@@ -210,7 +210,7 @@
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   reduceMotion.addEventListener('change', queue);
-  narrow.addEventListener('change', queue);
+  desktopPointer.addEventListener('change', queue);
 })();
 
 /* The numbers over the stadium photo and the newest class's colleges come

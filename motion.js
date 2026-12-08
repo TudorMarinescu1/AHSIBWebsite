@@ -259,14 +259,19 @@
     // IB Diploma to IB Certificate just loads the page.
     const page = (path) => path.replace(/index\.html$/, '');
     const groupOf = (link) => link.closest('.nav-dropdown') || link;
-    const here = [...document.querySelectorAll('.site-header .nav a[href]')]
-      .find((link) => page(link.pathname) === page(location.pathname));
+    // The phone menu clones the desktop links without their dropdown elements.
+    // Look up both menus in the desktop source so their groups compare the same.
+    const menuLinks = [...document.querySelectorAll('.site-header .nav a[href]')];
+    const findMenuLink = (path) => menuLinks.find((link) => page(link.pathname) === page(path));
+    const here = findMenuLink(location.pathname);
     const hereGroup = here ? groupOf(here) : null;
     document.addEventListener('click', (event) => {
       const link = event.target.closest?.('a[href]');
-      fromMenu = Boolean(link && link.closest('.site-header .nav')
+      const menuLink = link?.closest('.site-header .nav, .site-header .mobile-nav')
+        ? findMenuLink(link.pathname) : null;
+      fromMenu = Boolean(link && menuLink
         && link.origin === location.origin && link.target !== '_blank'
-        && groupOf(link) !== hereGroup
+        && groupOf(menuLink) !== hereGroup
         && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey);
     }, true);
     window.addEventListener('pageswap', (event) => {
