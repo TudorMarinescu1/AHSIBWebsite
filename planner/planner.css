@@ -587,7 +587,10 @@
   .dropzone {
     min-height: 280px;
   }
+}
 
+/* Touch users need tap controls in landscape and on tablets, too. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .mobile-add-actions {
     display: grid;
     grid-column: 1 / -1;

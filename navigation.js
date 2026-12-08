@@ -6,17 +6,48 @@
 
   const dropdowns = [...nav.querySelectorAll('.nav-dropdown')];
   const mobile = matchMedia('(max-width: 760px)');
-  const background = [...document.body.children].filter(el => el.matches('main, footer'));
+  const background = [...document.body.children].filter(el => el.matches('main, footer, .skip-link'));
   const brand = header.querySelector('.brand');
+
+  // Closed desktop disclosures can hide their links from assistive technology
+  // even when CSS makes them look open. Build a flat phone menu from the same
+  // links, so the two layouts stay in sync without relying on that override.
+  const mobileNav = document.createElement('nav');
+  mobileNav.id = 'mobile-primary-nav';
+  mobileNav.className = 'mobile-nav';
+  mobileNav.setAttribute('aria-label', nav.getAttribute('aria-label') || 'Primary');
+  let rise = 0;
+  const reveal = el => el.style.setProperty('--rise', rise++);
+  function copyLink(link) {
+    const copy = link.cloneNode(true);
+    if (copy.classList.contains('is-active')) copy.setAttribute('aria-current', 'page');
+    reveal(copy);
+    return copy;
+  }
+  [...nav.children].forEach(item => {
+    if (item.matches('a[href]')) {
+      mobileNav.append(copyLink(item));
+    } else if (item.matches('.nav-dropdown')) {
+      const group = document.createElement('div');
+      group.className = 'mobile-nav-group';
+      group.setAttribute('role', 'group');
+      const label = document.createElement('div');
+      label.className = 'mobile-nav-label';
+      label.id = `mobile-nav-label-${rise}`;
+      label.textContent = item.querySelector('summary').textContent.trim();
+      group.setAttribute('aria-labelledby', label.id);
+      reveal(label);
+      group.append(label, ...[...item.querySelectorAll('.nav-menu a[href]')].map(copyLink));
+      mobileNav.append(group);
+    }
+  });
+  nav.after(mobileNav);
+  toggle.setAttribute('aria-controls', mobileNav.id);
   let menuOpen = false;
   let restoringDropdownFocus = false;
 
   function closeDropdowns(except) {
     dropdowns.forEach(item => { if (item !== except) item.open = false; });
-  }
-  function mobilePanel(item) {
-    nav.classList.toggle('has-submenu', !!item);
-    dropdowns.forEach(dropdown => dropdown.classList.toggle('mobile-current', dropdown === item));
   }
   function setMenu(open, restoreFocus = true) {
     menuOpen = open;
@@ -27,10 +58,10 @@
     if (brand) brand.inert = open;
     if (!open) {
       closeDropdowns();
-      mobilePanel(null);
       if (restoreFocus) toggle.focus();
     } else {
-      nav.querySelector('a')?.focus();
+      mobileNav.scrollTop = 0;
+      mobileNav.querySelector('a')?.focus({ preventScroll: true });
     }
   }
 
@@ -66,45 +97,13 @@
     });
   }
 
-  // On phones every page is listed on one screen, and Home, Courses and
-  // IB Experiences are just labels over their pages (navigation.css), so
-  // they don't open or take focus there.
-  [...nav.querySelectorAll(':scope > a, :scope > .nav-dropdown > summary, .nav-menu a')]
-    .forEach((el, i) => el.style.setProperty('--rise', i));
-  function labelMode() {
-    dropdowns.forEach(item => {
-      const summary = item.querySelector('summary');
-      if (mobile.matches) summary.setAttribute('tabindex', '-1');
-      else summary.removeAttribute('tabindex');
-    });
-  }
-  labelMode();
-  mobile.addEventListener('change', labelMode);
-  dropdowns.forEach(item => item.querySelector('summary').addEventListener('click', event => {
-    if (mobile.matches) event.preventDefault();
-  }));
   dropdowns.forEach(item => {
-    const summary = item.querySelector('summary');
-    const back = item.querySelector('.mobile-nav-back');
     item.addEventListener('toggle', () => {
-      if (item.open) {
-        closeDropdowns(item);
-        if (mobile.matches && menuOpen) {
-          mobilePanel(item);
-          back.focus();
-        }
-      } else if (mobile.matches && item.classList.contains('mobile-current')) {
-        mobilePanel(null);
-      }
-    });
-    back.addEventListener('click', () => {
-      item.open = false;
-      mobilePanel(null);
-      summary.focus();
+      if (item.open) closeDropdowns(item);
     });
     item.addEventListener('focusout', () => {
       requestAnimationFrame(() => {
-        if (!mobile.matches && !item.contains(document.activeElement)) item.open = false;
+        if (!item.contains(document.activeElement)) item.open = false;
       });
     });
   });
@@ -113,13 +112,12 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
+      if (menuOpen) {
+        setMenu(false);
+        return;
+      }
       const active = dropdowns.find(item => item.open);
-      if (mobile.matches && menuOpen && active) {
-        active.open = false;
-        mobilePanel(null);
-        active.querySelector('summary').focus();
-      } else if (mobile.matches && menuOpen) setMenu(false);
-      else if (active) {
+      if (active) {
         active.open = false;
         restoringDropdownFocus = true;
         active.querySelector('summary').focus();
@@ -127,7 +125,7 @@
       }
     }
     if (event.key === 'Tab' && mobile.matches && menuOpen) {
-      const focusable = [toggle, ...nav.querySelectorAll('summary, a, button')].filter(el => el.getClientRects().length);
+      const focusable = [toggle, ...mobileNav.querySelectorAll('a[href]')];
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -136,7 +134,6 @@
   mobile.addEventListener('change', () => {
     if (!mobile.matches && menuOpen) setMenu(false, false);
     closeDropdowns();
-    mobilePanel(null);
   });
 
   // Desktop with a mouse or trackpad: a menu opens while you point at it, and
