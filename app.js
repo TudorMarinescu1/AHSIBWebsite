@@ -127,6 +127,7 @@ const courses = [
   {
     id: "math-aa-sl",
     title: "IB Math Analysis and Approaches SL",
+    aka: ["IB Precalculus"],
     group: "Group 5: Mathematics",
     level: "SL",
     sequence: ["One-year mathematics pathway"],
@@ -139,6 +140,7 @@ const courses = [
   {
     id: "math-ai-sl",
     title: "IB Math Applications and Interpretation SL",
+    aka: ["IB Intro to Stat", "IB Intro to Statistics"],
     group: "Group 5: Mathematics",
     level: "SL",
     sequence: ["One-year mathematics pathway"],
@@ -428,15 +430,40 @@ function courseRow(course) {
 
 /* ---------- Schedule Builder ---------- */
 
+/* Search matches a class by its name, its group and level, its acronym
+   ("IBMAISL" or "IBMAI" for IB Math Applications and Interpretation SL,
+   built from the first letter of each word, skipping "and"), and any other
+   name it goes by (aka). Spaces don't matter in an acronym, so "ib mai sl",
+   "IBMAI" and "intro to stat" all work. */
+const compact = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function acronyms(title) {
+  const words = title.split(/\s+/).filter((word) => word && word.toLowerCase() !== "and");
+  const letters = words.map((word) => (/^(HL|SL)$/.test(word) ? "" : word === "IB" ? word : word[0])).join("");
+  const level = words.find((word) => /^(HL|SL)$/.test(word)) || "";
+  return [letters, letters + level];
+}
+
+const searchKeys = new Map();
+
+function matchesSearch(course, query) {
+  if (!query) return true;
+  if (!searchKeys.has(course.id)) {
+    const names = [course.title, ...(course.aka || [])];
+    const words = [...names, course.group, course.level].join(" | ").toLowerCase();
+    searchKeys.set(course.id, { words, acronyms: names.flatMap(acronyms).map(compact) });
+  }
+  const keys = searchKeys.get(course.id);
+  const short = compact(query);
+  return keys.words.includes(query) || (short !== "" && keys.acronyms.some((key) => key.includes(short)));
+}
+
 function renderBank() {
   if (!bankList || !searchInput) return;
 
   const query = searchInput.value.trim().toLowerCase();
   const selected = selectedIds();
-  const available = plannerCourses.filter((course) => {
-    const searchable = `${course.title} ${course.group} ${course.level}`.toLowerCase();
-    return !selected.has(course.id) && searchable.includes(query);
-  });
+  const available = plannerCourses.filter((course) => !selected.has(course.id) && matchesSearch(course, query));
 
   bankList.innerHTML = available.map(bankCard).join("");
   if (bankCount) bankCount.textContent = String(available.length);
