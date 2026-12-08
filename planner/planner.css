@@ -40,12 +40,12 @@
 }
 
 .planner-tools input,
-.planner-tools select {
+.planner-tools .site-select-button {
   width: 100%;
   min-width: 0;
   padding: 6px 0 9px;
   color: var(--ink);
-  background: transparent;
+  background-color: transparent;
   border: 0;
   border-bottom: 2px solid var(--ink);
   border-radius: 0;
@@ -62,13 +62,11 @@
   opacity: 1;
 }
 
-.planner-tools input:focus,
-.planner-tools select:focus {
+.planner-tools input:focus {
   outline: none;
 }
 
-.planner-tools input:focus-visible,
-.planner-tools select:focus-visible {
+.planner-tools input:focus-visible {
   border-bottom-color: var(--blue);
   box-shadow: 0 2px 0 var(--blue);
 }
@@ -85,15 +83,10 @@
   align-items: end;
 }
 
-/* The grade picker is plain bold text with a small arrow. */
-.custom-course select {
-  width: auto;
-  padding-right: 24px;
+/* The grade picker is the site's own dropdown (styles.css), in bold. */
+.custom-course .site-select-button {
+  padding-right: 28px;
   font-weight: 700;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5v15'/%3E%3Cpath d='M5.5 13l6.5 6.5 6.5-6.5'/%3E%3C/svg%3E") no-repeat right 2px center / 15px;
-  -webkit-appearance: none;
-  appearance: none;
-  cursor: pointer;
 }
 
 .tool-buttons {
@@ -505,7 +498,7 @@
     grid-column: 1 / -1;
   }
 
-  .custom-course select {
+  .custom-course .site-select {
     width: 100%;
   }
 
