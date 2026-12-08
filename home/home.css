@@ -374,6 +374,29 @@
   object-fit: cover;
 }
 
+/* Layers at different speeds (home.js): while the section scrolls past, the
+   photo drifts slower than the page and the gold and blue blocks faster,
+   gold the most. The photo is zoomed in slightly so its edges never show
+   inside the frame. Off on phones and with reduced motion. */
+.campus-frame {
+  overflow: hidden;
+}
+
+.campus.is-layered .campus-photo {
+  transform: translate3d(0, var(--photo-y, 0px), 0) scale(1.14);
+  will-change: transform;
+}
+
+.campus.is-layered .fact--one {
+  transform: translate3d(0, var(--gold-y, 0px), 0);
+  will-change: transform;
+}
+
+.campus.is-layered .fact--two {
+  transform: translate3d(0, var(--blue-y, 0px), 0);
+  will-change: transform;
+}
+
 .fact {
   position: absolute;
   width: min(330px, 40%);
@@ -555,7 +578,7 @@
     margin: 8px var(--header-pad-x) 16px;
   }
 
-  .campus .campus-photo {
+  .campus .campus-frame {
     order: -2;
   }
 }

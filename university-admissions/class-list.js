@@ -191,4 +191,121 @@
     shown = null;
     show(stage.dataset.year, false);
   });
+
+  // ---------- Swipe through the classes ----------
+  // A row of class blocks under the globes, oldest on the left like the
+  // globes. Swipe it on a phone, drag it or scroll it with a mouse, and
+  // click one to show that class in the globes; the class on show is gold.
+  // With the keyboard it's one stop: the arrow keys (and Home and End) move
+  // between classes. It follows the globes too, whichever way the class
+  // changes, and is rebuilt when the Content sheet's lists load.
+  const deck = document.querySelector('.ua-deck');
+  if (!deck || typeof switchClass !== 'function' || typeof years === 'undefined') return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let cards = [];
+
+  const build = () => {
+    cards = years.map((data) => {
+      const students = sumStudents(data.schools);
+      const colleges = new Set(data.schools.map((school) => school[2])).size;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ua-class';
+      card.dataset.year = data.year;
+      card.setAttribute('aria-label', `Class of ${data.year}: ${plural(students, 'IB Diploma student', 'IB Diploma students')}, ${plural(colleges, 'college', 'colleges')}`);
+      const small = document.createElement('small');
+      small.textContent = 'Class of';
+      const year = document.createElement('b');
+      year.textContent = data.year;
+      const counts = document.createElement('span');
+      counts.append(plural(students, 'IB Diploma student', 'IB Diploma students'), document.createElement('br'), plural(colleges, 'college', 'colleges'));
+      card.append(small, year, counts);
+      return card;
+    });
+    deck.replaceChildren(...cards);
+    deck.hidden = false;
+  };
+
+  // Scroll the row (not the page) so a class block is in the middle.
+  const reveal = (card, smooth) => {
+    const left = card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2;
+    deck.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
+  };
+
+  const mark = (year, smooth) => {
+    const pressed = cards.find((card) => card.dataset.year === String(year)) || cards[cards.length - 1];
+    cards.forEach((card) => {
+      card.setAttribute('aria-pressed', String(card === pressed));
+      card.tabIndex = card === pressed ? 0 : -1;
+    });
+    if (pressed) reveal(pressed, smooth);
+  };
+
+  const pick = (card, fromKeyboard) => {
+    const index = years.findIndex((data) => String(data.year) === card.dataset.year);
+    if (index < 0) return;
+    switchClass(index);
+    // switchClass moves focus to the globes; keyboard users stay in the row.
+    if (fromKeyboard) card.focus({ preventScroll: true });
+  };
+
+  build();
+  mark(stage?.dataset.year, false);
+  stage?.addEventListener('classchange', (event) => mark(event.detail?.year, true));
+  stage?.addEventListener('classesupdate', () => {
+    build();
+    mark(stage.dataset.year, false);
+  });
+
+  deck.addEventListener('keydown', (event) => {
+    const card = event.target.closest('.ua-class');
+    if (!card) return;
+    const at = cards.indexOf(card);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: cards.length - 1 }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    const next = cards[Math.min(cards.length - 1, Math.max(0, to))];
+    if (next !== card) pick(next, true);
+  });
+
+  // Dragging with a mouse scrolls the row. A drag isn't a click, so the
+  // class under the mouse when it's let go isn't picked.
+  let drag = null;
+  deck.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { x: event.clientX, left: deck.scrollLeft, moved: false, id: event.pointerId };
+  });
+  deck.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 6) {
+      drag.moved = true;
+      deck.classList.add('is-dragging');
+      deck.setPointerCapture(event.pointerId);
+    }
+    if (drag.moved) deck.scrollLeft = drag.left - dx;
+  });
+  const letGo = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const { moved } = drag;
+    drag = null;
+    if (!moved) return;
+    deck.classList.remove('is-dragging');
+    // Settle on the nearest block, the way a swipe snaps.
+    const middle = deck.scrollLeft + deck.clientWidth / 2;
+    const nearest = cards.reduce((best, card) =>
+      (Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - middle) ? card : best));
+    reveal(nearest, true);
+    deck.dataset.dragged = 'true';
+    setTimeout(() => delete deck.dataset.dragged, 0);
+  };
+  deck.addEventListener('pointerup', letGo);
+  deck.addEventListener('pointercancel', letGo);
+
+  deck.addEventListener('click', (event) => {
+    const card = event.target.closest('.ua-class');
+    if (!card || deck.dataset.dragged) return;
+    // event.detail is 0 for Enter or Space.
+    pick(card, event.detail === 0);
+  });
 })();

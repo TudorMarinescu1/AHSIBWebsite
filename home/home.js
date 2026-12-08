@@ -168,6 +168,51 @@
   }
 })();
 
+/* Layers at different speeds over the stadium photo: as the section scrolls
+   past, the photo drifts slower than the page while the gold (239) and
+   blue (104) blocks move faster, gold the most, so the numbers float above
+   the photo (home.css). Everything is in its normal spot when the section
+   is in the middle of the screen. Off on phones (the blocks sit under the
+   photo there) and with reduced motion. */
+(() => {
+  const campus = document.querySelector('.campus');
+  if (!campus || !campus.querySelector('.campus-frame')) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 760px)');
+  let ticking = false;
+  let near = false;
+
+  const place = () => {
+    ticking = false;
+    const on = near && !reduceMotion.matches && !narrow.matches;
+    campus.classList.toggle('is-layered', on);
+    if (!on) return;
+    const box = campus.getBoundingClientRect();
+    const view = window.innerHeight;
+    // -0.5 as the section comes up from the bottom, 0 in the middle, 0.5 as
+    // it leaves at the top.
+    const progress = Math.min(0.5, Math.max(-0.5, (view / 2 - (box.top + box.height / 2)) / (view + box.height)));
+    campus.style.setProperty('--photo-y', `${(progress * 70).toFixed(1)}px`);
+    campus.style.setProperty('--gold-y', `${(progress * -190).toFixed(1)}px`);
+    campus.style.setProperty('--blue-y', `${(progress * -110).toFixed(1)}px`);
+  };
+  const queue = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(place);
+    }
+  };
+  // Only do the work while the section is on screen.
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    queue();
+  }, { rootMargin: '100px 0px' }).observe(campus);
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  reduceMotion.addEventListener('change', queue);
+  narrow.addEventListener('change', queue);
+})();
+
 /* The numbers over the stadium photo and the newest class's colleges come
    from the Colleges and College list tabs of the "AHS IB Website – Content"
    sheet (content-sheet.js), the same lists as the University Admissions

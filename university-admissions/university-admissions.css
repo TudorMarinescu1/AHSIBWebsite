@@ -142,6 +142,97 @@
   .commitments-frame .stage { grid-template-columns: minmax(35px, min(16vw, 100px)) minmax(0, min(60vw, 64svh)) minmax(35px, min(16vw, 100px)); gap: 0; height: min(65svh, 70vw); padding: 0; }
 }
 
+/* ---------- Swipe through the classes ----------
+   class-list.js fills this row with one block per class, oldest on the
+   left like the globes. It runs edge to edge and scrolls sideways: a swipe
+   on phones, a drag or sideways scroll with a mouse. The class on show in
+   the globes is gold; the rest take turns in blue and ink. */
+.ua-deck {
+  position: relative;
+  display: flex;
+  margin: clamp(28px, 3.5vw, 44px) calc(var(--header-pad-x) * -1) calc(clamp(32px, 4vw, 56px) * -1);
+  padding: 0 var(--header-pad-x);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--header-pad-x);
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.ua-deck::-webkit-scrollbar {
+  display: none;
+}
+
+.ua-deck.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.ua-class {
+  display: flex;
+  flex: 0 0 clamp(168px, 19vw, 232px);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: clamp(150px, 15vw, 190px);
+  padding: clamp(16px, 1.6vw, 22px);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  background: var(--blue);
+  border: 0;
+  border-radius: 0;
+  cursor: inherit;
+  scroll-snap-align: center;
+}
+
+.ua-class:nth-child(even) {
+  background: var(--ink);
+}
+
+.ua-class small {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ua-class b {
+  display: block;
+  margin-top: -0.12em;
+  font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.ua-class span {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.ua-class:hover b {
+  color: var(--gold);
+}
+
+.ua-class[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+.ua-class[aria-pressed="true"]:hover b {
+  color: inherit;
+}
+
+.ua-class:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -9px;
+}
+
+.ua-class[aria-pressed="true"]:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* ---------- The colleges of the class picked in the globes ----------
    class-list.js fills this in and refills it whenever another class is
    picked. The heading sits on the white page. Each college gets a

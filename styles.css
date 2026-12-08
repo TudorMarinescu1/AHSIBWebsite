@@ -1401,3 +1401,131 @@ a.pill[target="_blank"]::after {
 :root {
   --new-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
 }
+
+/* ---------- Motion (motion.js) ----------
+   Small, short motion that shows something real. All of it is off when the
+   device asks for reduced motion (the rule at the top of this file, and
+   motion.js checks the same setting). */
+
+/* Headlines that set themselves. A line in each page's <head> puts
+   "heading-rise" on <html> when motion is allowed. Until motion.js splits
+   the heading into words, the heading and the sentence under it wait out of
+   sight; if motion.js never runs, they appear anyway after 1.5 seconds. */
+.heading-rise :is(.page-hero, .hero-content):not(.is-rising) :is(h1, .lead, h1 + p) {
+  opacity: 0;
+  animation: intro-show 0s 1.5s forwards;
+}
+
+@keyframes intro-show {
+  to { opacity: 1; }
+}
+
+/* Each word clips its own text, which rises up into view. */
+.rise-word {
+  display: inline-block;
+  clip-path: inset(-0.2em -0.25em -0.18em);
+}
+
+.rise-word > span {
+  display: inline-block;
+  animation: intro-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.is-rising :is(.lead, h1 + p) {
+  animation: intro-fade 0.7s 0.35s ease-out both;
+}
+
+@keyframes intro-rise {
+  from { transform: translateY(125%); }
+}
+
+@keyframes intro-fade {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Scoreboard numbers (data-scoreboard): each digit is a column of 0 to 9
+   that slides to its number. --sb-h is the number's line height. */
+.sb-row {
+  display: inline-flex;
+  height: var(--sb-h);
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.sb-cell {
+  display: block;
+  height: var(--sb-h);
+  overflow: hidden;
+  line-height: var(--sb-h);
+  text-align: center;
+  white-space: pre;
+}
+
+.sb-strip,
+.sb-strip > span {
+  display: block;
+}
+
+.sb-strip > span {
+  height: var(--sb-h);
+}
+
+/* Words follow the pointer: each letter of a .huge word (or a formula
+   term) grows from its baseline as the mouse comes near. */
+.press-letter {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  transition: transform 0.25s ease-out;
+}
+
+/* In a pathway's formula row, the caption under each term is also a span;
+   keep those caption styles off the letters. */
+.formula .eq b span {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.formula .eq b .press-letter {
+  display: inline-block;
+}
+
+/* A gold wipe between pages. The browser's page-to-page transitions are on
+   only when motion is allowed, and motion.js skips them unless the link was
+   in the site menu. The old page is wiped away from the left, uncovering
+   gold, then the new page is wiped in over the gold, also from the left. Browsers without
+   page-to-page transitions just load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-image-pair(root) {
+  background: var(--gold);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: wipe-cover 0.28s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: wipe-reveal 0.3s 0.22s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes wipe-cover {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes wipe-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
