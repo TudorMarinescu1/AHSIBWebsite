@@ -1,27 +1,34 @@
+/* ---------- Design tokens ----------
+   One font with character (Schibsted Grotesk) used large, solid royal blue
+   and Charger gold, near-black ink, plain white pages. The look follows
+   award-winning school sites (VCUarts, Wellington College): big statement
+   sentences, giant lists instead of card grids, rules instead of boxes,
+   and real numbers and photos. */
 :root {
-  --ink: #17212f;
-  --muted: #617083;
-  --line: #d9e1ea;
-  --paper: #fbfcfe;
+  --ink: #0d0d12;
+  --muted: #5b5b66;
+  --line: #d6d6de;
+  --paper: #ffffff;
   --panel: #ffffff;
-  --navy: #123c69;
-  --blue: #1f6fbf;
-  --gold: #f4bf3a;
-  --green: #23745d;
+  --navy: #0b1aa0;
+  --blue: #0b1aa0;
+  --gold: #ffc72c;
+  --green: #1d7a55;
   --red: #b84a4a;
-  --shadow: 0 18px 50px rgba(16, 36, 60, 0.12);
+  --shadow: 0 18px 50px rgba(13, 13, 18, 0.12);
+  --font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* Behind everything is the footer's dark navy, so the rubber-band bounce
-   at the top and bottom of a page shows navy. The page itself (main) is
-   painted light on top of it. */
+/* Behind everything is the footer's near-black, so the rubber-band bounce
+   at the top and bottom of a page shows it. The page itself (main) is
+   painted white on top. */
 html {
   scroll-behavior: smooth;
-  background: #0b1f36;
+  background: var(--ink);
 }
 
 /* Reduced motion, site-wide: when someone turns on "reduce motion" in their
@@ -46,13 +53,19 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #0b1f36;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
   line-height: 1.55;
 }
 
 a {
   color: inherit;
+}
+
+/* Links to a spot on a page (diploma/index.html#tok) stop below the top bar. */
+:target {
+  scroll-margin-top: 96px;
 }
 
 /* ---------- Site header (shared by every page) ----------
@@ -77,11 +90,9 @@ a {
   justify-content: space-between;
   gap: 24px;
   padding: var(--header-pad-y) var(--header-pad-x);
-  color: var(--navy);
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(217, 225, 234, 0.85);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink);
+  background: #fff;
+  border-bottom: 2px solid var(--ink);
 }
 
 .brand {
@@ -100,7 +111,6 @@ a {
   place-items: center;
   background: #fff;
   border-radius: 50%;
-  box-shadow: 0 4px 18px rgba(16, 36, 60, 0.14);
 }
 
 .brand-logo {
@@ -116,8 +126,10 @@ a {
 }
 
 .brand strong {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 .brand small {
@@ -131,27 +143,29 @@ a {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 2px clamp(6px, 1.4vw, 22px);
+  gap: 2px clamp(10px, 1.8vw, 28px);
   padding-top: 12px;
 }
 
 .nav a,
 .nav-dropdown summary {
   padding: 6px 2px;
-  color: var(--navy);
-  font-size: 0.98rem;
-  font-weight: 500;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
   letter-spacing: -0.005em;
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
-/* Underlines the section you're in, including "Home" on the homepage. */
+/* Marks the section you're in with a thick gold line, including "Home" on
+   the homepage. */
 .nav > a.is-active,
 .nav-dropdown.is-active > summary {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 10px;
 }
 
 /* Pointing at a link (or opening a menu) keeps it dark and fades the others
@@ -159,7 +173,7 @@ a {
    menu closed with a click or tap doesn't stay highlighted. */
 .nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > a:not(:hover, :focus-visible),
 .nav:has(> a:hover, > a:focus-visible, > .nav-dropdown[open], > .nav-dropdown > summary:focus-visible) > .nav-dropdown:not([open], :has(> summary:focus-visible)) > summary {
-  color: #a3adb9;
+  color: #a3a3ad;
 }
 
 .nav-dropdown {
@@ -169,16 +183,13 @@ a {
 .nav-dropdown summary {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   cursor: pointer;
   list-style: none;
 }
 
 .nav-dropdown summary::-webkit-details-marker {
   display: none;
-}
-
-.nav-dropdown summary {
-  gap: 6px;
 }
 
 /* "Home" in its dropdown is a real link: click it to go home, hover (or tap
@@ -194,8 +205,8 @@ a {
 .nav-caret {
   width: 6px;
   height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   opacity: 0.7;
   transform: translateY(-2px) rotate(45deg);
 }
@@ -214,9 +225,7 @@ a {
   min-width: 210px;
   padding: 10px 14px;
   background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
+  border: 2px solid var(--ink);
 }
 
 /* Invisible bridge so the menu stays open while the mouse moves down to it. */
@@ -238,19 +247,22 @@ a {
 }
 
 .nav-menu a.is-active {
-  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 
 .nav-menu:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) {
-  color: #a3adb9;
+  color: #a3a3ad;
 }
 
 /* ---------- Dropdowns as a second row of links ----------
    On desktop, a menu opens as a thin row of plain links under the top bar,
    starting under the name you pointed at (navigation.js sets --menu-x),
-   instead of a floating box. The row slides
-   down and the links fade in one after another; the arrow turns to point up
-   while it's open. Phones keep the full-screen menu (navigation.css). */
+   instead of a floating box. The row slides down and the links fade in one
+   after another; the arrow turns to point up while it's open. Phones keep
+   the full-screen menu (navigation.css). */
 .nav-caret {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -269,6 +281,7 @@ a {
     content-visibility: visible;
   }
 
+  /* The row is white with a black line under it, like the top bar. */
   .site-header .nav .nav-dropdown .nav-menu {
     position: absolute;
     top: 100%;
@@ -278,14 +291,13 @@ a {
     justify-content: flex-start;
     gap: clamp(18px, 2.6vw, 40px);
     min-width: 0;
+    margin-top: 2px;
     padding: 12px var(--header-pad-x) 14px var(--menu-x, var(--header-pad-x));
-    background: rgba(255, 255, 255, 0.96);
+    background: #fff;
     border: 0;
-    border-bottom: 1px solid rgba(217, 225, 234, 0.85);
+    border-bottom: 2px solid var(--ink);
     border-radius: 0;
     box-shadow: none;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
@@ -329,10 +341,9 @@ a {
      navigation.js, since the homepage bar is taller). */
   .site-header--overlay .nav .nav-dropdown .nav-menu {
     top: var(--menu-top, 100%);
+    margin-top: 0;
     background: none;
     border: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   .site-header--overlay .nav .nav-dropdown .nav-menu a {
@@ -361,7 +372,7 @@ a {
   position: sticky;
   top: 0;
   margin-bottom: calc(-1 * var(--header-live, var(--header-height)));
-  transition: padding 0.3s ease, box-shadow 0.3s ease;
+  transition: padding 0.3s ease;
   will-change: transform;
 }
 
@@ -378,14 +389,14 @@ a {
   transition: padding-top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The navy banner at the top of each page reaches up behind the bar, so
-   there's never a blank strip when the bar shrinks. The extra top padding
-   keeps the banner text exactly where it was. */
+/* Each page's intro reaches up behind the bar, so there's never a blank
+   strip when the bar shrinks. The extra top padding keeps the intro text
+   exactly where it was. */
 .site-header:not(.site-header--overlay) ~ main > .page-hero:first-child {
-  padding-top: calc(var(--header-space, var(--header-height)) + clamp(48px, 6vw, 80px));
+  padding-top: calc(var(--header-space, var(--header-height)) + clamp(36px, 4.5vw, 60px));
 }
 
-/* Safety net for any page that doesn't start with a navy banner. */
+/* Safety net for any page that doesn't start with an intro. */
 body:has(> .site-header:not(.site-header--overlay)):not(:has(> main > .page-hero:first-child)) > main {
   padding-top: var(--header-space, var(--header-height));
 }
@@ -404,7 +415,6 @@ html:has(.site-header:not(.site-header--overlay)) {
   align-items: center;
   padding-top: 10px;
   padding-bottom: 10px;
-  box-shadow: 0 6px 24px rgba(16, 36, 60, 0.08);
 }
 
 .site-header.is-condensed .brand-seal {
@@ -426,15 +436,7 @@ html:has(.site-header:not(.site-header--overlay)) {
   transition: none !important;
 }
 
-.eyebrow {
-  margin: 0 0 12px;
-  color: var(--blue);
-  font-size: clamp(1.22rem, 1.85vw, 1.55rem);
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
+/* ---------- Type ---------- */
 h1,
 h2,
 h3,
@@ -444,180 +446,554 @@ p {
 
 h1 {
   margin-bottom: 18px;
-  font-size: clamp(2.6rem, 6vw, 5.4rem);
-  line-height: 0.96;
-  letter-spacing: 0;
+  font-size: clamp(2.7rem, 7.4vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 h2 {
   margin-bottom: 12px;
-  font-size: clamp(1.35rem, 2.05vw, 1.95rem);
-  line-height: 1.08;
-  letter-spacing: 0;
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 h3 {
   margin-bottom: 8px;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
+strong,
+b {
+  font-weight: 800;
+}
+
+/* Even out line lengths, so a big heading doesn't end on one lonely word. */
+h1,
+h2,
+h3,
+.statement p,
+.lead {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* ---------- The site's own popup (siteDialog in navigation.js) ----------
+   Used instead of the browser's confirm and alert boxes. A plain white box
+   with a black border on a dimmed page, the site's heading style, and the
+   normal buttons. */
+.site-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: clamp(24px, 4vw, 36px);
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--gold);
+}
+
+.site-dialog::backdrop {
+  background: rgba(13, 13, 18, 0.55);
+}
+
+.site-dialog[open] {
+  animation: site-dialog-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes site-dialog-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.site-dialog h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+.site-dialog p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.site-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.site-dialog-actions .button {
+  width: auto;
+}
+
+/* A short message under a form field, instead of the browser's bubble. */
+.field-error {
+  margin: 6px 0 0;
+  color: #a1251b;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+[aria-invalid="true"] {
+  border-color: #a1251b !important;
+}
+
+/* "Skip to main content": the first thing the Tab key reaches, so keyboard
+   users can jump past the menu. Hidden until it has focus. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  color: var(--ink);
+  background: var(--gold);
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Read by screen readers, hidden on screen. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Page intro (top of every page except the homepage) ----------
+   A breadcrumb, a huge title and a lead sentence on plain white. */
 .page-hero {
-  padding: clamp(48px, 6vw, 80px) clamp(18px, 5vw, 72px) clamp(64px, 8vw, 104px);
-  color: #fff;
-  background: var(--navy);
+  padding: clamp(40px, 5vw, 64px) var(--header-pad-x) clamp(48px, 6vw, 72px);
+  color: var(--ink);
+  background: #fff;
 }
 
-.page-hero .eyebrow {
-  color: var(--gold);
+.crumb {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
-.page-hero h1,
-.page-hero p {
-  max-width: 860px;
+.crumb a {
+  text-decoration: none;
+}
+
+.crumb a:hover,
+.crumb a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumb b {
+  color: var(--ink);
 }
 
 .page-hero h1 {
-  font-size: clamp(2rem, 4vw, 3.55rem);
+  max-width: 1100px;
+  margin-bottom: 0;
 }
 
-.page-hero p {
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+.page-hero .lead {
+  max-width: 980px;
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
 }
 
+/* ---------- Buttons and pill links ---------- */
 .button {
   display: inline-flex;
   min-height: var(--pill-height);
   align-items: center;
   justify-content: center;
   padding: var(--pill-padding);
-  border: 1px solid transparent;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
   border-radius: 999px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
 
 .button.primary {
-  color: #111b26;
+  color: var(--ink);
   background: var(--gold);
+  border-color: var(--gold);
 }
 
 .button.secondary {
   color: var(--ink);
   background: #fff;
-  border-color: var(--line);
+  border-color: var(--ink);
 }
 
-.feature-list p,
-.detail-grid p,
-.callout p,
-.contact p {
+/* A link that sits inside a big sentence, like VCUarts. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 4px;
+  padding: 7px 15px 8px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: 0.3em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.pill--gold {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.pill--gold:hover,
+.pill--gold:focus-visible {
+  color: var(--ink);
+  background: #fff;
+  border-color: #fff;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: clamp(56px, 7vw, 96px) var(--header-pad-x);
+}
+
+.section + .section.split,
+.section.ruled {
+  border-top: 2px solid var(--ink);
+}
+
+/* No black rule right under a colored band; the color change is enough. */
+.band + .section.split,
+.biglist + .section.split,
+.band + .section.ruled,
+.biglist + .section.ruled {
+  border-top: 0;
+}
+
+/* A big statement sentence with links built in. */
+.statement p {
+  max-width: 1120px;
+  margin: 0;
+  font-size: clamp(1.7rem, 4.1vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.statement.small p {
+  font-size: clamp(1.45rem, 3.1vw, 2.35rem);
+}
+
+/* Heading on the left, content on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  gap: clamp(24px, 4.5vw, 56px);
+}
+
+.split > h2,
+.split > div > h2 {
+  margin: 0;
+}
+
+.split .note {
+  margin: 14px 0 0;
   color: var(--muted);
   font-size: 1rem;
 }
 
-.section {
-  padding: clamp(64px, 8vw, 108px) clamp(18px, 5vw, 72px);
+.prose p {
+  max-width: 760px;
+  margin: 0 0 16px;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
 }
 
-.section-heading {
-  max-width: 780px;
-  margin-bottom: 30px;
+.prose p.big {
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.two-column {
+/* Rows: a heading on the left of each row, text on the right, rules between. */
+.rows {
+  border-top: 2px solid var(--ink);
+}
+
+.rows > div {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.7fr);
-  gap: clamp(28px, 6vw, 72px);
-  align-items: start;
+  grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 32px);
+  padding: 22px 0 24px;
+  border-bottom: 1px solid var(--line);
 }
 
-.callout {
-  padding: 24px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 6px solid var(--gold);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
+.rows h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
 }
 
-.feature-list {
-  display: grid;
-  gap: 16px;
-}
-
-.feature-list div,
-.feature-list a,
-.detail-grid article {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(24, 44, 70, 0.05);
-}
-
-.feature-list div {
-  padding: 22px;
-}
-
-.feature-list a {
+.rows h3 small {
   display: block;
-  padding: 22px;
-  color: inherit;
-  text-decoration: none;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
-/* Hovering a card outlines it in navy and fades the other cards in its group. */
-.feature-list a {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+.rows p {
+  margin: 0 0 8px;
 }
 
-.feature-list a:hover,
-.feature-list a:focus-visible {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+.rows p:last-child {
+  margin-bottom: 0;
 }
 
-.feature-list:has(> a:hover, > a:focus-visible) > a:not(:hover, :focus-visible) {
-  opacity: 0.45;
+/* Columns separated by thin vertical rules, no boxes. */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+}
+
+.cols > * {
+  padding: 22px 28px 8px 0;
+}
+
+.cols > * + * {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+
+.cols h3 {
+  margin: 0 0 8px;
+}
+
+.cols p {
+  margin: 0 0 10px;
+}
+
+/* A word or number set very large. */
+.huge {
+  display: block;
+  margin-bottom: 14px;
+  font-size: clamp(3.6rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* Solid color blocks. */
+.block {
+  padding: clamp(26px, 3vw, 36px);
+}
+
+.block.gold { background: var(--gold); }
+.block.blue { background: var(--blue); color: #fff; }
+.block.ink { background: var(--ink); color: #fff; }
+
+.block h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.block p {
+  margin: 0 0 14px;
 }
 
 .band {
-  background: #eef5f5;
-  border-block: 1px solid #d5e4e3;
+  color: var(--ink);
+  background: var(--gold);
 }
 
-.detail-grid {
+.band.blue {
+  color: #fff;
+  background: var(--blue);
+}
+
+.pair {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.detail-grid article {
-  padding: 22px;
+/* Giant list of links, like VCUarts' list of majors. */
+.biglist {
+  color: #fff;
+  background: var(--blue);
 }
 
-.contact {
+.biglist.ink {
+  background: var(--ink);
+}
+
+.biglist .list-label {
+  display: block;
+  margin: 0 0 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.biglist ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.biglist li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.biglist li > a,
+.biglist li > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 14px 0 16px;
+  text-decoration: none;
+}
+
+.biglist li b {
+  font-size: clamp(2rem, 5.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 0.2s ease;
+}
+
+.biglist li span {
+  max-width: 420px;
+  font-size: 1.05rem;
+  text-align: right;
+  opacity: 0.85;
+}
+
+.biglist li > a:hover b,
+.biglist li > a:focus-visible b {
+  color: var(--gold);
+}
+
+.biglist li > a::after {
+  display: none;
+}
+
+/* Tables with heavy rules. */
+table.t {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.t th,
+table.t td {
+  padding: 15px 20px 15px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+table.t thead th {
+  padding-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--ink);
+}
+
+table.t tbody th {
+  width: 24%;
+  font-weight: 800;
+}
+
+/* Steps in order (grades, seasons): big numbers with rules between. */
+.steps {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
 }
 
-.contact h2 {
-  font-size: clamp(1.55rem, 2.55vw, 2.35rem);
+.steps > * {
+  padding: 20px 24px 10px 0;
+}
+
+.steps > * + * {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.steps .num {
+  display: block;
+  color: var(--blue);
+  font-size: clamp(3rem, 5.6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.steps h3 {
+  margin: 14px 0 8px;
+}
+
+.steps p {
+  margin: 0 0 10px;
 }
 
 /* ---------- Site footer (every page) ----------
-   One ending for the whole site: two ways to get in touch (the IB coordinator
-   and the IB Student Board), then the school next to two ways to give
-   feedback (report a bug, suggestion box), then the address and a
-   back-to-top link. */
+   One ending for the whole site: a big sentence with the two ways to get
+   in touch (the IB coordinator and the IB Student Board), then the school
+   next to two ways to give feedback (report a bug, suggestion box), then
+   the address and a back-to-top link. */
 
 .site-footer {
-  padding: clamp(48px, 6.5vw, 92px) var(--header-pad-x) 24px;
+  padding: clamp(56px, 6.5vw, 88px) var(--header-pad-x) 26px;
   color: #fff;
-  background: #0b1f36;
+  background: var(--ink);
 }
 
 /* The footer sits behind the page: the page scrolls up and away like a
@@ -642,164 +1018,40 @@ body > main {
   margin-bottom: var(--footer-space, 0px);
 }
 
-.footer-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
-  padding-bottom: clamp(36px, 4.5vw, 60px);
-}
-
-.footer-kicker {
-  margin: 0 0 14px;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.footer-cta h2 {
-  max-width: 13ch;
-  margin: 0;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-.footer-contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-contact {
-  display: grid;
-  gap: 4px;
-  justify-items: start;
-  min-width: 240px;
-  padding: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-}
-
 .site-footer p {
   margin: 0;
 }
 
-.footer-contact-role {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.85rem;
+.site-footer .footer-ask {
+  max-width: 1080px;
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
   font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
 }
 
-.site-footer .footer-contact-name {
-  margin-bottom: 14px;
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.footer-button {
-  display: inline-flex;
-  min-height: var(--pill-height);
-  align-items: center;
-  justify-content: center;
-  padding: var(--pill-padding);
-  color: #0b1f36;
-  background: #fff;
-  border: 1px solid #fff;
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.footer-button:hover,
-.footer-button:focus-visible {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.footer-button--outline {
+.site-footer .footer-ask .pill {
   color: #fff;
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.7);
 }
 
-.footer-button--outline:hover,
-.footer-button--outline:focus-visible {
-  background: rgba(255, 255, 255, 0.12);
+.site-footer .footer-ask .pill:hover,
+.site-footer .footer-ask .pill:focus-visible {
+  color: var(--ink);
+  background: #fff;
+  border-color: #fff;
 }
 
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+.site-footer .footer-ask .pill--gold {
+  color: var(--ink);
 }
 
-/* Report a bug / Suggestion box */
-.footer-feedback {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px clamp(24px, 4vw, 56px);
-}
-
-.footer-feedback-item {
+.footer-row {
   display: grid;
-  align-content: start;
-  gap: 2px;
-  color: inherit;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.footer-feedback-item strong {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.footer-feedback-item span {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-/* The new-tab icon goes after the title, not after the description. */
-.footer-feedback a.footer-feedback-item::after {
-  display: none;
-}
-
-a.footer-feedback-item strong::after {
-  width: 0.78em;
-  height: 0.78em;
-  background: currentColor;
-  content: "";
-  content: "" / " (opens in a new tab)";
-  -webkit-mask: var(--new-tab-icon) center / contain no-repeat;
-  mask: var(--new-tab-icon) center / contain no-repeat;
-}
-
-a.footer-feedback-item:hover strong,
-a.footer-feedback-item:focus-visible strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Address, school website and back to top, in small print. */
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 28px;
-  margin-top: 18px;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 18px 40px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .footer-brand {
@@ -825,13 +1077,72 @@ a.footer-feedback-item:focus-visible strong {
 }
 
 .footer-brand strong {
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.01em;
 }
 
 .footer-brand span:not(.brand-seal) {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92rem;
+}
+
+.footer-brand:hover,
+.footer-brand:focus-visible {
+  opacity: 0.85;
+}
+
+/* Report a bug / Suggestion box */
+.footer-feedback-item {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  color: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.footer-feedback-item strong {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.footer-feedback-item span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* The new-tab icon goes after the title, not after the description. */
+a.footer-feedback-item::after {
+  display: none !important;
+}
+
+a.footer-feedback-item strong::after {
+  width: 0.78em;
+  height: 0.78em;
+  background: currentColor;
+  content: "";
+  content: "" / " (opens in a new tab)";
+  -webkit-mask: var(--new-tab-icon) center / contain no-repeat;
+  mask: var(--new-tab-icon) center / contain no-repeat;
+}
+
+a.footer-feedback-item:hover strong,
+a.footer-feedback-item:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Address, school website and back to top, in small print. */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  margin-top: clamp(28px, 3.5vw, 40px);
 }
 
 .footer-places {
@@ -843,10 +1154,10 @@ a.footer-feedback-item:focus-visible strong {
 .footer-address,
 .footer-site,
 .footer-top {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.75);
   font-size: 0.9rem;
   text-decoration: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .footer-address:hover,
@@ -860,147 +1171,200 @@ a.footer-feedback-item:focus-visible strong {
   text-underline-offset: 4px;
 }
 
-.footer-brand:hover,
-.footer-brand:focus-visible {
-  opacity: 0.85;
+/* ---------- Narrower screens ---------- */
+@media (max-width: 900px) {
+  .split,
+  .rows > div {
+    grid-template-columns: 1fr;
+  }
+
+  .rows > div {
+    gap: 8px;
+  }
+
+  .cols {
+    grid-template-columns: 1fr;
+  }
+
+  .cols > *,
+  .cols > * + * {
+    padding: 22px 0 12px;
+    border-left: 0;
+  }
+
+  .cols > * + * {
+    border-top: 1px solid var(--line);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps > *:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .steps > *:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-row .footer-brand {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 760px) {
-  .footer-contacts,
-  .footer-contact {
-    width: 100%;
-  }
-
-  .footer-button {
-    width: 100%;
-  }
-
-  .footer-cta {
-    gap: 28px;
-  }
-
-  .footer-contacts {
-    gap: 14px;
-  }
-
-  .footer-contact {
-    padding: 18px;
-  }
-
-  .site-footer .footer-contact-name {
-    margin-bottom: 10px;
-  }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .footer-feedback {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
-}
-
-@media (max-width: 1050px)  {
-.detail-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-}
-
-@media (max-width: 760px)  {
-.site-header,
-.contact {
+  .site-header {
     align-items: stretch;
     flex-direction: column;
-}
-
-.site-header {
     gap: 10px;
     padding: 14px 16px;
-}
+  }
 
-.brand-seal {
+  .brand-seal {
     width: 50px;
     height: 50px;
-}
+  }
 
-.brand-logo {
+  .brand-logo {
     width: 46px;
-}
+  }
 
-.nav {
+  .nav {
     justify-content: flex-start;
     gap: 0 16px;
     padding-top: 0;
-}
+  }
 
-.nav a,
-.nav-dropdown summary {
+  .nav a,
+  .nav-dropdown summary {
     display: inline-flex;
     min-height: 34px;
     align-items: center;
     padding: 4px 0;
     font-size: 0.95rem;
-}
+  }
 
-.nav-menu {
+  .nav-menu {
     left: 0;
     right: auto;
-}
+  }
 
-.site-header.is-condensed {
+  .site-header.is-condensed {
     align-items: stretch;
     gap: 6px;
     padding-top: 8px;
     padding-bottom: 6px;
-}
+  }
 
-.site-header.is-condensed .brand-seal {
+  .site-header.is-condensed .brand-seal {
     width: 34px;
     height: 34px;
-}
+  }
 
-.site-header.is-condensed .brand-logo {
+  .site-header.is-condensed .brand-logo {
     width: 32px;
-}
+  }
 
-.site-header.is-condensed .brand small {
+  .site-header.is-condensed .brand small {
     display: none;
-}
+  }
 
-.detail-grid,
-.two-column,
-.contact {
+  .pair {
     grid-template-columns: 1fr;
-}
+  }
 
-.button {
-    width: 100%;
-}
+  .biglist li > a,
+  .biglist li > div {
+    flex-direction: column;
+    gap: 6px;
+  }
 
-}
+  .biglist li span {
+    text-align: left;
+  }
 
-@media print  {
-body {
-    padding-top: 0 !important;
-}
+  table.t,
+  table.t thead,
+  table.t tbody,
+  table.t tr,
+  table.t th,
+  table.t td {
+    display: block;
+    width: auto;
+  }
 
-.site-header,
-#courses,
-#exams,
-.contact,
-footer {
+  table.t thead {
     display: none;
+  }
+
+  table.t tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table.t th,
+  table.t td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  table.t td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .footer-row {
+    grid-template-columns: 1fr;
+  }
 }
+
+@media (max-width: 520px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .steps > *,
+  .steps > * + * {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .steps > * + * {
+    border-top: 1px solid var(--line);
+  }
+
+  .pill {
+    vertical-align: 0.15em;
+  }
+}
+
+@media print {
+  body {
+    padding-top: 0 !important;
+  }
+
+  .site-header,
+  #courses,
+  #exams,
+  .contact,
+  footer {
+    display: none;
+  }
 }
 
 /* ---------- Links that open in a new tab ----------
-   A small "box with an arrow" icon: after the text on buttons and inline
-   links, and in the top-right corner of cards (where the whole card is the
-   link). Screen readers hear "opens in a new tab" instead. */
+   A small "box with an arrow" icon after the text. Screen readers hear
+   "opens in a new tab" instead. */
 
 a[target="_blank"]::after {
   display: inline-block;
@@ -1015,19 +1379,23 @@ a[target="_blank"]::after {
   mask: var(--new-tab-icon) center / contain no-repeat;
 }
 
-/* Cards: pin the icon to the top-right corner. */
-a[target="_blank"]:has(h3) {
-  position: relative;
+/* Pill links already read as links; their icon sits snug against the text. */
+a.pill[target="_blank"]::after {
+  margin-left: 0;
 }
 
-a[target="_blank"]:has(h3)::after {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 15px;
-  height: 15px;
-  margin: 0;
-  color: var(--muted);
+/* Giant list links show the icon after the big title instead. */
+.biglist li > a[target="_blank"] b::after {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.25em;
+  background: currentColor;
+  vertical-align: 0.35em;
+  content: "";
+  content: "" / " (opens in a new tab)";
+  -webkit-mask: var(--new-tab-icon) center / contain no-repeat;
+  mask: var(--new-tab-icon) center / contain no-repeat;
 }
 
 :root {

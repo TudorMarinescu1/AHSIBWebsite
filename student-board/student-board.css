@@ -1,66 +1,192 @@
-.board-intro {
-  padding-bottom: 48px;
+/* IB Student Board: what the board does as one big sentence, then the
+   presidents (the board's contacts) set big on gold, then everyone else
+   with their role on the left and names set big on blue. */
+
+.page-hero .lead {
+  text-wrap: pretty;
 }
 
-.board-roster {
-  padding-top: 48px;
+/* The statement follows the intro closely, as part of it. */
+.board-statement {
+  padding-top: clamp(8px, 2vw, 24px);
 }
 
-.board-role-grid {
+/* A wider heading column than the shared split, so "Why it matters"
+   stays on one line. */
+@media (min-width: 901px) {
+  .split {
+    grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  }
+}
+
+/* Presidents, on gold */
+.presidents {
+  padding-top: clamp(48px, 5vw, 64px);
+  padding-bottom: clamp(56px, 5.6vw, 72px);
+  background: var(--gold);
+}
+
+.presidents-head {
   display: grid;
-  gap: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 20px clamp(32px, 4.5vw, 56px);
 }
 
-.board-role {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+.presidents-head h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.6vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
-.board-role h3 {
-  margin-bottom: 0;
-  font-size: 1.3rem;
+.presidents-head p {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
-.board-role > p {
-  margin-top: 18px;
-  margin-bottom: 0;
+.presidents-list {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
 }
 
-.board-role > p + p {
-  margin-top: 14px;
-}
-
-.board-role:last-child {
-  border-bottom: 0;
-}
-
-.board-role h3 span {
-  color: var(--muted);
-  font-size: 0.85em;
+.presidents-list h3 {
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0;
 }
 
-.board-presidents {
-  padding-top: 0;
-}
-
-.board-member-list {
+.presidents-list ul {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
   padding: 0;
-  margin: 18px 0 0;
   list-style: none;
 }
 
-.board-member-list li {
-  display: grid;
-  gap: 2px;
+.presidents-list li {
+  min-width: 0;
+  padding: 6px 32px 0 0;
 }
 
-.board-member-list a {
-  color: var(--blue);
+.presidents-list li + li {
+  padding-left: 32px;
+  border-left: 1px solid rgba(13, 13, 18, 0.35);
+}
+
+.presidents-list strong {
+  display: block;
+  margin: 0 0 18px;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.presidents-list a {
+  padding-bottom: 2px;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
   font-weight: 700;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  transition: color 0.2s ease;
 }
 
+.presidents-list a:hover,
+.presidents-list a:focus-visible {
+  color: var(--blue);
+}
+
+/* Everyone else, on blue: role on the left, names set big. */
+.roster {
+  padding-top: clamp(12px, 2vw, 24px);
+  padding-bottom: clamp(56px, 5.6vw, 72px);
+  color: #fff;
+  background: var(--blue);
+}
+
+.roster-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roster-list > li {
+  display: grid;
+  grid-template-columns: minmax(180px, 270px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 28px;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.roster-list h3 {
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.roster .names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.roster .names li {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(1.9rem, 4.1vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* A faint slash between names. Screen readers hear a list instead. */
+.roster .names li:not(:last-child)::after {
+  padding: 0 0.2em;
+  font-weight: 400;
+  opacity: 0.4;
+  content: "/";
+  content: "/" / "";
+}
+
+/* Narrower screens */
+@media (max-width: 760px) {
+  .presidents-head,
+  .presidents-list ul,
+  .roster-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .presidents-list li,
+  .presidents-list li + li {
+    padding: 10px 0 22px;
+    border-left: 0;
+  }
+
+  .presidents-list li + li {
+    padding-top: 20px;
+    border-top: 1px solid rgba(13, 13, 18, 0.35);
+  }
+
+  .presidents-list li:last-child {
+    padding-bottom: 0;
+  }
+
+  .presidents-list strong {
+    margin-bottom: 12px;
+  }
+}

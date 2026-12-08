@@ -229,6 +229,7 @@ const STORAGE_KEY = "ahs-ib-planner-v2";
 
 const courseGrid = document.querySelector("#courseGrid");
 const bankList = document.querySelector("#bankList");
+const bankCount = document.querySelector("#bankCount");
 const searchInput = document.querySelector("#courseSearch");
 const checks = document.querySelector("#diplomaChecks");
 const dropzones = [...document.querySelectorAll(".dropzone")];
@@ -252,6 +253,35 @@ function getCourse(courseId) {
   return plannerCourses.find((course) => course.id === courseId);
 }
 
+// HL classes and the two-year SL pathways sit in both 11th and 12th grade.
+function isTwoYear(course) {
+  return Boolean(course.twoYear || course.level.includes("HL"));
+}
+
+// "Group 2: Language Acquisition" -> ["Group 2", "Language acquisition"].
+// The core has no number, so it's labelled "IB core".
+// The address of each group on the page: #group-1 ... #group-6, #core.
+function groupAnchor(groupName) {
+  const match = groupName.match(/^Group (\d)/);
+  return match ? `group-${match[1]}` : "core";
+}
+
+function groupParts(groupName) {
+  if (!groupName.includes(":")) return ["IB core", groupName];
+  const [number, name] = groupName.split(/:\s*/);
+  return [number, name.charAt(0) + name.slice(1).toLowerCase()];
+}
+
+// Keeps "HL" or "SL" on the same line as the rest of a class name.
+function keepLevel(title) {
+  return title.replace(/ (HL|SL)$/, "&nbsp;$1");
+}
+
+// Custom course names are typed by the reader, so they're shown as text.
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
 function selectedIds() {
   return new Set([...plan["11"], ...plan["12"]].filter((id) => !id.startsWith("custom-")));
 }
@@ -259,6 +289,8 @@ function selectedIds() {
 function selectedIbCourses() {
   return [...selectedIds()].map(getCourse).filter(Boolean);
 }
+
+/* ---------- Course Catalog ---------- */
 
 // Course groups the reader has shrunk, kept while switching filters.
 const collapsedGroups = new Set();
@@ -277,6 +309,45 @@ if (courseGrid) {
   });
 }
 
+// A row of links that jump straight to each subject group in the catalog.
+const groupJump = document.querySelector("#groupJump");
+
+function renderGroupJump(groupNames) {
+  if (!groupJump) return;
+  groupJump.innerHTML = groupNames
+    .map((groupName) => {
+      const [number, title] = groupParts(groupName);
+      const label = groupName.includes(":") ? number.replace("Group ", "") : "";
+      return `<a href="#${groupAnchor(groupName)}">${label ? `<span class="jump-number">${label}</span>` : ""}${title}</a>`;
+    })
+    .join("");
+}
+
+// Open a group if it was closed, so a jump never lands on a closed group.
+function openGroup(anchor) {
+  const group = document.getElementById(anchor);
+  if (!group || !group.classList.contains("course-group") || !group.classList.contains("is-collapsed")) return;
+  const toggle = group.querySelector(".group-toggle");
+  if (toggle) toggle.click();
+}
+
+if (groupJump) {
+  groupJump.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (link) openGroup(link.hash.slice(1));
+  });
+}
+window.addEventListener("hashchange", () => openGroup(window.location.hash.slice(1)));
+
+function matchesFilter(course, filter) {
+  if (filter === "all") return true;
+  if (filter === "core") return course.level === "Core";
+  return course.level.toLowerCase().includes(filter);
+}
+
+// An arrow pointing down; the stylesheet turns it up while the group is open.
+const expandArrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg>`;
+
 function renderCatalog(filter = "all") {
   if (!courseGrid) return;
 
@@ -289,11 +360,7 @@ function renderCatalog(filter = "all") {
     "Group 6: The Arts",
     "Core",
   ];
-  const visible = courses.filter((course) => {
-    if (filter === "all") return true;
-    if (filter === "core") return course.level === "Core";
-    return course.level.toLowerCase().includes(filter);
-  });
+  const visible = courses.filter((course) => matchesFilter(course, filter));
 
   courseGrid.innerHTML = groupOrder
     .map((groupName) => {
@@ -315,41 +382,51 @@ function renderCatalog(filter = "all") {
 
       const open = !collapsedGroups.has(groupName);
       const bodyId = `group-${groupName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      const [groupNumber, groupTitle] = groupParts(groupName);
+      const spokenNumber = groupName.includes(":") ? `<span class="sr-only">${groupNumber}: </span>` : "";
       return `
-        <section class="course-group${open ? "" : " is-collapsed"}" data-group="${groupName}">
+        <section class="course-group${open ? "" : " is-collapsed"}" id="${groupAnchor(groupName)}" data-group="${groupName}">
           <div class="course-group-heading">
-            <div>
-              <p class="eyebrow">${groupName === "Core" ? "IB Core" : groupName.split(":")[0]}</p>
-              <h2><button class="group-toggle" type="button" aria-expanded="${open}" aria-controls="${bodyId}">${groupName}</button></h2>
+            <span class="group-number" aria-hidden="true">${groupNumber}</span>
+            <div class="group-title">
+              <h2><button class="group-toggle" type="button" aria-expanded="${open}" aria-controls="${bodyId}">${spokenNumber}${groupTitle}</button></h2>
+              <div class="group-names-wrap">
+                <div class="group-names-clip">
+                  <ul class="group-names">${groupCourses.map((course) => `<li>${course.title}</li>`).join(" ")}</ul>
+                </div>
+              </div>
             </div>
-            <span class="expand-arrow" aria-hidden="true"></span>
+            <span class="expand-arrow" aria-hidden="true">${expandArrow}</span>
           </div>
           <div class="course-group-body" id="${bodyId}"${open ? "" : " inert"}>
             <div class="course-stack">
-              ${groupCourses.map(courseCard).join("")}
+              <div class="rows course-rows">
+                ${groupCourses.map(courseRow).join("")}
+              </div>
             </div>
           </div>
         </section>
       `;
     })
     .join("");
+
+  renderGroupJump(groupOrder.filter((groupName) => visible.some((course) => course.group === groupName)));
 }
 
-function courseCard(course) {
+function courseRow(course) {
+  const meta = course.level === "Core" ? "Core" : `${course.level} · ${course.twoYear ? "2-year" : "1-year"}`;
   return `
-    <article class="course-card">
-      <div class="tags">
-        <span class="tag ${tagClass(course.level)}">${course.level}</span>
-        <span class="tag">${course.twoYear ? "2-year" : course.level === "Core" ? "Core" : "1-year"}</span>
-      </div>
-      <div>
-        <h3>${course.title}</h3>
+    <div class="course-row">
+      <h3>${keepLevel(course.title)} <small>${meta}</small></h3>
+      <div class="course-text">
         ${course.details.map((detail) => `<p>${detail}</p>`).join("")}
+        <p class="seq"><span>Typical sequence</span> ${course.sequence.join(" → ")}</p>
       </div>
-      <p><strong>Typical sequence:</strong> ${course.sequence.join(" -> ")}</p>
-    </article>
+    </div>
   `;
 }
+
+/* ---------- Schedule Builder ---------- */
 
 function renderBank() {
   if (!bankList || !searchInput) return;
@@ -361,28 +438,39 @@ function renderBank() {
     return !selected.has(course.id) && searchable.includes(query);
   });
 
-  bankList.innerHTML = available.map((course) => draggableCard(course, "bank-card", true)).join("");
+  bankList.innerHTML = available.map(bankCard).join("");
+  if (bankCount) bankCount.textContent = String(available.length);
 
   if (!available.length) {
     bankList.innerHTML = `<p class="empty-message">No matching unscheduled IB classes.</p>`;
   }
-
-  attachDragHandlers();
 }
 
-function draggableCard(course, className, includeAddButtons = false) {
+function bankCard(course) {
+  const [groupNumber, groupTitle] = groupParts(course.group);
   return `
-    <div class="${className}" draggable="true" data-course-id="${course.id}">
-      <strong>${course.title}</strong>
-      <span>${course.level} | ${course.group.replace("Group ", "G")}</span>
-      ${
-        includeAddButtons
-          ? `<div class="mobile-add-actions">
-              <button type="button" data-add-course="${course.id}" data-add-year="11">Add to 11th</button>
-              <button type="button" data-add-course="${course.id}" data-add-year="12">Add to 12th</button>
-            </div>`
-          : ""
-      }
+    <div class="bank-card" draggable="true" data-course-id="${course.id}">
+      <div class="card-text">
+        <strong>${keepLevel(course.title)}</strong>
+        <span>${groupNumber} · ${groupTitle}</span>
+      </div>
+      <span class="card-level is-${tagClass(course.level)}">${course.level}</span>
+      <div class="mobile-add-actions">
+        <button type="button" data-add-course="${course.id}" data-add-year="11" aria-label="Add ${course.title} to 11th grade">Add to 11th</button>
+        <button type="button" data-add-course="${course.id}" data-add-year="12" aria-label="Add ${course.title} to 12th grade">Add to 12th</button>
+      </div>
+    </div>
+  `;
+}
+
+function scheduledCard(course) {
+  const [groupNumber] = groupParts(course.group);
+  const twoYear = isTwoYear(course);
+  return `
+    <div class="scheduled-card is-${tagClass(course.level)}${twoYear ? " is-two-year" : ""}" draggable="true" data-course-id="${course.id}">
+      <strong>${keepLevel(course.title)}</strong>
+      ${twoYear ? `<span class="card-years">Both years</span>` : ""}
+      <span class="card-meta">${course.level} · ${groupNumber}</span>
     </div>
   `;
 }
@@ -390,8 +478,8 @@ function draggableCard(course, className, includeAddButtons = false) {
 function customCard(item) {
   return `
     <div class="scheduled-card custom-scheduled" draggable="true" data-course-id="${item.id}">
-      <strong>${item.title}</strong>
-      <span>${item.type} | additional course</span>
+      <strong>${escapeHtml(item.title)}</strong>
+      <span class="card-meta">${item.type} · additional course</span>
     </div>
   `;
 }
@@ -407,38 +495,53 @@ function renderSchedule() {
         return getCourse(id);
       })
       .filter(Boolean);
+    // Two-year classes go first, in the order they were added, so each one
+    // lines up with its twin in the other grade.
+    const ordered = [
+      ...scheduled.filter((item) => !item.type && isTwoYear(item)),
+      ...scheduled.filter((item) => item.type || !isTwoYear(item)),
+    ];
 
-    zone.innerHTML = scheduled.length
-      ? scheduled.map((item) => (item.type ? customCard(item) : draggableCard(item, "scheduled-card"))).join("")
+    zone.innerHTML = ordered.length
+      ? ordered.map((item) => (item.type ? customCard(item) : scheduledCard(item))).join("")
       : `<p class="empty-message">Drop classes here</p>`;
   });
 
-  attachDragHandlers();
-  attachMobileAddHandlers();
   updateMobileYearView();
   renderChecks();
   savePlan();
 }
 
-function attachDragHandlers() {
-  document.querySelectorAll("[draggable='true']").forEach((card) => {
-    card.addEventListener("dragstart", (event) => {
-      event.dataTransfer.setData("text/plain", card.dataset.courseId);
-    });
-
-    card.addEventListener("dblclick", () => {
-      removeFromPlan(card.dataset.courseId);
-    });
-  });
+// The bank and both grades are re-drawn after every change, so their cards
+// are handled here, once, instead of on each card.
+function cardFromEvent(event) {
+  const target = event.target instanceof Element ? event.target : event.target.parentElement;
+  return target ? target.closest("[draggable='true']") : null;
 }
 
-function attachMobileAddHandlers() {
-  document.querySelectorAll("[data-add-course]").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.stopPropagation();
-      activeMobileYear = button.dataset.addYear;
-      addToPlan(button.dataset.addCourse, button.dataset.addYear);
-    });
+[bankList, ...dropzones].filter(Boolean).forEach((container) => {
+  container.addEventListener("dragstart", (event) => {
+    const card = cardFromEvent(event);
+    if (card) event.dataTransfer.setData("text/plain", card.dataset.courseId);
+  });
+});
+
+// Double-click a scheduled class to take it out of the plan.
+dropzones.forEach((zone) => {
+  zone.addEventListener("dblclick", (event) => {
+    const card = cardFromEvent(event);
+    if (card) removeFromPlan(card.dataset.courseId);
+  });
+});
+
+// "Add to 11th" / "Add to 12th" buttons in the bank (phones).
+if (bankList) {
+  bankList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-add-course]");
+    if (!button) return;
+    event.stopPropagation();
+    activeMobileYear = button.dataset.addYear;
+    addToPlan(button.dataset.addCourse, button.dataset.addYear);
   });
 }
 
@@ -466,7 +569,9 @@ yearTabs.forEach((tab) => {
 
 function updateMobileYearView() {
   yearTabs.forEach((tab) => {
-    tab.classList.toggle("is-active", tab.dataset.showYear === activeMobileYear);
+    const active = tab.dataset.showYear === activeMobileYear;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-pressed", String(active));
   });
 
   document.querySelectorAll(".grade-column").forEach((column) => {
@@ -507,7 +612,7 @@ function addToPlan(courseId, year) {
 
   removeFromPlan(courseId, false);
 
-  if (course.twoYear || course.level.includes("HL")) {
+  if (isTwoYear(course)) {
     plan["11"].push(courseId);
     plan["12"].push(courseId);
   } else {
@@ -533,7 +638,16 @@ function removeFromPlan(courseId, shouldRender = true) {
 function addCustomCourse(event) {
   event.preventDefault();
   const title = customCourseName.value.trim();
-  if (!title) return;
+  const error = document.querySelector("#customCourseError");
+  if (!title) {
+    // Say what's missing right under the box, instead of a browser popup.
+    if (error) error.hidden = false;
+    customCourseName.setAttribute("aria-invalid", "true");
+    customCourseName.focus();
+    return;
+  }
+  if (error) error.hidden = true;
+  customCourseName.removeAttribute("aria-invalid");
 
   const upperTitle = title.toUpperCase();
   const type = upperTitle.startsWith("AP ") ? "AP" : upperTitle.startsWith("CP ") ? "CP" : "Other";
@@ -579,8 +693,9 @@ function renderChecks() {
     .map(
       (item) => `
         <div class="check ${item.ok ? "ok" : "warn"}">
-          <span class="check-icon">${item.ok ? "OK" : "!"}</span>
-          <span><strong>${item.title}</strong>${item.detail}</span>
+          <span class="check-icon">${item.ok ? "OK" : `<span aria-hidden="true">!</span><span class="sr-only">To do</span>`}</span>
+          <strong>${item.title}</strong>
+          <span class="check-detail">${item.detail}</span>
         </div>
       `
     )
@@ -609,20 +724,53 @@ function loadPlan() {
   }
 }
 
+// Filter pills: each shows how many catalog entries it matches.
 document.querySelectorAll("[data-filter]").forEach((button) => {
+  const count = button.querySelector(".chip-count");
+  if (count) count.textContent = String(courses.filter((course) => matchesFilter(course, button.dataset.filter)).length);
+
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-filter]").forEach((item) => item.classList.remove("is-active"));
-    button.classList.add("is-active");
+    document.querySelectorAll("[data-filter]").forEach((item) => {
+      item.classList.toggle("is-active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
     renderCatalog(button.dataset.filter);
+    // Keep the address in step with the filter, so a copied link opens the
+    // same view (and "All" doesn't keep an old ?level=hl).
+    const url = new URL(window.location.href);
+    if (button.dataset.filter === "all") url.searchParams.delete("level");
+    else url.searchParams.set("level", button.dataset.filter);
+    history.replaceState(null, "", url);
   });
 });
 
 if (searchInput) searchInput.addEventListener("input", renderBank);
 if (customCourseForm) customCourseForm.addEventListener("submit", addCustomCourse);
+if (customCourseName) {
+  customCourseName.addEventListener("input", () => {
+    const error = document.querySelector("#customCourseError");
+    if (error && customCourseName.value.trim()) {
+      error.hidden = true;
+      customCourseName.removeAttribute("aria-invalid");
+    }
+  });
+}
 
 const resetPlanButton = document.querySelector("#resetPlan");
 if (resetPlanButton) {
-  resetPlanButton.addEventListener("click", () => {
+  resetPlanButton.addEventListener("click", async () => {
+    // The plan is saved in the browser, so clearing it can't be undone. Ask
+    // first, in the site's own popup (siteDialog, navigation.js).
+    const hasPlan = plan["11"].length || plan["12"].length || plan.custom.length;
+    if (hasPlan) {
+      const ok = await window.siteDialog.confirm({
+        title: "Clear your whole plan?",
+        message: "Every class in 11th and 12th grade will be removed. This can't be undone.",
+        confirmLabel: "Clear plan",
+        cancelLabel: "Keep my plan",
+      });
+      if (!ok) return;
+    }
     plan = { 11: [], 12: [], custom: [] };
     renderBank();
     renderSchedule();
@@ -640,6 +788,22 @@ const requestedLevel = new URLSearchParams(window.location.search).get("level");
 if (requestedLevel) {
   const levelButton = document.querySelector(`[data-filter="${CSS.escape(requestedLevel.toLowerCase())}"]`);
   if (levelButton) levelButton.click();
+}
+if (courseGrid && window.location.hash) {
+  const anchor = window.location.hash.slice(1);
+  openGroup(anchor);
+  const target = document.getElementById(anchor);
+  if (target) {
+    // The catalog is built by this script and the font loads late, so the
+    // spot moves after the browser's own jump. Land on it again once the
+    // page settles, unless you've already started scrolling.
+    let moved = false;
+    ["wheel", "touchstart", "keydown"].forEach((type) => window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+    const land = () => { if (!moved) target.scrollIntoView(); };
+    requestAnimationFrame(land);
+    if (document.fonts) document.fonts.ready.then(land);
+    window.addEventListener("load", land, { once: true });
+  }
 }
 renderBank();
 renderSchedule();

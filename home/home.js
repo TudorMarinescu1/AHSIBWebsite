@@ -59,6 +59,21 @@
 
   const hero = document.querySelector('.hero');
   if (!hero) return;
+
+  // Touch screens: fix the photo's height when the page opens. In-app
+  // browsers (like the Google app) resize the whole page as their toolbars
+  // slide away, which made the full-screen photo grow while you scrolled.
+  // It only changes again when the width does (turning the phone).
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    let lockedWidth = 0;
+    const lockHeight = () => {
+      if (window.innerWidth === lockedWidth) return;
+      lockedWidth = window.innerWidth;
+      hero.style.setProperty('--hero-h', `${window.innerHeight}px`);
+    };
+    lockHeight();
+    window.addEventListener('resize', lockHeight);
+  }
   const slides = [...hero.querySelectorAll('.hero-slide')];
   const thumbs = [...hero.querySelectorAll('.hero-thumb')];
   const progress = hero.querySelector('.hero-progress');
@@ -151,4 +166,57 @@
     narrow.addEventListener('change', follow);
     follow();
   }
+})();
+
+/* The numbers over the stadium photo and the newest class's colleges come
+   from the Colleges and College list tabs of the "AHS IB Website – Content"
+   sheet (content-sheet.js), the same lists as the University Admissions
+   globes.
+   What's written into index.html stays if the sheet can't load. */
+(() => {
+  const sheet = window.contentSheet;
+  const students = document.querySelector('.fact--one strong');
+  const studentsText = document.querySelector('.fact--one p');
+  const colleges = document.querySelector('.fact--two strong');
+  const heading = document.querySelector('.class-list h2');
+  const list = document.querySelector('.class-list p');
+  if (!sheet || !students || !studentsText || !colleges || !heading || !list) return;
+
+  const format = (n) => n.toLocaleString('en-US');
+  const sum = (schools) => schools.reduce((total, school) => total + school[1], 0);
+  const keepTogether = (text) => text.replace(/ /g, ' ');
+
+  sheet.collegeClasses().then((classes) => { // newest first
+    if (!classes.length) return;
+    const newest = classes[0];
+    const years = classes.map((c) => c.year);
+
+    students.textContent = format(classes.reduce((total, c) => total + sum(c.schools), 0));
+    studentsText.textContent = `IB Diploma students from Agoura High in the Classes of ${Math.min(...years)} through ${Math.max(...years)}.`;
+    colleges.textContent = format(new Set(classes.flatMap((c) => c.schools.map((school) => school[2]))).size);
+
+    const count = sum(newest.schools);
+    const note = document.createElement('span');
+    note.textContent = `${format(count)} IB Diploma ${count === 1 ? 'student' : 'students'}, headed to`;
+    heading.replaceChildren(`Class of ${newest.year}`, note);
+
+    // "College / College² / College", each name kept on one line.
+    const items = [];
+    newest.schools.forEach(([name, many], i) => {
+      items.push(keepTogether(name));
+      if (many > 1) {
+        const sup = document.createElement('sup');
+        sup.setAttribute('aria-label', `${many} students`);
+        sup.textContent = many;
+        items.push(sup);
+      }
+      if (i < newest.schools.length - 1) {
+        const slash = document.createElement('i');
+        slash.setAttribute('aria-hidden', 'true');
+        slash.textContent = '/';
+        items.push(' ', slash, ' ');
+      }
+    });
+    list.replaceChildren(...items);
+  }).catch(() => { /* keep the numbers written into the page */ });
 })();

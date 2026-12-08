@@ -15,13 +15,17 @@
     </script>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
-    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=2">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
     <title>Page not found | Agoura High School IB Program</title>
     <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
-    <link rel="stylesheet" href="styles.css?v=reveal-3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+    <link rel="stylesheet" href="styles.css?v=revamp-8">
+    <link rel="stylesheet" href="navigation.css?v=revamp-2">
+    <script src="navigation.js?v=revamp-4" defer></script>
     <style>
       /* Its own look: a light "class schedule" page with one empty period,
          instead of the homepage's full-bleed navy. */
@@ -30,14 +34,33 @@
         grid-template-rows: auto 1fr;
         min-height: 100vh;
         min-height: 100svh;
-        color: var(--navy);
+        color: var(--ink);
         background:
-          linear-gradient(rgba(11, 31, 54, 0.045) 1px, transparent 1px) 0 0 / 100% 34px,
-          #f6f4ef;
+          linear-gradient(rgba(13, 13, 18, 0.05) 1px, transparent 1px) 0 0 / 100% 34px,
+          #fff;
       }
 
-      .not-found-top {
+      /* The top uses the shared header's classes so phones get the same menu
+         button and full-screen menu as every other page (navigation.js), but
+         it keeps this page's plain look: no white bar, no line, nothing
+         pinned, and on wider screens just the logo. */
+      .not-found-top.site-header {
+        position: static;
+        margin-bottom: 0;
+        align-items: center;
         padding: var(--header-pad-y) var(--header-pad-x);
+        background: none;
+        border-bottom: 0;
+      }
+
+      body > main.not-found {
+        padding-top: 24px !important;
+      }
+
+      @media (min-width: 761px) {
+        .not-found-top .nav {
+          display: none;
+        }
       }
 
       .not-found-home {
@@ -62,20 +85,18 @@
 
       .not-found-kicker {
         margin: 0 0 18px;
-        color: #8a6d1f;
-        font-size: 0.95rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        color: var(--blue);
+        font-size: 1.05rem;
+        font-weight: 800;
       }
 
       .not-found h1 {
         max-width: 12ch;
         margin: 0 0 22px;
-        font-size: clamp(2.6rem, 6vw, 5rem);
-        font-weight: 600;
-        line-height: 0.98;
-        letter-spacing: -0.035em;
+        font-size: clamp(2.8rem, 6.6vw, 5.6rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
       }
 
       .not-found-text {
@@ -90,9 +111,9 @@
         margin: 0;
         padding: 26px 28px 20px;
         background: #fff;
-        border: 1px solid rgba(11, 31, 54, 0.1);
-        border-radius: 22px;
-        box-shadow: 0 24px 60px rgba(11, 31, 54, 0.1);
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        box-shadow: 10px 10px 0 var(--gold);
         transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(var(--base-tilt, 1.2deg));
       }
 
@@ -102,8 +123,8 @@
         align-items: baseline;
         margin: 0 0 14px;
         padding-bottom: 14px;
-        border-bottom: 2px solid var(--navy);
-        font-weight: 600;
+        border-bottom: 2px solid var(--ink);
+        font-weight: 800;
       }
 
       .schedule-head span {
@@ -221,6 +242,40 @@
         transform: translateX(-4px);
       }
 
+      /* The year in the card's corner rolls the same way, between junior and
+         senior year, each time the pointer comes back to it. */
+      .schedule-head .year {
+        padding: 0;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-align: right;
+        cursor: default;
+      }
+
+      .year:focus-visible {
+        outline: 2px solid var(--navy);
+        outline-offset: 2px;
+      }
+
+      .year .roll > span:last-child {
+        transform: translateY(110%);
+        opacity: 0;
+      }
+
+      .year.is-flipped .roll > span:first-child {
+        transform: translateY(-110%);
+        opacity: 0;
+      }
+
+      .year.is-flipped .roll > span:last-child {
+        transform: none;
+        opacity: 1;
+      }
+
       /* Phones and tablets can't hover, so show the page names outright. */
       @media (hover: none) {
         .roll-class { display: none; }
@@ -256,12 +311,16 @@
     </style>
   </head>
   <body>
-    <div class="not-found-top">
+    <header class="site-header not-found-top">
       <a class="brand not-found-home" href="home/index.html" aria-label="Back to the Agoura High School IB homepage">
         <span class="brand-seal"><img class="brand-logo" src="assets/ib-world-school-logo.png" alt="" width="494" height="485"></span>
         <span><strong>Agoura High School</strong><small>International Baccalaureate</small></span>
       </a>
-    </div>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span class="mobile-menu-icon" aria-hidden="true"></span></button>
+      <nav id="primary-nav" class="nav" aria-label="Primary">
+        <details class="nav-dropdown"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="home/index.html">About IB at AHS</a><a href="families/index.html">For Families</a><a href="students/index.html">For Students</a><a href="faq/index.html">FAQ</a></div></details><details class="nav-dropdown"><summary>Pathways<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="diploma/index.html">IB Diploma</a><a href="certificate/index.html">IB Certificate</a><a href="merit-scholar/index.html">IB Merit Scholar</a></div></details><details class="nav-dropdown"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="courses/index.html">Course Catalog</a><a href="planner/index.html">Schedule Builder</a><a href="exams/index.html">Exams</a></div></details><details class="nav-dropdown"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="alumni/index.html">Alumni</a><a href="university-admissions/index.html">University Admissions</a></div></details><a href="student-board/index.html">IB Student Board</a>
+      </nav>
+    </header>
 
     <main class="not-found">
       <div>
@@ -274,7 +333,7 @@
       </div>
 
       <figure class="schedule">
-        <p class="schedule-head">Your schedule <span>Junior year</span></p>
+        <p class="schedule-head">Your schedule <button class="year" type="button"><span class="roll"><span>Junior year</span><span aria-hidden="true">Senior year</span></span></button></p>
         <ol>
           <li><span class="period">Period 1</span><a class="period-link" href="home/index.html" aria-label="Homepage"><span class="roll"><span class="roll-class" aria-hidden="true">IB English Literature HL</span><span class="roll-page" aria-hidden="true">Homepage<span class="roll-arrow">&rarr;</span></span></span></a></li>
           <li><span class="period">Period 2</span><a class="period-link" href="diploma/index.html" aria-label="Diploma"><span class="roll"><span class="roll-class" aria-hidden="true">IB History HL</span><span class="roll-page" aria-hidden="true">Diploma<span class="roll-arrow">&rarr;</span></span></span></a></li>
@@ -329,6 +388,30 @@
           link.addEventListener("pointerleave", hide);
           link.addEventListener("focus", show);
           link.addEventListener("blur", hide);
+        });
+
+        // The year rolls to the other one each time a mouse comes back to it or
+        // the keyboard reaches it, and on Enter or a tap. Screen readers hear
+        // only the year that's showing.
+        var year = document.querySelector(".year");
+        var years = year.querySelectorAll(".roll > span");
+        var lastPointer = "";
+        function flipYear() {
+          var senior = year.classList.toggle("is-flipped");
+          years[senior ? 0 : 1].setAttribute("aria-hidden", "true");
+          years[senior ? 1 : 0].removeAttribute("aria-hidden");
+        }
+        year.addEventListener("pointerenter", function (event) {
+          if (event.pointerType !== "touch") flipYear();
+        });
+        year.addEventListener("pointerdown", function (event) { lastPointer = event.pointerType; });
+        year.addEventListener("click", function () {
+          // A mouse already rolled it on the way in.
+          if (lastPointer !== "mouse" && lastPointer !== "pen") flipYear();
+          lastPointer = "";
+        });
+        year.addEventListener("focus", function () {
+          if (year.matches(":focus-visible")) flipYear();
         });
 
         // Tilt the card a little toward wherever the pointer is.

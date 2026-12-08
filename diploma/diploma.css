@@ -1,33 +1,308 @@
-.requirements p {
-  color: var(--muted);
-  font-size: 1rem;
+/* Diploma page: the diploma formula on blue, diploma vs certificate rows,
+   the six IB subject groups, and the core on gold. Shared pieces (page
+   intro, .split, .rows, .cols, .huge, .band) come from styles.css. */
+
+/* Text for screen readers only (the group numbers are drawn large). */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-.requirements article {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(24, 44, 70, 0.05);
+/* No lone words at the end of headings and paragraphs. */
+main h1,
+main h2,
+main h3 {
+  text-wrap: balance;
 }
 
-.requirements {
+main p {
+  text-wrap: pretty;
+}
+
+/* ---------- The diploma formula, as one giant line of type on blue ---------- */
+.formula {
+  padding-top: clamp(48px, 5.6vw, 72px);
+  padding-bottom: clamp(44px, 4.7vw, 60px);
+  color: #fff;
+  background: var(--blue);
+}
+
+.eq {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.eq b {
+  display: block;
+  font-size: clamp(2.5rem, 7vw, 5.6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.eq div span {
+  display: block;
+  margin-top: clamp(12px, 1.4vw, 18px);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(0.9rem, 1.4vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.eq .plus {
+  color: var(--gold);
+  font-size: clamp(2rem, 5.6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.formula > p {
+  margin: clamp(32px, 3.8vw, 48px) 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: clamp(1.1rem, 1.7vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.formula > p b {
+  font-weight: 800;
+}
+
+/* The blue band already separates this section, so no rule on top. */
+.section.formula + .section.split.pathways {
+  border-top: 0;
+}
+
+/* ---------- The six subject groups ---------- */
+.groups-head {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(24px, 4.5vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3.2vw, 40px);
 }
 
-.requirements article {
-  padding: 22px;
+.groups-head h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6.25vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
-@media (max-width: 1050px)  {
-.requirements {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+.groups-head p {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.65vw, 1.3rem);
+  line-height: 1.45;
 }
 
-@media (max-width: 760px)  {
-.requirements {
+.grp {
+  display: grid;
+  grid-template-columns: clamp(56px, 6.25vw, 80px) minmax(180px, 290px) minmax(0, 1fr);
+  gap: 12px clamp(18px, 2.5vw, 32px);
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.groups-head + .grp {
+  border-top: 2px solid var(--ink);
+}
+
+.grp .n {
+  color: var(--blue);
+  font-size: clamp(3.5rem, 7.5vw, 6rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+
+.grp h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.65vw, 2.125rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+/* Each group name links to that group in the Course Catalog. */
+.grp h3 a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.grp h3 a:hover {
+  color: var(--blue);
+}
+
+.grp ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.grp ul:last-child {
+  margin-bottom: 0;
+}
+
+.grp li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 6px 0 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.grp li:first-child {
+  padding-top: 0;
+}
+
+.grp li b {
+  flex: 0 1 auto;
+  font-size: clamp(1.15rem, 1.7vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.grp li span {
+  flex: 0 1 auto;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.grp p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* ---------- The core, on gold ---------- */
+.core {
+  padding-top: clamp(56px, 6.25vw, 80px);
+  padding-bottom: clamp(56px, 5.6vw, 72px);
+}
+
+.core h2 {
+  max-width: 900px;
+  margin: 0 0 clamp(28px, 3.4vw, 44px);
+  font-size: clamp(2.5rem, 6.25vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.core .cols > div + div {
+  border-left-color: rgba(13, 13, 18, 0.25);
+}
+
+.core .huge {
+  font-size: clamp(3.6rem, 7.5vw, 7rem);
+}
+
+.core .cols h3 {
+  font-size: clamp(1.2rem, 1.6vw, 1.35rem);
+}
+
+.core .cols p {
+  max-width: 520px;
+  font-size: 1.125rem;
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1050px) {
+  /* Number on the left; group name above its classes on the right. */
+  .grp {
+    grid-template-columns: clamp(48px, 7vw, 72px) minmax(0, 1fr);
+  }
+
+  .grp .n {
+    grid-row: span 2;
+  }
+
+  .grp > div {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .groups-head {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .core .cols > div + div {
+    border-top-color: rgba(13, 13, 18, 0.25);
+  }
 }
+
+/* Tablets: each part of the core as a row, the big word on the left. */
+@media (min-width: 561px) and (max-width: 900px) {
+  .core .cols > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(20px, 3vw, 28px);
+    padding-bottom: 14px;
+  }
+
+  .core .huge {
+    grid-row: span 2;
+    margin: 0;
+    font-size: clamp(3.4rem, 8.4vw, 4.6rem);
+  }
+}
+
+@media (max-width: 760px) {
+  /* The formula becomes a column: each term beside its name, a plus
+     sign between terms. */
+  .eq {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 18px;
+  }
+
+  .eq > div {
+    display: contents;
+  }
+
+  .eq b {
+    font-size: clamp(2.5rem, 12vw, 3.6rem);
+  }
+
+  .eq div span {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .eq div span br {
+    display: none;
+  }
+
+  .eq .plus {
+    grid-column: 1 / -1;
+    margin: 2px 0;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .grp li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .grp li span {
+    text-align: left;
+  }
 }

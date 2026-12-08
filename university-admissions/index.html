@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
-    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png?v=2">
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="manifest" href="../site.webmanifest">
     <title>University Admissions | Agoura High School IB Program</title>
     <meta name="description" content="How the Agoura High School IB Program supports university preparation and college-credit planning.">
     <meta property="og:type" content="website">
@@ -20,93 +22,96 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=reveal-3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+    <link rel="stylesheet" href="../styles.css?v=revamp-8">
     <script src="../site.js?v=pin-3" defer></script>
-    <link rel="stylesheet" href="commitments.css?v=ease-2">
-    <link rel="stylesheet" href="university-admissions.css?v=8">
-    <script src="commitments.js?v=ease-2" defer></script>
-    <link rel="stylesheet" href="../navigation.css?v=4">
-    <script src="../navigation.js?v=footer-focus-1" defer></script>
+    <link rel="stylesheet" href="commitments.css?v=revamp-2">
+    <link rel="stylesheet" href="university-admissions.css?v=revamp-2">
+    <script src="commitments.js?v=sheet-3" defer></script>
+    <script src="class-list.js?v=sheet-1" defer></script>
+    <link rel="stylesheet" href="../navigation.css?v=revamp-2">
+    <script src="../navigation.js?v=revamp-4" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="../home/index.html" aria-label="Agoura High School IB home"><span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span><span><strong>Agoura High School</strong><small>International Baccalaureate</small></span></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span class="mobile-menu-icon" aria-hidden="true"></span></button>
       <nav id="primary-nav" class="nav" aria-label="Primary">
-        <details class="nav-dropdown"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a href="../faq/index.html">FAQ</a></div></details><a href="../diploma/index.html">Diploma</a><details class="nav-dropdown"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown is-active"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a class="is-active" href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
+        <details class="nav-dropdown"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a href="../faq/index.html">FAQ</a></div></details><details class="nav-dropdown"><summary>Pathways<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../diploma/index.html">IB Diploma</a><a href="../certificate/index.html">IB Certificate</a><a href="../merit-scholar/index.html">IB Merit Scholar</a></div></details><details class="nav-dropdown"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown is-active"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a class="is-active" href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
       </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <section class="page-hero">
-        <p class="eyebrow">IB Experiences</p>
-        <h1>University Admissions</h1>
-        <p>IB helps students develop the reading, writing, research, discussion, and time-management habits they will carry into college and beyond.</p>
+        <p class="crumb">IB Experiences › <b>University Admissions</b></p>
+        <h1>University admissions</h1>
+        <p class="lead">IB helps students develop the reading, writing, research, discussion, and time-management habits they will carry into college and beyond.</p>
       </section>
-      <section class="section">
-        <div class="section-heading">
-          <p class="eyebrow">The value of an IB education</p>
-          <h2>A strong academic foundation for what comes next</h2>
+
+      <section class="section split ruled ua-value">
+        <h2>The value of an IB education</h2>
+        <div class="prose">
+          <p class="big">A strong academic foundation for what comes next.</p>
           <p>Through sustained coursework, independent research, and assessments across subjects, IB students practice the kind of analytical and communication skills expected in university classes.</p>
-        </div>
-        <div class="detail-grid">
-          <article><h3>Show your academic preparation</h3><p>IB coursework can help students demonstrate that they pursued a rigorous, broad academic program while developing depth in their Higher Level subjects.</p></article>
-          <article><h3>Plan credit thoughtfully</h3><p>College credit, placement, and course equivalencies differ by university, major, exam level, and score. Review each college's current IB credit policy before making enrollment decisions.</p></article>
-          <article><h3>Use your IB experience</h3><p>Students can describe research, collaboration, service, language study, and academic growth in applications, interviews, and college essays.</p></article>
-        </div>
-      </section>
-      <section class="section commitments-section" aria-labelledby="commitments-heading">
-        <div class="commitments-heading-row">
-          <div class="section-heading">
-            <p class="eyebrow">University Commitments</p>
-            <h2 id="commitments-heading" tabindex="-1">IB Diploma Students' Next Chapter</h2>
-          </div>
-          <div class="actions commitments-controls">
-            <button id="back" type="button" hidden>Back</button>
+          <div class="rows">
+            <div><h3>Show your academic preparation</h3><p>IB coursework can help students demonstrate that they pursued a rigorous, broad academic program while developing depth in their Higher Level subjects.</p></div>
+            <div><h3>Plan credit thoughtfully</h3><p>College credit, placement, and course equivalencies differ by university, major, exam level, and score. Review each college&rsquo;s current IB credit policy before making enrollment decisions.</p></div>
+            <div><h3>Use your IB experience</h3><p>Students can describe research, collaboration, service, language study, and academic growth in applications, interviews, and college essays.</p></div>
           </div>
         </div>
-        <div class="commitments-frame">
-          <div id="stage" class="stage" aria-label="University commitments by graduating class"></div>
+      </section>
+
+      <section class="commitments-section" aria-labelledby="commitments-heading">
+        <div class="section ruled ua-chapter">
+          <div class="ua-chapter-top">
+            <h2 id="commitments-heading" tabindex="-1">IB Diploma students&rsquo; next chapter</h2>
+            <p>University commitments, class by class.</p>
+          </div>
+          <!-- The totals are counted from the class lists in commitments.js, or the
+               Content sheet's Colleges tab when it loads (class-list.js). -->
+          <div class="cols ua-totals" style="--n: 3" hidden>
+            <div><span class="huge" data-total="students"></span><p>IB Diploma students</p></div>
+            <div><span class="huge" data-total="colleges"></span><p>different colleges they committed to</p></div>
+            <div><span class="huge" data-total="classes"></span><p>Classes of <span data-total="first-year"></span> through <span data-total="last-year"></span></p></div>
+          </div>
+        </div>
+        <div class="ua-globes">
+          <div class="commitments-frame">
+            <div id="stage" class="stage" aria-label="University commitments by graduating class"></div>
+          </div>
         </div>
       </section>
-      <section class="section band two-column">
-        <div>
-          <p class="eyebrow">College-credit questions</p>
-          <h2>Check policies directly with each university</h2>
-          <p>Universities set their own rules for IB credit. Some recognize a completed diploma, while others award credit or placement for qualifying Higher Level examinations. Policies can change, so use each institution's official admissions or registrar website for the most current information.</p>
+
+      <!-- The colleges of the class picked in the globes, filled in from commitments.js and refilled when the class changes (class-list.js). -->
+      <section class="section biglist ua-year" aria-labelledby="class-year-heading" hidden>
+        <h2 id="class-year-heading"></h2>
+        <p class="ua-year-summary"></p>
+        <p class="visually-hidden ua-year-live" aria-live="polite"></p>
+        <ul></ul>
+      </section>
+
+      <section class="section split ua-credit">
+        <h2>College-credit questions</h2>
+        <div class="prose">
+          <p class="big">Check policies directly with each university.</p>
+          <p>Universities set their own rules for IB credit. Some recognize a completed diploma, while others award credit or placement for qualifying Higher Level examinations. Policies can change, so use each institution&rsquo;s official admissions or registrar website for the most current information.</p>
         </div>
-        <aside class="callout"><h3>Planning tip</h3><p>Keep a list of the IB subjects and levels you plan to complete, then compare it with the credit policies at the colleges you are considering.</p></aside>
+      </section>
+
+      <section class="section statement small band ua-tip">
+        <p><b>Planning tip.</b> Keep a list of the IB subjects and levels you plan to complete, then compare it with the credit policies at the colleges you are considering.</p>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-cta">
-        <div>
-          <p class="footer-kicker">Contact</p>
-          <h2>Questions about IB at AHS?</h2>
-        </div>
-        <div class="footer-contacts">
-          <div class="footer-contact">
-            <p class="footer-contact-role">IB Diploma Program Coordinator</p>
-            <p class="footer-contact-name">Todd Shipley</p>
-            <a class="footer-button" href="mailto:tshipley@lvusd.org">Email the coordinator</a>
-          </div>
-          <div class="footer-contact">
-            <p class="footer-contact-role">IB Student Board</p>
-            <p class="footer-contact-name">Student presidents</p>
-            <a class="footer-button footer-button--outline" href="../student-board/index.html">Contact the board</a>
-          </div>
-        </div>
-      </div>
+      <p class="footer-ask">Questions about IB at AHS? Email Todd Shipley, the IB Diploma Program Coordinator <a class="pill pill--gold" href="mailto:tshipley@lvusd.org">Email the coordinator</a> or ask the student presidents of the IB Student Board. <a class="pill" href="../student-board/index.html">Contact the board</a></p>
 
-      <div class="footer-bottom">
+      <div class="footer-row">
         <a class="footer-brand" href="../home/index.html" aria-label="Agoura High School IB home">
           <span class="brand-seal"><img class="brand-logo" src="../assets/ib-world-school-logo.png" alt="" width="494" height="485"></span>
           <p><strong>Agoura High School</strong><span>An IB World School</span></p>
         </a>
-        <div class="footer-feedback">
-          <a class="footer-feedback-item" href="https://github.com/TudorMarinescu1/AHSIBWebsite/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Something broken on this site?</span></a>
-          <a class="footer-feedback-item" href="https://docs.google.com/forms/d/e/1FAIpQLSffCVQtUunm7ODuhY-BcAkSlTtlQu4CC2NP4nTqhvu0m_oLRw/viewform" target="_blank" rel="noopener noreferrer"><strong>Suggestion box</strong><span>Ideas for IB at AHS or this site.</span></a>
-        </div>
+        <a class="footer-feedback-item" href="https://github.com/TudorMarinescu1/AHSIBWebsite/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Something broken on this site?</span></a>
+        <a class="footer-feedback-item" href="https://docs.google.com/forms/d/e/1FAIpQLSffCVQtUunm7ODuhY-BcAkSlTtlQu4CC2NP4nTqhvu0m_oLRw/viewform" target="_blank" rel="noopener noreferrer"><strong>Suggestion box</strong><span>Ideas for IB at AHS or this site.</span></a>
       </div>
 
       <div class="footer-meta">

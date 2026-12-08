@@ -1,7 +1,147 @@
-.detail-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* For Families: the three pathways as rows, the family question set big
+   on gold, registration as a table, and college credit as a big blue list. */
+
+.page-hero .lead {
+  text-wrap: pretty;
 }
 
-.contact-simple {
-  grid-template-columns: minmax(0, 780px);
+/* A wider heading column than the shared split, so two-line headings
+   like "Exam costs and registration" don't leave a word on its own. */
+@media (min-width: 901px) {
+  .split {
+    grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  }
+}
+
+.split h2 {
+  text-wrap: balance;
+}
+
+/* Pathways: one row per path, the name large with its make-up beside it. */
+.paths > div {
+  display: block;
+  padding: 24px 0 26px;
+}
+
+.paths h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.paths h3 small {
+  display: inline-block;
+  margin: 0 0 0 10px;
+  color: var(--blue);
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  font-weight: 800;
+  vertical-align: 0.2em;
+}
+
+.paths p {
+  max-width: 700px;
+  margin-top: 10px;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+}
+
+/* The family question, set as big as a headline on gold. */
+.family-question p {
+  max-width: 1160px;
+  margin: 0;
+  font-size: clamp(1.9rem, 4.8vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.family-question .question-note {
+  margin-top: clamp(18px, 2.4vw, 30px);
+  text-wrap: wrap;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Registration */
+.registration table.t {
+  max-width: 900px;
+  margin-top: 26px;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+}
+
+.registration table.t tbody th {
+  width: 30%;
+  font-size: clamp(1.1rem, 1.7vw, 1.375rem);
+}
+
+.registration .after {
+  margin: 28px 0 0;
+}
+
+.registration .after .pill {
+  margin: 0;
+}
+
+/* College credit: a big blue list with the answer on the right. */
+.college-credit h2 {
+  max-width: 11em;
+  margin: 0;
+  font-size: clamp(2.4rem, 5.6vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.college-credit .sub {
+  max-width: 1080px;
+  margin: 22px 0 clamp(32px, 4vw, 46px);
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.college-credit li > div {
+  align-items: center;
+  padding: 20px 0 22px;
+}
+
+.college-credit li span {
+  max-width: 460px;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+
+.college-credit li span strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: clamp(1.4rem, 2.4vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.college-credit li.no-credit b {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.college-credit li.no-credit span strong {
+  color: #fff;
+}
+
+/* Keeps a comma or full stop on the same line as the pill before it. */
+.nobr {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .paths h3 small {
+    display: block;
+    margin: 6px 0 0;
+    vertical-align: baseline;
+  }
+
+  .college-credit li > div {
+    align-items: flex-start;
+  }
 }

@@ -26,7 +26,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(11, 31, 54, 0.45), rgba(11, 31, 54, 0));
+  background: linear-gradient(to bottom, rgba(13, 13, 18, 0.5), rgba(13, 13, 18, 0));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
@@ -58,16 +58,11 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
+/* The second row of menu links is see-through here: just white links over
+   the photo, with no background, blur or box (styles.css). */
 .site-header--overlay .nav-menu {
-  background: rgba(16, 24, 32, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.site-header--overlay .nav-menu a {
-  text-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .site-header--overlay .nav-menu:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) {
@@ -93,7 +88,7 @@
   position: relative;
   display: grid;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: var(--hero-h, 100svh);
   align-items: end;
   overflow: hidden;
   background: #101820;
@@ -210,24 +205,26 @@
   }
 }
 
+/* A dark wash rising from the bottom of the photo, so the white title reads
+   on any of the slides. */
+.hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 8, 14, 0.72), rgba(8, 8, 14, 0) 62%);
+  pointer-events: none;
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
-  width: min(980px, calc(100% - 36px));
+  width: min(1040px, calc(100% - 36px));
   margin: 0 0 clamp(96px, 14vh, 132px) clamp(18px, 4vw, 56px);
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 2px 28px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-.hero .eyebrow {
-  margin-bottom: 18px;
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-/* "Grades 11-12": links to the For Students page, with a hover note. */
+/* "11th and 12th graders": links to the For Students page, with a hover note. */
 .grade-note {
   position: relative;
   display: inline-block;
@@ -252,19 +249,14 @@
   left: 0;
   width: min(300px, calc(100vw - 36px));
   padding: 12px 14px;
-  color: #fff;
-  background: rgba(16, 24, 32, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0;
   text-shadow: none;
-  text-transform: none;
   opacity: 0;
   pointer-events: none;
   transform: translateY(4px);
@@ -279,113 +271,245 @@
 
 .hero h1 {
   margin-bottom: 22px;
-  font-size: clamp(2.8rem, 7vw, 6.4rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-size: clamp(3rem, 8.2vw, 6.6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
 }
 
 .hero-content p {
-  max-width: 620px;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  max-width: 700px;
+  margin-bottom: 28px;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
   font-weight: 500;
+  line-height: 1.35;
 }
 
-.hero .button {
-  min-height: var(--pill-height);
-  padding: var(--pill-padding);
-  border-radius: 999px;
-  font-weight: 600;
-  text-shadow: none;
-  transition: background 0.2s ease, color 0.2s ease;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
 }
 
 .hero .button.primary {
-  color: #101820;
-  background: #fff;
+  text-shadow: none;
 }
 
 .hero .button.primary:hover,
 .hero .button.primary:focus-visible {
-  background: rgba(255, 255, 255, 0.85);
+  background: #fff;
+  border-color: #fff;
 }
 
-.hero .button.secondary {
+.hero-link {
   color: #fff;
-  background: rgba(10, 16, 24, 0.38);
-  border-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-.hero .button.secondary:hover,
-.hero .button.secondary:focus-visible {
-  background: rgba(10, 16, 24, 0.55);
+.hero-link:hover,
+.hero-link:focus-visible {
+  color: var(--gold);
 }
 
-.intro-grid {
+/* ---------- Sections below the photo ---------- */
+
+/* For students / For families: two solid blocks that are links. */
+.who {
+  padding-top: 0;
+}
+
+.who .block {
+  position: relative;
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  text-decoration: none;
+}
+
+.who .block h2 {
+  margin: 0;
+  padding-right: 40px;
+  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+  letter-spacing: -0.035em;
+}
+
+.who .block p {
+  max-width: 470px;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+}
+
+.who a.block[target="_blank"]::after {
+  position: absolute;
+  top: clamp(26px, 3vw, 36px);
+  right: clamp(26px, 3vw, 36px);
+  width: 26px;
+  height: 26px;
+  margin: 0;
+}
+
+.who .block:hover h2,
+.who .block:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+
+/* The campus photo with real numbers laid over it (Wellington College). */
+.campus {
+  position: relative;
+  margin-bottom: clamp(60px, 9vw, 120px);
+}
+
+.campus-photo {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 46.5vw, 640px);
+  object-fit: cover;
+}
+
+.fact {
+  position: absolute;
+  width: min(330px, 40%);
+}
+
+.fact strong {
+  display: block;
+  font-size: clamp(3.6rem, 7.5vw, 6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.fact p {
+  margin: 14px 0 20px;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.fact a {
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+}
+
+.fact a::after {
+  display: none !important;
+}
+
+.fact--one {
+  bottom: clamp(-90px, -7vw, -40px);
+  left: var(--header-pad-x);
+}
+
+.fact--two {
+  top: clamp(24px, 3.5vw, 48px);
+  right: var(--header-pad-x);
+}
+
+.campus-credit {
+  position: absolute;
+  right: var(--header-pad-x);
+  bottom: -30px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Where the newest class is headed. */
+.class-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
-  gap: clamp(28px, 6vw, 76px);
-  align-items: start;
+  grid-template-columns: minmax(200px, 0.3fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  padding-top: clamp(40px, 5vw, 64px);
 }
 
-.portal {
+.class-list h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.class-list h2 span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.class-list p {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+.class-list i {
+  padding: 0 6px;
+  color: #b0b0bd;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.class-list sup {
+  margin-left: 2px;
+  color: var(--blue);
+  font-size: 0.5em;
+  font-weight: 800;
+}
+
+/* HL / SL / the full diploma: each column is a link. */
+.levels .cols > a {
   color: inherit;
   text-decoration: none;
 }
 
-.portal {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+.levels .cols > a::after {
+  display: none !important;
 }
 
-.portal:hover,
-.portal:focus-visible {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+.levels .cols > a .huge {
+  color: var(--ink);
+  transition: color 0.2s ease;
 }
 
-/* Fade the other cards while one is hovered. */
-.portal-grid:has(> .portal:hover, > .portal:focus-visible) > .portal:not(:hover, :focus-visible) {
-  opacity: 0.45;
-}
-
-.portal span {
-  display: inline-flex;
-  margin-bottom: 30px;
+.levels .cols > a:hover .huge,
+.levels .cols > a:focus-visible .huge {
   color: var(--blue);
-  font-weight: 950;
 }
 
-.level-card {
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+.biglist h2.list-label {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  letter-spacing: 0;
 }
 
-/* Same hover as the other homepage cards: navy outline, and the other cards fade. */
-.level-card:hover,
-.level-card:focus-visible {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 1px var(--navy), 0 8px 22px rgba(24, 44, 70, 0.05);
+.biglist-intro {
+  max-width: 760px;
+  margin: 0 0 28px;
+  font-size: 1.05rem;
+  opacity: 0.85;
 }
 
-.level-grid:has(> .level-card:hover, > .level-card:focus-visible) > .level-card:not(:hover, :focus-visible) {
-  opacity: 0.45;
+@media (max-width: 900px) {
+  .class-list {
+    grid-template-columns: 1fr;
+  }
 }
 
-.level-grid span {
-  display: inline-flex;
-  margin-bottom: 14px;
-  color: var(--blue);
-  font-size: 1.4rem;
-  font-weight: 950;
-}
-
-@media (max-width: 760px)  {
-
+@media (max-width: 760px) {
   .hero {
-    min-height: max(100svh, 640px);
+    min-height: max(var(--hero-h, 100svh), 640px);
   }
 
   .hero-slide--sign img {
@@ -393,6 +517,7 @@
   }
 
   .hero-content {
+    margin-right: 18px;
     margin-bottom: 88px;
   }
 
@@ -401,70 +526,47 @@
     left: 18px;
   }
 
-  .hero-content {
-    margin-right: 18px;
+  .hero .button.primary {
+    width: auto;
+  }
+
+  .who .block {
+    min-height: 0;
+  }
+
+  /* The numbers stack under the photo instead of sitting on it. */
+  .campus {
+    display: grid;
+    margin-bottom: 0;
+  }
+
+  .campus-photo {
+    height: 300px;
+  }
+
+  .fact {
+    position: static;
+    width: auto;
+  }
+
+  .campus-credit {
+    position: static;
+    order: -1;
+    margin: 8px var(--header-pad-x) 16px;
+  }
+
+  .campus .campus-photo {
+    order: -2;
   }
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.portal p,
-.level-grid p {
-  color: var(--muted);
-  font-size: 1rem;
-}
-
-.level-card,
-.portal {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(24, 44, 70, 0.05);
-}
-
-.portal-grid,
-.level-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-/* Three cards, so three columns (four left an empty gap on wide screens). */
-.level-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.level-card,
-.portal {
-  padding: 22px;
-}
-
-@media (max-width: 1050px)  {
-.portal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-}
-
-@media (max-width: 760px)  {
-.intro-grid,
-.portal-grid,
-.level-grid {
-    grid-template-columns: 1fr;
-}
-}
-
-@media print  {
-.hero,
-.intro-grid {
+@media print {
+  .hero {
     display: none;
-}
+  }
 }
 
-/* Phones: the bar stays pinned (home.js) and turns navy once you scroll,
+/* Phones: the bar stays pinned (home.js) and turns blue once you scroll,
    so its white text reads over the page below. */
 @media (max-width: 760px) {
   .site-header--overlay {
@@ -472,8 +574,8 @@
   }
 
   .site-header--overlay.is-scrolled {
-    background: #0b1f36;
-    box-shadow: 0 6px 24px rgba(16, 36, 60, 0.18);
+    background: var(--blue);
+    box-shadow: 0 6px 24px rgba(13, 13, 18, 0.18);
   }
 
   .site-header--overlay.is-scrolled .brand,
