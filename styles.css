@@ -1484,31 +1484,34 @@ a.pill[target="_blank"]::after {
   from { opacity: 0; transform: translateY(12px); }
 }
 
-/* Scoreboard numbers (data-scoreboard): each digit is a column of 0 to 9
-   that slides to its number. --sb-h is the number's line height. */
+/* Scoreboard numbers: reserve each final digit's space while its reel moves,
+   and keep the landed reel in place. 1lh tracks responsive font sizes. */
 .sb-row {
   display: inline-flex;
-  height: var(--sb-h);
-  overflow: hidden;
   vertical-align: top;
+  user-select: none;
 }
 
 .sb-cell {
-  display: block;
-  height: var(--sb-h);
+  position: relative;
+  height: 1lh;
   overflow: hidden;
-  line-height: var(--sb-h);
   text-align: center;
   white-space: pre;
 }
 
-.sb-strip,
-.sb-strip > span {
-  display: block;
+.sb-slot {
+  visibility: hidden;
+}
+
+.sb-strip {
+  position: absolute;
+  inset: 0 0 auto;
 }
 
 .sb-strip > span {
-  height: var(--sb-h);
+  display: block;
+  height: 1lh;
 }
 
 /* Words follow the pointer: each letter of a .huge word (or a formula

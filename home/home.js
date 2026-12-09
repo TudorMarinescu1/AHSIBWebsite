@@ -236,9 +236,10 @@
     const newest = classes[0];
     const years = classes.map((c) => c.year);
 
-    students.textContent = format(classes.reduce((total, c) => total + sum(c.schools), 0));
+    const setTotal = window.setScoreboardValue ?? ((el, value) => { el.textContent = value; });
+    setTotal(students, format(classes.reduce((total, c) => total + sum(c.schools), 0)));
     studentsText.textContent = `IB Diploma students from Agoura High in the Classes of ${Math.min(...years)} through ${Math.max(...years)}.`;
-    colleges.textContent = format(new Set(classes.flatMap((c) => c.schools.map((school) => school[2]))).size);
+    setTotal(colleges, format(new Set(classes.flatMap((c) => c.schools.map((school) => school[2]))).size));
 
     const count = sum(newest.schools);
     const note = document.createElement('span');
