@@ -62,7 +62,9 @@
       'last-year': String(Math.max(...years)),
     };
     totals.querySelectorAll('[data-total]').forEach((el) => {
-      el.textContent = values[el.dataset.total] ?? '';
+      const value = values[el.dataset.total] ?? '';
+      if (el.hasAttribute('data-scoreboard') && window.setScoreboardValue) window.setScoreboardValue(el, value);
+      else el.textContent = value;
     });
     totals.hidden = false;
   };

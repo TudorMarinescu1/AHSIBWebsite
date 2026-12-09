@@ -71,28 +71,35 @@
   })();
 
   // ---------- Scoreboard numbers ----------
-  // Each digit becomes a short column of 0 to 9 that slides to its number.
-  // The real number stays readable by screen readers the whole time, and the
-  // plain text goes back in once the digits stop.
+  // Keep the same digit reels from the first frame to the resting number.
+  // The accessible value is plain text, separate from the decorative reels.
   (() => {
     const boards = document.querySelectorAll('[data-scoreboard]');
     if (!boards.length || !('IntersectionObserver' in window)) return;
     const ROLL_MS = 1400;
     const STAGGER_MS = 110;
+    const setters = new WeakMap();
+
+    // Data sources can update a counter without tearing down a running reel.
+    window.setScoreboardValue = (board, next) => {
+      const set = setters.get(board);
+      if (set) set(String(next).trim());
+      else board.textContent = next;
+    };
 
     boards.forEach((board) => {
       let value = board.textContent.trim();
       let seen = false;
-      let timer = 0;
+      let layout = null;
 
       const watcher = new MutationObserver(() => {
         const next = board.textContent.trim();
-        if (next === value) return;
-        const from = seen ? value : '';
-        value = next;
-        // A new number from the Content sheet: roll to it if it's already
-        // been rolled once (otherwise it'll roll when it reaches the screen).
-        if (seen && !reduceMotion.matches) roll(from, next);
+        if (next !== value) set(next);
+        else if (layout && !layout[1].isConnected) {
+          // Another script may still write textContent directly. Reuse the
+          // existing reels if it only wrote the value we already have.
+          quietly(() => board.replaceChildren(...layout));
+        }
       });
       const quietly = (change) => {
         change();
@@ -100,67 +107,86 @@
       };
       watcher.observe(board, { childList: true, characterData: true, subtree: true });
 
-      function roll(from, to) {
-        clearTimeout(timer);
-        if (!to) return;
-        quietly(() => {
-          const style = getComputedStyle(board);
-          const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.1;
-          board.style.setProperty('--sb-h', `${lineHeight}px`);
-          const spoken = document.createElement('span');
-          spoken.className = 'visually-hidden';
-          spoken.textContent = to;
-          const row = document.createElement('span');
-          row.className = 'sb-row';
-          row.setAttribute('aria-hidden', 'true');
-          const cells = [...to].map((character) => {
-            const cell = document.createElement('span');
-            cell.className = 'sb-cell';
+      function showPlain() {
+        layout = null;
+        quietly(() => { board.textContent = value; });
+      }
+
+      function set(next) {
+        if (next === value) return;
+        const from = value;
+        value = next;
+        if (seen && !reduceMotion.matches) roll(from);
+        else showPlain();
+      }
+      setters.set(board, set);
+
+      function roll(from) {
+        const digitCount = value.replace(/\D/g, '').length;
+        if (!digitCount) { showPlain(); return; }
+        const oldRow = layout?.[1];
+        const previous = oldRow?.isConnected
+          ? [...oldRow.querySelectorAll('.sb-strip')].map((strip) => {
+            const height = strip.getBoundingClientRect().height;
+            const transform = getComputedStyle(strip).transform;
+            return height && transform !== 'none'
+              ? clamp(-new DOMMatrixReadOnly(transform).m42 / height * 100, 0, 90) : 0;
+          })
+          : [...from.replace(/\D/g, '')].map((digit) => Number(digit) * 10);
+        const starts = previous.slice(-digitCount);
+        while (starts.length < digitCount) starts.unshift(0);
+        const spoken = document.createElement('span');
+        spoken.className = 'visually-hidden';
+        spoken.textContent = value;
+        const row = document.createElement('span');
+        row.className = 'sb-row';
+        row.setAttribute('aria-hidden', 'true');
+        const reels = [];
+        for (const character of value) {
+          const cell = document.createElement('span');
+          cell.className = 'sb-cell';
+          row.append(cell);
+          if (!/\d/.test(character)) {
             cell.textContent = character;
-            row.append(cell);
-            return cell;
-          });
-          board.replaceChildren(spoken, row);
-          // Each column is exactly as wide as its final digit, so nothing
-          // shifts when the plain number goes back in.
-          const widths = cells.map((cell) => cell.getBoundingClientRect().width);
-          const fromDigits = from.replace(/\D/g, '').padStart(to.replace(/\D/g, '').length, '0');
-          let digitIndex = 0;
-          cells.forEach((cell, i) => {
-            cell.style.width = `${widths[i]}px`;
-            if (!/\d/.test(to[i])) return;
-            const start = Number(fromDigits[digitIndex++] || 0);
-            const strip = document.createElement('span');
-            strip.className = 'sb-strip';
-            strip.dataset.to = to[i];
-            for (let d = 0; d <= 9; d++) {
-              const digit = document.createElement('span');
-              digit.textContent = d;
-              strip.append(digit);
-            }
-            strip.style.transform = `translateY(${-start * lineHeight}px)`;
-            cell.replaceChildren(strip);
-          });
-          void row.offsetWidth; // start from the old digits, then slide
-          row.querySelectorAll('.sb-strip').forEach((strip, i) => {
-            strip.style.transition = `transform ${ROLL_MS}ms cubic-bezier(.16,.84,.24,1) ${i * STAGGER_MS}ms`;
-            strip.style.transform = `translateY(${-Number(strip.dataset.to) * lineHeight}px)`;
-          });
+            continue;
+          }
+          // The hidden final digit sets the reel width even if the font
+          // finishes loading or the viewport changes mid-animation.
+          const slot = document.createElement('span');
+          slot.className = 'sb-slot';
+          slot.textContent = character;
+          const strip = document.createElement('span');
+          strip.className = 'sb-strip';
+          strip.dataset.to = character;
+          for (let d = 0; d <= 9; d++) {
+            const digit = document.createElement('span');
+            digit.textContent = d;
+            strip.append(digit);
+          }
+          // Each digit occupies exactly one tenth of its own reel.
+          strip.style.transform = `translateY(-${starts[reels.length]}%)`;
+          cell.append(slot, strip);
+          reels.push(strip);
+        }
+        layout = [spoken, row];
+        quietly(() => board.replaceChildren(...layout));
+        void row.offsetWidth;
+        reels.forEach((strip, i) => {
+          strip.style.transition = `transform ${ROLL_MS}ms cubic-bezier(.16,.84,.24,1) ${i * STAGGER_MS}ms`;
+          strip.style.transform = `translateY(-${Number(strip.dataset.to) * 10}%)`;
         });
-        const strips = board.querySelectorAll('.sb-strip').length;
-        timer = setTimeout(() => quietly(() => {
-          board.textContent = to;
-          board.style.removeProperty('--sb-h');
-        }), ROLL_MS + strips * STAGGER_MS + 100);
       }
 
       const onScreen = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting || seen) return;
         seen = true;
         onScreen.disconnect();
-        if (!reduceMotion.matches) roll('', value);
+        if (!reduceMotion.matches) roll('');
       }, { threshold: 0.6 });
       onScreen.observe(board);
+      reduceMotion.addEventListener('change', () => {
+        if (reduceMotion.matches && layout) showPlain();
+      });
     });
   })();
 
