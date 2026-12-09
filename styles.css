@@ -1495,7 +1495,9 @@ a.pill[target="_blank"]::after {
 .sb-cell {
   position: relative;
   height: 1lh;
-  overflow: hidden;
+  /* Mask the moving digits above and below, not the sides: the font
+     and tight letter spacing can put ink past a digit's allotted width. */
+  clip-path: inset(0 -0.25em);
   text-align: center;
   white-space: pre;
 }
