@@ -9,7 +9,7 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the Agoura 
 ## Files
 
 - One folder per page, each with `index.html` and its own CSS (for example `diploma/index.html` and `diploma/diploma.css`). The root `index.html` redirects to `home/`. `404.html` is the not-found page.
-- The menu has four groups: Home (About IB at AHS, For Families, For Students, FAQ), Pathways (IB Diploma, IB Certificate, IB Merit Scholar), Courses (Course Catalog, Schedule Builder, Exams) and IB Experiences (Alumni, University Admissions, IB Student Board). A new page goes in the menu on every page; the phone menu is built from the same HTML.
+- The menu has four groups: Home (About IB at AHS, For Families, For Students, FAQ), Pathways (IB Diploma, IB Course Candidate, AHS IB Merit Scholar), Courses (Course Catalog, Schedule Builder, Exams) and IB Experiences (Alumni, University Admissions, IB Student Board). A new page goes in the menu on every page; the phone menu is built from the same HTML.
 - Shared by every page: `styles.css` (design tokens, type, top bar, footer, shared components), `navigation.css` and `navigation.js` (menus, phone menu, footer reveal, mouse-wheel bounce), `site.js` (the top bar's size and scroll behavior on every page except the homepage), `motion.js` (headlines that rise into place, scoreboard numbers, giant words that follow the mouse, and the gold wipe between pages; see Motion below).
 - Page scripts: `home/home.js` (photo slideshow, homepage top bar, the numbers over the stadium photo, the stadium photo's layers and the newest class), `app.js` (Course Catalog and Schedule Builder, including all course data; the Schedule Builder search also finds each class by its acronym, like IBMAISL, and by any other name in its `aka` list, like IB Precalculus), `faq/faq.js` (the FAQ), `student-board/student-board.js` (the board roster), `university-admissions/commitments.js` and `class-list.js` (the globes, the row of classes you swipe through, and the college lists).
 - `content-sheet.js` reads the "AHS IB Website – Content" Google Sheet for the pages that use it (FAQ, Student Board, homepage, University Admissions). The sheet has one tab for each kind of content: FAQ (gid 0), Student Board (gid 2), Colleges (gid 3: Class, College, Students), College list (gid 5: each college's name and website, which the Colleges tab's dropdown picks from), and Dates (coming soon) (gid 4, not on the site yet). Each tab is a Google Sheets table with dropdowns, and the Colleges tab has one row group per class that editors can fold up. Its "How to edit" tab explains each one to editors.
@@ -90,7 +90,7 @@ Motion is short and shows something real (a number, a word, which class is on sh
 - **Scoreboard numbers.** Add `data-scoreboard` to a big number (`<strong data-scoreboard>239</strong>`) and its digits roll into place when it reaches the screen. If a script or the Content sheet changes the number later, it rolls to the new one. Screen readers always read the plain number.
 - **Words follow the pointer.** Every `.huge` word that is plain text (TOK, HL, Juniors) and every big term in a pathway's formula row (`.formula .eq b`: 3 HL, Any, 3 of 6) grows letter by letter as the mouse comes near, and goes back to its normal size as it leaves. It never gets smaller than normal. Only with a mouse or trackpad.
 - **Layers at different speeds.** The stadium photo on the homepage and its gold and blue blocks move at slightly different speeds as you scroll past (`home.js`, `home.css`). Off on phones.
-- **Gold wipe.** Going from the site menu to a page in a different menu group (Pathways to Courses, say) wipes the old page away over a sheet of gold. Within one group (IB Diploma to IB Certificate) the page just loads. Other links load the page normally. It uses the browser's page-to-page transitions (`@view-transition`), so browsers without them just load the page.
+- **Gold wipe.** Going from the site menu to a page in a different menu group (Pathways to Courses, say) wipes the old page away over a sheet of gold. Within one group (IB Diploma to IB Course Candidate) the page just loads. Other links load the page normally. It uses the browser's page-to-page transitions (`@view-transition`), so browsers without them just load the page.
 - **Swipe through the classes.** On University Admissions, a row of class blocks under the globes scrolls sideways (swipe, drag, or the arrow keys) and picking one shows it in the globes (`class-list.js`).
 
 ### Things that make a site look AI-made or template-made, so don't use them
@@ -112,8 +112,8 @@ Motion is short and shows something real (a number, a word, which class is on sh
 | Word | Link to |
 |---|---|
 | IB Diploma, full diploma | `diploma/index.html` |
-| IB Certificate, course certificates, certificate students | `certificate/index.html` |
-| IB Merit Scholar | `merit-scholar/index.html` |
+| IB Course Candidate, course candidates | `certificate/index.html` |
+| AHS IB Merit Scholar | `merit-scholar/index.html` |
 | Theory of Knowledge, TOK / Extended Essay, EE / CAS / the core | `diploma/index.html#tok`, `#ee`, `#cas`, `#core` |
 | Higher Level and Standard Level, HL and SL | `courses/index.html#hl-sl` |
 | Internal assessment, IA | `exams/index.html#ia` |
