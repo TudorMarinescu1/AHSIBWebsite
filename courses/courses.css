@@ -281,12 +281,23 @@
   line-height: 1.55;
 }
 
-.course-text p.seq {
+.course-text .seq {
   margin-top: 16px;
-  font-weight: 700;
 }
 
-.course-text p.seq span {
+.course-text .seq ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.course-text .seq li + li {
+  margin-top: 4px;
+}
+
+.course-text .seq span {
   display: block;
   margin-bottom: 2px;
   color: var(--muted);
