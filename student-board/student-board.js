@@ -3,28 +3,15 @@
    per row: Role, Name, Email. People whose role is President are listed at
    the top with their email; everyone else is grouped by role, in the order
    the roles first come up, and a blank role keeps the role of the row
-   above. The sentence above the list counts the students and roles. The
-   roster written into index.html is a backup that stays on screen if the
-   sheet can't be loaded. */
+   above. The roster written into index.html is a backup that stays on
+   screen if the sheet can't be loaded. */
 (() => {
   const sheet = window.contentSheet;
-  const head = document.querySelector('.presidents-head p');
   const presidentsList = document.querySelector('.presidents-list ul');
   const roster = document.querySelector('.roster-list');
-  if (!sheet || !head || !presidentsList || !roster) return;
+  if (!sheet || !presidentsList || !roster) return;
   const { plain } = sheet;
 
-  // "Sixteen students in ten roles": numbers as words up to ninety-nine.
-  const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-  const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-  const word = (n) => {
-    if (n < 20) return ONES[n];
-    if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : '');
-    return String(n);
-  };
-  const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  const count = (n, one, many) => `${word(n)} ${n === 1 ? one : many}`;
   const isPresident = (role) => /^(student\s+)?presidents?$/i.test(role);
   const email = (text) => {
     const address = plain(text).replace(/^mailto:/i, '');
@@ -72,13 +59,6 @@
       item.append(heading, list);
       return item;
     }));
-
-    const students = presidents.length + [...roles.values()].reduce((sum, names) => sum + names.length, 0);
-    const roleCount = roles.size + (presidents.length ? 1 : 0);
-    let sentence = `${capital(count(students, 'student', 'students'))} in ${count(roleCount, 'role', 'roles')}.`;
-    if (presidents.length === 1) sentence += ' Questions for the board go to the student president.';
-    if (presidents.length > 1) sentence += ` Questions for the board go to the ${word(presidents.length)} student presidents.`;
-    head.textContent = sentence;
   }
 
   sheet.records({ gid: 2, name: 'Student Board', columns: ['role', 'name'] })
