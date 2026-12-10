@@ -1,6 +1,6 @@
 /* Exams page: a statement about how assessment works, when it happens, the
-   assessment types as a table, scoring set as a sum on blue, registration
-   and the busy seasons, and how universities use IB scores. Shared pieces
+   assessment types as a table, scoring set as a sum on blue, registration,
+   and how universities use IB scores. Shared pieces
    (page intro, .statement, .pair, .block, .split, .prose, table.t, .cols,
    .huge, .steps, .band) come from styles.css. */
 
@@ -213,29 +213,6 @@ main p {
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
 }
 
-/* ---------- The busy seasons ---------- */
-.seasons {
-  padding-top: 0;
-}
-
-.seasons .say {
-  max-width: 1060px;
-  margin: 0 0 clamp(28px, 3.2vw, 40px);
-  font-size: clamp(1.35rem, 2.7vw, 2.125rem);
-  font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-}
-
-.seasons .steps h3.num {
-  margin: 0 0 22px;
-  font-size: clamp(2.4rem, 6.9vw, 5.5rem);
-}
-
-.seasons .steps p {
-  font-size: 1.125rem;
-}
-
 /* ---------- How universities use IB scores ---------- */
 .uni .say {
   max-width: 1000px;
@@ -296,7 +273,7 @@ main p {
 
 @media (min-width: 700px) and (max-width: 900px) {
   .uni .cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
   }
 
   .uni .cols > div {
@@ -310,39 +287,6 @@ main p {
   }
 }
 
-/* The three seasons stay in one row down to 600px, then stack (never two
-   and one). */
-@media (min-width: 600px) and (max-width: 900px) {
-  .seasons .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .seasons .steps > div {
-    padding-right: clamp(16px, 2.6vw, 24px);
-  }
-
-  .seasons .steps > div + div {
-    padding-left: clamp(16px, 2.6vw, 24px);
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-}
-
-@media (max-width: 599px) {
-  .seasons .steps {
-    grid-template-columns: 1fr;
-  }
-
-  .seasons .steps > div,
-  .seasons .steps > div + div {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .seasons .steps > div + div {
-    border-top: 1px solid var(--line);
-  }
-}
 
 @media (max-width: 760px) {
   .when .block {

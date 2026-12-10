@@ -473,51 +473,6 @@
   font-size: 0.82rem;
 }
 
-/* Where the newest class is headed. */
-.class-list {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.3fr) minmax(0, 1fr);
-  gap: clamp(16px, 3vw, 40px);
-  padding-top: clamp(40px, 5vw, 64px);
-}
-
-.class-list h2 {
-  margin: 0;
-  font-size: 1.6rem;
-  line-height: 1.15;
-}
-
-.class-list h2 span {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.class-list p {
-  margin: 0;
-  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.015em;
-}
-
-.class-list i {
-  padding: 0 6px;
-  color: #b0b0bd;
-  font-style: normal;
-  font-weight: 400;
-}
-
-.class-list sup {
-  margin-left: 2px;
-  color: var(--blue);
-  font-size: 0.5em;
-  font-weight: 800;
-}
-
 /* HL / SL / the full diploma: each column is a link. */
 .levels .cols > a {
   color: inherit;
@@ -549,12 +504,6 @@
   margin: 0 0 28px;
   font-size: 1.05rem;
   opacity: 0.85;
-}
-
-@media (max-width: 900px) {
-  .class-list {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 760px) {
