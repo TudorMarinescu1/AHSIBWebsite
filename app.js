@@ -781,13 +781,16 @@ function renderChecks() {
   const hasLanguage = selected.some((course) => course.group.includes("Group 1"));
   const hasSecondLanguage = selected.some((course) => course.group.includes("Group 2"));
 
-  if (hlCounter) hlCounter.textContent = `${Math.min(hlCount, 3)}/3`;
-  if (slCounter) slCounter.textContent = `${Math.min(slCount, 3)}/3`;
+  // A full diploma is 3 HL and 3 SL, or 4 HL and 2 SL.
+  const hlTarget = hlCount >= 4 ? 4 : 3;
+  const slTarget = 6 - hlTarget;
+  if (hlCounter) hlCounter.textContent = `${Math.min(hlCount, hlTarget)}/${hlTarget}`;
+  if (slCounter) slCounter.textContent = `${Math.min(slCount, slTarget)}/${slTarget}`;
 
   const items = [
     { ok: selected.length >= 6, title: "Six IB subjects", detail: `${selected.length}/6 IB subjects selected` },
-    { ok: hlCount >= 3, title: "HL requirement", detail: `${hlCount}/3 HL courses selected` },
-    { ok: slCount >= 3, title: "SL target", detail: `${slCount}/3 SL courses selected` },
+    { ok: hlCount >= 3 && hlCount <= 4, title: "HL requirement", detail: hlCount > 4 ? `${hlCount} HL courses selected; the diploma counts 3 or 4` : `${hlCount}/${hlTarget} HL courses selected (3 or 4)` },
+    { ok: slCount >= slTarget, title: "SL target", detail: `${slCount}/${slTarget} SL courses selected (${slTarget} with ${hlTarget} HL)` },
     { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: "English, second language, and math are represented" },
     { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: "Individuals and Societies plus Science are represented" },
     { ok: hasArts || selected.length >= 6, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : "Another IB subject can substitute for the arts group" },
