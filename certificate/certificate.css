@@ -149,7 +149,7 @@
 }
 
 /* The page you're on is the middle column: set it in bold. */
-.compare table.t td:nth-of-type(2) {
+.compare table.t td[data-label="IB Course Candidate"] {
   font-weight: 700;
 }
 
