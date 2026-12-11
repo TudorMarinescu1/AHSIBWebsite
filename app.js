@@ -5,7 +5,12 @@ const courses = [
     group: "Group 1: Studies in Language and Literature",
     level: "HL",
     twoYear: true,
-    sequence: ["IB English HL1", "IB English HL2"],
+    assessments: [
+      "Paper 1: guided literary analysis of two unseen passages (2 hr 15 min)",
+      "Paper 2: comparative essay on two works you studied (1 hr 45 min)",
+      "Individual oral (IO): 15 minutes on a global issue in two works",
+      "HL essay: 1,200 to 1,500 words on one work"
+    ],
     details: [
       "A two-year literature sequence centered on close reading, literary discussion, writing, oral analysis, and global works in translation.",
       "Students practice building arguments from textual evidence and preparing polished analytical work over time.",
@@ -17,7 +22,11 @@ const courses = [
     title: "IB English Literature SL",
     group: "Group 1: Studies in Language and Literature",
     level: "SL",
-    sequence: ["One-year English Literature pathway"],
+    assessments: [
+      "Paper 1: guided literary analysis of one unseen passage (1 hr 15 min)",
+      "Paper 2: comparative essay on two works you studied (1 hr 45 min)",
+      "Individual oral (IO): 15 minutes on a global issue in two works"
+    ],
     details: [
       "English Literature SL offers a focused college-level study of literature, communication, literary interpretation, and analytical writing.",
       "Students examine texts from different cultures and time periods while developing discussion and written argument skills.",
@@ -30,7 +39,11 @@ const courses = [
     group: "Group 2: Language Acquisition",
     level: "HL",
     twoYear: true,
-    sequence: ["IB Spanish HL1", "IB Spanish HL2"],
+    assessments: [
+      "Paper 1: writing, one task of 450 to 600 words (1 hr 30 min)",
+      "Paper 2: listening and reading",
+      "Individual oral (IO): 12 to 15 minutes on a literary extract you studied"
+    ],
     details: [
       "Spanish HL develops reading, writing, listening, and speaking through culturally rich units and authentic documents.",
       "Students extend grammar and communication skills while considering language, culture, globalization, and identity.",
@@ -43,7 +56,11 @@ const courses = [
     group: "Group 2: Language Acquisition",
     level: "SL",
     twoYear: true,
-    sequence: ["Spanish year 3", "Spanish year 4"],
+    assessments: [
+      "Paper 1: writing, one task of 250 to 400 words (1 hr 15 min)",
+      "Paper 2: listening and reading",
+      "Individual oral (IO): 12 to 15 minutes on a picture"
+    ],
     details: [
       "Spanish SL is a two-year language pathway for students continuing Spanish study at the year 3 and 4 level.",
       "Students strengthen communication through reading, writing, speaking, listening, current events, culture, and authentic sources.",
@@ -56,7 +73,11 @@ const courses = [
     group: "Group 2: Language Acquisition",
     level: "SL",
     twoYear: true,
-    sequence: ["IB Chinese Ab Initio year 1", "IB Chinese Ab Initio year 2"],
+    assessments: [
+      "Paper 1: writing, two short tasks (1 hr)",
+      "Paper 2: listening and reading",
+      "Individual oral (IO): 7 to 10 minutes on a picture"
+    ],
     details: [
       "Chinese Ab Initio introduces and develops Mandarin communication through reading, writing, speaking, and listening.",
       "Students explore Chinese culture, traditions, and modern society while practicing real-world language use."
@@ -68,11 +89,17 @@ const courses = [
     group: "Group 3: Individuals and Societies",
     level: "HL",
     twoYear: true,
-    sequence: ["IB 20th Century Global Studies HL1", "IB History of the Americas HL2"],
+    assessments: [
+      "Paper 1: source-based questions",
+      "Paper 2: world history essays",
+      "Paper 3: History of the Americas essays (HL only)",
+      "Internal assessment (IA): the historical investigation, a research paper on a topic you choose"
+    ],
     details: [
       "History HL is a two-year sequence built around historical interpretation, source analysis, and evidence-based argument.",
       "Topics include causes and effects of war, single-party states, regional studies in the Americas, and a student Historical Investigation.",
-      "Students learn to evaluate how historians construct different interpretations of the same events."
+      "Students learn to evaluate how historians construct different interpretations of the same events.",
+      "At AHS, HL2 comes first: you take IB History of the Americas HL2 in 11th grade, then IB 20th Century Global Studies HL1 in 12th grade."
     ],
   },
   {
@@ -80,7 +107,11 @@ const courses = [
     title: "IB Psychology SL",
     group: "Group 3: Individuals and Societies",
     level: "SL",
-    sequence: ["One-year course"],
+    assessments: [
+      "Paper 1: concepts, content and contexts (1 hr 30 min)",
+      "Paper 2: research methods, including an unseen study (1 hr 30 min)",
+      "Internal assessment (IA): a research proposal, where you design a study"
+    ],
     details: [
       "Psychology SL introduces students to behavior, research methods, experimental design, data analysis, and interpretation.",
       "Students evaluate theories and empirical studies while considering cultural, ethical, gender, and methodological factors.",
@@ -92,7 +123,11 @@ const courses = [
     title: "IB Environmental Systems and Societies SL",
     group: "Group 4: Sciences",
     level: "SL",
-    sequence: ["One-year course"],
+    assessments: [
+      "Paper 1: case study from an unseen resource booklet (1 hr)",
+      "Paper 2: short answers, data questions and an extended response (2 hr)",
+      "Internal assessment (IA): an individual investigation"
+    ],
     details: [
       "ESS is an interdisciplinary course that connects environmental science with social and ethical questions.",
       "Students study ecosystems, global cycles, physical systems, population, carrying capacity, pollution, and environmental decision-making.",
@@ -105,7 +140,11 @@ const courses = [
     group: "Group 4: Sciences",
     level: "HL",
     twoYear: true,
-    sequence: ["SEHS HL year 1", "SEHS HL year 2"],
+    assessments: [
+      "Paper 1: multiple choice and data-based questions (1 hr 45 min)",
+      "Paper 2: short answers and extended response (2 hr 30 min)",
+      "Internal assessment (IA): a scientific investigation"
+    ],
     details: [
       "SEHS explores the science behind athletic performance, personal health, movement, and physical well-being.",
       "Students study physiological, biomechanical, psychological, mental, and nutritional factors that shape performance and long-term health.",
@@ -117,7 +156,11 @@ const courses = [
     title: "IB Sport Exercise and Health Science SL",
     group: "Group 4: Sciences",
     level: "SL",
-    sequence: ["One-year course"],
+    assessments: [
+      "Paper 1: multiple choice and data-based questions (1 hr 30 min)",
+      "Paper 2: short answers and extended response (1 hr 30 min)",
+      "Internal assessment (IA): a scientific investigation"
+    ],
     details: [
       "SEHS SL connects scientific inquiry to health, fitness, training, and athletic performance.",
       "Students apply evidence-based thinking to personal fitness, community wellness, and healthier lifestyles.",
@@ -130,7 +173,11 @@ const courses = [
     aka: ["IB Precalculus"],
     group: "Group 5: Mathematics",
     level: "SL",
-    sequence: ["One-year mathematics pathway"],
+    assessments: [
+      "Paper 1: no calculator (1 hr 30 min)",
+      "Paper 2: calculator allowed (1 hr 30 min)",
+      "Internal assessment (IA): the exploration, a 12 to 20 page math paper on a topic you choose"
+    ],
     details: [
       "Math Analysis and Approaches SL is designed for students who enjoy mathematical concepts, problem-solving, logic, and proof.",
       "The course emphasizes algebra, calculus, mathematical structure, and preparation for college-level mathematics.",
@@ -143,7 +190,11 @@ const courses = [
     aka: ["IB Intro to Stat", "IB Intro to Statistics"],
     group: "Group 5: Mathematics",
     level: "SL",
-    sequence: ["One-year mathematics pathway"],
+    assessments: [
+      "Paper 1: short questions, calculator allowed (1 hr 30 min)",
+      "Paper 2: longer questions, calculator allowed (1 hr 30 min)",
+      "Internal assessment (IA): the exploration, a 12 to 20 page math paper on a topic you choose"
+    ],
     details: [
       "Math Applications and Interpretation SL focuses on applying math to real-world contexts.",
       "Students work with statistics, modeling, data analysis, technology-based approaches, and practical problem-solving.",
@@ -156,7 +207,12 @@ const courses = [
     group: "Group 6: The Arts",
     level: "HL",
     twoYear: true,
-    sequence: ["IB Film HL1", "IB Film HL2"],
+    assessments: [
+      "Textual analysis: up to 1,750 words on a film extract",
+      "Comparative study: a recorded multimedia comparison, up to 10 minutes",
+      "Film portfolio (IA): your work in three filmmaking roles",
+      "Collaborative film project (IA, HL only): a short film made with a group"
+    ],
     details: [
       "Film HL develops students as both interpreters and makers of film texts.",
       "Students combine theoretical study with practical production, refining the knowledge, skills, and habits needed for the art form.",
@@ -168,7 +224,11 @@ const courses = [
     title: "IB Film SL",
     group: "Group 6: The Arts",
     level: "SL",
-    sequence: ["One-year Film pathway"],
+    assessments: [
+      "Textual analysis: up to 1,750 words on a film extract",
+      "Comparative study: a recorded multimedia comparison, up to 10 minutes",
+      "Film portfolio (IA): your work in three filmmaking roles"
+    ],
     details: [
       "Film SL introduces students to film analysis, creative exploration, and technical production at a much quicker pace than Film HL does.",
       "Students develop skills in areas such as directing, cinematography, editing, sound design, screenwriting, and analysis of films from around the world.",
@@ -181,7 +241,12 @@ const courses = [
     group: "Group 6: The Arts",
     level: "HL",
     twoYear: true,
-    sequence: ["IB Music HL year 1", "IB Music HL year 2"],
+    assessments: [
+      "Exploring music in context: a portfolio of writing and creating and performing exercises",
+      "Experimenting with music (IA): a report with recordings or scores",
+      "Presenting music: performances, compositions or both, with program notes",
+      "The contemporary music maker (IA, HL only): a collaborative project presented in up to 15 minutes"
+    ],
     details: [
       "Music HL gives students an advanced path through music theory, history, performance, composition, critical listening, and analysis.",
       "Students engage with diverse musical genres and cultures through individual and group work."
@@ -192,11 +257,16 @@ const courses = [
     title: "Theory of Knowledge",
     group: "Core",
     level: "Core",
-    sequence: ["TOK seminar and essay or presentation milestones"],
+    assessments: [
+      "TOK exhibition (IA): three objects linked to one prompt, up to 950 words",
+      "TOK essay: up to 1,600 words on one of six titles the IB sets"
+    ],
     details: [
       "TOK explores how knowledge is created, tested, communicated, and challenged across disciplines.",
       "Students consider reason, language, emotion, perception, and the assumptions behind claims.",
-      "TOK connects the academic subject groups back to the learner at the center of the diploma."
+      "TOK connects the academic subject groups back to the learner at the center of the diploma.",
+      "At AHS, TOK runs from the second semester of junior year through the first semester of senior year. It's a zero period, before first period, so you have to get to school early.",
+      "TOK is for diploma students only, not AHS IB Merit Scholars or IB Course Candidates."
     ],
   },
   {
@@ -204,11 +274,15 @@ const courses = [
     title: "Extended Essay",
     group: "Core",
     level: "Core",
-    sequence: ["Research question, advisor, draft, final 4,000-word essay"],
+    assessments: [
+      "An essay of up to 4,000 words, marked by the IB",
+      "Three reflection sessions with your supervisor, the last one a short interview"
+    ],
     details: [
       "The Extended Essay is an independent research project on a student-selected topic approved by an AHS advisor.",
       "Students learn to narrow a question, gather sources, manage drafts, and write in a formal academic style.",
-      "The final paper is 4,000 words and is required for diploma candidates."
+      "The final paper is 4,000 words and is required for diploma candidates.",
+      "The Extended Essay is for diploma students only, not AHS IB Merit Scholars or IB Course Candidates."
     ],
   },
   {
@@ -216,11 +290,16 @@ const courses = [
     title: "CAS",
     group: "Core",
     level: "Core",
-    sequence: ["Creativity, activity, service reflections and interviews"],
+    assessments: [
+      "No exam and no grade",
+      "At least one CAS project, plus regular experiences in creativity, activity and service",
+      "A CAS portfolio with reflections, and three interviews with your CAS adviser"
+    ],
     details: [
       "CAS stands for creativity, activity, and service.",
       "Students pursue meaningful experiences outside class and reflect on how those experiences shape their growth.",
-      "CAS helps students maintain balance and connect the diploma experience to their community."
+      "CAS helps students maintain balance and connect the diploma experience to their community.",
+      "CAS is for diploma students only, not AHS IB Merit Scholars or IB Course Candidates."
     ],
   },
 ];
@@ -422,7 +501,7 @@ function courseRow(course) {
       <h3>${keepLevel(course.title)} <small>${meta}</small></h3>
       <div class="course-text">
         ${course.details.map((detail) => `<p>${detail}</p>`).join("")}
-        <p class="seq"><span>Typical sequence</span> ${course.sequence.join(" → ")}</p>
+        <div class="seq"><span>Assessments</span><ul>${course.assessments.map((item) => `<li>${item}</li>`).join("")}</ul></div>
       </div>
     </div>
   `;
