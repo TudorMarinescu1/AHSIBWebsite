@@ -1,24 +1,14 @@
-/* University Admissions: the value of IB as rows, the commitments heading
+/* University Admissions: the commitments heading
    with real totals, the interactive globes (commitments.css and
    commitments.js), the colleges of the class picked in the globes as a big
    list in each college's colors, then college-credit advice and a gold
    planning tip. */
 
-/* ---------- The value of an IB education ---------- */
-.ua-value .prose p.big,
+/* ---------- College credit ---------- */
 .ua-credit .prose p.big {
   margin-bottom: 20px;
   font-weight: 700;
   letter-spacing: -0.025em;
-}
-
-.ua-value .prose p.big {
-  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-  line-height: 1.1;
-}
-
-.ua-value .rows {
-  margin-top: clamp(28px, 3.4vw, 40px);
 }
 
 /* ---------- Commitments heading and totals ---------- */
