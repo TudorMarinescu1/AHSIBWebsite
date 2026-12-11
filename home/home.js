@@ -213,7 +213,7 @@
   desktopPointer.addEventListener('change', queue);
 })();
 
-/* The numbers over the stadium photo and the newest class's colleges come
+/* The numbers over the stadium photo come
    from the Colleges and College list tabs of the "AHS IB Website – Content"
    sheet (content-sheet.js), the same lists as the University Admissions
    globes.
@@ -223,17 +223,13 @@
   const students = document.querySelector('.fact--one strong');
   const studentsText = document.querySelector('.fact--one p');
   const colleges = document.querySelector('.fact--two strong');
-  const heading = document.querySelector('.class-list h2');
-  const list = document.querySelector('.class-list p');
-  if (!sheet || !students || !studentsText || !colleges || !heading || !list) return;
+  if (!sheet || !students || !studentsText || !colleges) return;
 
   const format = (n) => n.toLocaleString('en-US');
   const sum = (schools) => schools.reduce((total, school) => total + school[1], 0);
-  const keepTogether = (text) => text.replace(/ /g, ' ');
 
-  sheet.collegeClasses().then((classes) => { // newest first
+  sheet.collegeClasses().then((classes) => {
     if (!classes.length) return;
-    const newest = classes[0];
     const years = classes.map((c) => c.year);
 
     const setTotal = window.setScoreboardValue ?? ((el, value) => { el.textContent = value; });
@@ -241,29 +237,6 @@
     studentsText.textContent = `IB Diploma students from Agoura High in the Classes of ${Math.min(...years)} through ${Math.max(...years)}.`;
     setTotal(colleges, format(new Set(classes.flatMap((c) => c.schools.map((school) => school[2]))).size));
 
-    const count = sum(newest.schools);
-    const note = document.createElement('span');
-    note.textContent = `${format(count)} IB Diploma ${count === 1 ? 'student' : 'students'}, headed to`;
-    heading.replaceChildren(`Class of ${newest.year}`, note);
-
-    // "College / College² / College", each name kept on one line.
-    const items = [];
-    newest.schools.forEach(([name, many], i) => {
-      items.push(keepTogether(name));
-      if (many > 1) {
-        const sup = document.createElement('sup');
-        sup.setAttribute('aria-label', `${many} students`);
-        sup.textContent = many;
-        items.push(sup);
-      }
-      if (i < newest.schools.length - 1) {
-        const slash = document.createElement('i');
-        slash.setAttribute('aria-hidden', 'true');
-        slash.textContent = '/';
-        items.push(' ', slash, ' ');
-      }
-    });
-    list.replaceChildren(...items);
   }).catch(() => { /* keep the numbers written into the page */ });
 })();
 

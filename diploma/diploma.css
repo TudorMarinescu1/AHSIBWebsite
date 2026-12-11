@@ -306,3 +306,11 @@ main p {
     text-align: left;
   }
 }
+
+/* Who the core is for, under the three columns. */
+.core .core-note {
+  max-width: 760px;
+  margin: clamp(28px, 3.4vw, 44px) 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
