@@ -213,6 +213,20 @@ main p {
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
 }
 
+/* What each year holds, one line each with a thin rule between. */
+.reg .year-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.45;
+}
+
+.reg .year-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
 /* ---------- How universities use IB scores ---------- */
 .uni .say {
   max-width: 1000px;
