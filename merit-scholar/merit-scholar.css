@@ -170,7 +170,7 @@
 }
 
 /* The page you're on is the last column: set it in bold. */
-.compare table.t td:nth-of-type(3) {
+.compare table.t td[data-label="AHS IB Merit Scholar"] {
   font-weight: 700;
 }
 
