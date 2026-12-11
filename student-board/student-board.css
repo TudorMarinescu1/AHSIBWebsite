@@ -83,7 +83,7 @@
 .presidents-list strong {
   display: block;
   margin: 0 0 18px;
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.6rem, 6vw, 5rem);
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.045em;

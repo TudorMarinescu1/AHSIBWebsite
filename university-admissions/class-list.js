@@ -48,6 +48,29 @@
   const sumStudents = (schools) => schools.reduce((sum, school) => sum + school[1], 0);
   const plural = (n, one, many) => `${format(n)} ${n === 1 ? one : many}`;
 
+  // U.S. News Best Colleges, National Universities, ranked 25 or better (ties
+  // included), by website. A class uses the edition from the fall it applied:
+  // the Class of 2026 applied in fall 2025, when the 2026 edition came out.
+  // Source: Aron Frishberg's archive of U.S. News rankings, built from Andrew
+  // G. Reiter's historical data. Add a year here when a new class is added.
+  const usNewsTop25 = {
+    2026: ['princeton.edu','mit.edu','harvard.edu','stanford.edu','yale.edu','uchicago.edu','duke.edu','jhu.edu','northwestern.edu','upenn.edu','caltech.edu','cornell.edu','brown.edu','dartmouth.edu','berkeley.edu','columbia.edu','rice.edu','ucla.edu','vanderbilt.edu','cmu.edu','nd.edu','umich.edu','wustl.edu','emory.edu','georgetown.edu'],
+    2025: ['princeton.edu','mit.edu','harvard.edu','stanford.edu','yale.edu','caltech.edu','duke.edu','jhu.edu','northwestern.edu','upenn.edu','cornell.edu','uchicago.edu','brown.edu','columbia.edu','dartmouth.edu','ucla.edu','berkeley.edu','nd.edu','rice.edu','vanderbilt.edu','cmu.edu','umich.edu','wustl.edu','emory.edu','georgetown.edu','virginia.edu'],
+    2024: ['princeton.edu','mit.edu','harvard.edu','stanford.edu','yale.edu','upenn.edu','caltech.edu','duke.edu','brown.edu','jhu.edu','northwestern.edu','columbia.edu','cornell.edu','uchicago.edu','berkeley.edu','ucla.edu','rice.edu','dartmouth.edu','vanderbilt.edu','nd.edu','umich.edu','georgetown.edu','unc.edu','cmu.edu','emory.edu','virginia.edu','wustl.edu'],
+    2023: ['princeton.edu','mit.edu','harvard.edu','stanford.edu','yale.edu','uchicago.edu','jhu.edu','upenn.edu','caltech.edu','duke.edu','northwestern.edu','dartmouth.edu','brown.edu','vanderbilt.edu','rice.edu','wustl.edu','cornell.edu','columbia.edu','nd.edu','berkeley.edu','ucla.edu','cmu.edu','emory.edu','georgetown.edu','nyu.edu','umich.edu','usc.edu','virginia.edu'],
+    2022: ['princeton.edu','columbia.edu','harvard.edu','mit.edu','yale.edu','stanford.edu','uchicago.edu','upenn.edu','caltech.edu','duke.edu','jhu.edu','northwestern.edu','dartmouth.edu','brown.edu','vanderbilt.edu','wustl.edu','cornell.edu','rice.edu','nd.edu','ucla.edu','emory.edu','berkeley.edu','georgetown.edu','umich.edu','cmu.edu','virginia.edu'],
+    2021: ['princeton.edu','harvard.edu','columbia.edu','mit.edu','yale.edu','stanford.edu','uchicago.edu','upenn.edu','caltech.edu','jhu.edu','northwestern.edu','duke.edu','dartmouth.edu','brown.edu','vanderbilt.edu','rice.edu','wustl.edu','cornell.edu','nd.edu','ucla.edu','emory.edu','berkeley.edu','georgetown.edu','umich.edu','usc.edu'],
+    2020: ['princeton.edu','harvard.edu','columbia.edu','mit.edu','yale.edu','stanford.edu','uchicago.edu','upenn.edu','northwestern.edu','duke.edu','jhu.edu','caltech.edu','dartmouth.edu','brown.edu','nd.edu','cornell.edu','rice.edu','vanderbilt.edu','wustl.edu','ucla.edu','emory.edu','berkeley.edu','usc.edu','georgetown.edu','cmu.edu','umich.edu'],
+    2019: ['princeton.edu','harvard.edu','columbia.edu','mit.edu','uchicago.edu','yale.edu','stanford.edu','duke.edu','upenn.edu','jhu.edu','northwestern.edu','caltech.edu','dartmouth.edu','brown.edu','vanderbilt.edu','cornell.edu','rice.edu','nd.edu','ucla.edu','wustl.edu','berkeley.edu','emory.edu','georgetown.edu','usc.edu','cmu.edu','virginia.edu'],
+    2018: ['princeton.edu','harvard.edu','uchicago.edu','yale.edu','columbia.edu','mit.edu','stanford.edu','upenn.edu','duke.edu','caltech.edu','dartmouth.edu','jhu.edu','northwestern.edu','brown.edu','cornell.edu','rice.edu','vanderbilt.edu','nd.edu','wustl.edu','georgetown.edu','berkeley.edu','emory.edu','ucla.edu','usc.edu','cmu.edu','virginia.edu'],
+    2017: ['princeton.edu','harvard.edu','uchicago.edu','yale.edu','columbia.edu','stanford.edu','mit.edu','duke.edu','upenn.edu','jhu.edu','dartmouth.edu','caltech.edu','northwestern.edu','brown.edu','cornell.edu','nd.edu','rice.edu','vanderbilt.edu','wustl.edu','berkeley.edu','emory.edu','georgetown.edu','usc.edu','cmu.edu','ucla.edu','virginia.edu'],
+    2016: ['princeton.edu','harvard.edu','yale.edu','columbia.edu','stanford.edu','uchicago.edu','mit.edu','duke.edu','upenn.edu','caltech.edu','jhu.edu','dartmouth.edu','northwestern.edu','brown.edu','cornell.edu','vanderbilt.edu','wustl.edu','nd.edu','rice.edu','berkeley.edu','emory.edu','georgetown.edu','cmu.edu','ucla.edu','usc.edu'],
+    2015: ['princeton.edu','harvard.edu','yale.edu','columbia.edu','stanford.edu','uchicago.edu','mit.edu','duke.edu','upenn.edu','caltech.edu','dartmouth.edu','jhu.edu','northwestern.edu','wustl.edu','cornell.edu','brown.edu','nd.edu','vanderbilt.edu','rice.edu','berkeley.edu','emory.edu','georgetown.edu','ucla.edu','virginia.edu','cmu.edu','usc.edu'],
+  };
+  const topStudents = (c) => c.schools
+    .filter((school) => (usNewsTop25[c.year] || []).includes(school[2]))
+    .reduce((sum, school) => sum + school[1], 0);
+
   // ---------- Totals across every class ----------
   const totals = document.querySelector('.ua-totals');
   const countTotals = () => {
@@ -57,7 +80,7 @@
     const values = {
       students: format(classes.reduce((sum, c) => sum + sumStudents(c.schools), 0)),
       colleges: format(colleges.size),
-      classes: format(classes.length),
+      top25: format(classes.reduce((sum, c) => sum + topStudents(c), 0)),
       'first-year': String(Math.min(...years)),
       'last-year': String(Math.max(...years)),
     };

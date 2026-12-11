@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="university-admissions.css?v=motion-1">
     <script src="../content-sheet.js?v=sheet-6" defer></script>
     <script src="commitments.js?v=sheet-3" defer></script>
-    <script src="class-list.js?v=scoreboard-1" defer></script>
+    <script src="class-list.js?v=content-1" defer></script>
     <link rel="stylesheet" href="../navigation.css?v=revamp-2">
     <script src="../navigation.js?v=select-1" defer></script>
     <script src="../motion.js?v=scoreboard-1" defer></script>
@@ -74,9 +74,9 @@
           <!-- The totals are counted from the class lists in commitments.js, or the
                Content sheet's Colleges tab when it loads (class-list.js). -->
           <div class="cols ua-totals" style="--n: 3" hidden>
-            <div><span class="huge" data-total="students" data-scoreboard></span><p>IB Diploma students</p></div>
+            <div><span class="huge" data-total="students" data-scoreboard></span><p>IB Diploma students, Classes of <span data-total="first-year"></span> through <span data-total="last-year"></span></p></div>
             <div><span class="huge" data-total="colleges" data-scoreboard></span><p>different colleges they committed to</p></div>
-            <div><span class="huge" data-total="classes" data-scoreboard></span><p>Classes of <span data-total="first-year"></span> through <span data-total="last-year"></span></p></div>
+            <div><span class="huge" data-total="top25" data-scoreboard></span><p>committed to a U.S. News top 25 university</p></div>
           </div>
         </div>
         <div class="ua-globes">
