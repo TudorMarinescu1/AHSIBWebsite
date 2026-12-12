@@ -103,6 +103,21 @@
   background: var(--ink);
 }
 
+/* Undo, Redo and Print are icons; their names are in aria-label and the tooltip. */
+.icon-button {
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+/* Undo and Redo with nothing to undo or redo. */
+.planner-tools .button[aria-disabled="true"],
+.planner-tools .button[aria-disabled="true"]:hover {
+  color: var(--muted);
+  background: transparent;
+  border-color: #c4c4ce;
+  cursor: default;
+}
+
 .button.solid {
   color: #fff;
   background: var(--ink);
@@ -259,6 +274,11 @@
   font-weight: 500;
 }
 
+.card-text .card-note {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .card-level {
   font-size: 1rem;
   font-weight: 900;
@@ -339,8 +359,8 @@
 }
 
 .dropzone:not(:has(.empty-message))::after {
-  content: "Drop classes here";
-  content: "Drop classes here" / "";
+  content: attr(data-drop-text);
+  content: attr(data-drop-text) / "";
 }
 
 .dropzone.is-over .empty-message,
@@ -382,6 +402,37 @@
   opacity: 0.8;
 }
 
+/* On Spanish SL: move year 1 to 10th grade, or back. Deeper gold
+   highlighter on hover, like links on the site's gold blocks. */
+.card-switch {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 0;
+  color: inherit;
+  background: linear-gradient(var(--gold-deep), var(--gold-deep)) no-repeat 0 60% / 0 84%;
+  border: 0;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: background-size 0.25s ease;
+}
+
+.card-switch:hover,
+.card-switch:focus-visible {
+  background-size: 100% 84%;
+  text-decoration-color: transparent;
+}
+
+.card-switch:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
 .scheduled-card.is-hl {
   color: #fff;
   background: var(--blue);
@@ -411,6 +462,10 @@
     grid-column: 1;
     order: 1;
   }
+
+  .card-switch {
+    order: 2;
+  }
 }
 
 /* ---------- Diploma checks ---------- */
@@ -431,6 +486,30 @@
   color: var(--blue);
   font-size: 1.05rem;
   font-weight: 900;
+}
+
+/* Done: a sharp white check mark in a green circle. To do: a ! in a gold circle. */
+.check.ok .check-icon {
+  align-self: center;
+  color: var(--green);
+}
+
+/* Needed, but the plan doesn't track it: a + in a plain circle. */
+.check.also .check-icon {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.check-icon svg {
+  display: block;
 }
 
 .check.warn .check-icon {
@@ -456,7 +535,7 @@
 }
 
 /* ---------- Narrower screens ---------- */
-@media (max-width: 1050px) {
+@media (max-width: 1400px) {
   .planner-tools {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
@@ -476,6 +555,8 @@
     grid-row: 1 / span 2;
   }
 
+  .check.ok .check-icon,
+  .check.also .check-icon,
   .check.warn .check-icon {
     align-self: start;
   }
@@ -584,6 +665,10 @@
 
 /* Touch users need tap controls in landscape and on tablets, too. */
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .undo-hint {
+    display: none;
+  }
+
   .mobile-add-actions {
     display: grid;
     grid-column: 1 / -1;
@@ -625,6 +710,7 @@
   .planner-section,
   .mobile-year-tabs,
   .course-bank,
+  .card-switch,
   .mobile-add-actions {
     display: none !important;
   }

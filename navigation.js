@@ -267,6 +267,7 @@
    boxes so every message looks like the rest of the site.
      await siteDialog.confirm({ title, message, confirmLabel, cancelLabel })
        resolves true (confirm) or false (cancel, Esc, or a click outside).
+       Add danger: true when confirming clears something, for a red button.
      await siteDialog.alert({ title, message, confirmLabel })
    Built on <dialog>, so focus stays inside it while it's open and returns
    to where it was afterward. */
@@ -294,7 +295,7 @@ window.siteDialog = (() => {
     document.body.append(dialog);
   }
 
-  function open({ title, message = '', confirmLabel = 'OK', cancelLabel = null }) {
+  function open({ title, message = '', confirmLabel = 'OK', cancelLabel = null, danger = false }) {
     if (!dialog) build();
     dialog.querySelector('h2').textContent = title;
     const text = dialog.querySelector('p');
@@ -302,6 +303,8 @@ window.siteDialog = (() => {
     text.hidden = !message;
     const [cancel, confirm] = dialog.querySelectorAll('button');
     confirm.textContent = confirmLabel;
+    confirm.classList.toggle('danger', danger);
+    confirm.classList.toggle('primary', !danger);
     cancel.textContent = cancelLabel || '';
     cancel.hidden = !cancelLabel;
     dialog.returnValue = '';
