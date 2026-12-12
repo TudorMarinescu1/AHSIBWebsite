@@ -27,7 +27,7 @@
     <!-- Hides the main heading until motion.js raises it word by word (styles.css, "Motion"). -->
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("heading-rise");</script>
     <script src="../site.js?v=jump-1" defer></script>
-    <link rel="stylesheet" href="diploma.css?v=highlight-1">
+    <link rel="stylesheet" href="diploma.css?v=core-2">
     <link rel="stylesheet" href="../navigation.css?v=revamp-2">
     <script src="../navigation.js?v=select-1" defer></script>
     <script src="../motion.js?v=motion-2" defer></script>
@@ -54,11 +54,16 @@
           <span class="plus">+</span>
           <div><b>2&ndash;3&nbsp;SL</b><span>Standard Level <br>courses</span></div>
           <span class="plus">+</span>
-          <div><b>TOK</b><span>Theory of <br>Knowledge</span></div>
-          <span class="plus">+</span>
-          <div><b>EE</b><span>Extended <br>Essay</span></div>
-          <span class="plus">+</span>
-          <div><b>CAS</b><span>Creativity, activity, <br>and service</span></div>
+          <div class="eq-core" role="group" aria-labelledby="eq-core-label">
+            <div class="eq-terms">
+              <div><b>TOK</b><span>Theory of <br>Knowledge</span></div>
+              <span class="plus">+</span>
+              <div><b>EE</b><span>Extended <br>Essay</span></div>
+              <span class="plus">+</span>
+              <div><b>CAS</b><span>Creativity, activity, <br>and service</span></div>
+            </div>
+            <p class="eq-core-label" id="eq-core-label"><a href="#core">The core</a></p>
+          </div>
         </div>
         <p><b>That is the diploma formula:</b> six subjects, either 3 HL and 3 SL or 4 HL and 2 SL, plus the core. <a href="../certificate/index.html">Course candidates</a> choose individual IB courses instead of completing all of it.</p>
       </section>
