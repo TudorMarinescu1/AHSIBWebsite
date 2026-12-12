@@ -394,6 +394,14 @@ function selectedIbCourses() {
   return [...selectedIds()].map(getCourse).filter(Boolean);
 }
 
+function courseGroupKeys(course) {
+  return course.group.includes("Groups 3 & 4") ? ["Group 3", "Group 4"] : [course.group.slice(0, 7)];
+}
+
+function courseSubject(course) {
+  return course.title.replace(/\s+(HL|SL)$/, "");
+}
+
 /* ---------- Course Catalog ---------- */
 
 // Course groups the reader has shrunk, kept while switching filters.
@@ -858,11 +866,7 @@ function renderChecks() {
   if (!checks) return;
 
   const selected = selectedIbCourses();
-  const groups = new Set(
-    selected.flatMap((course) =>
-      course.group.includes("Groups 3 & 4") ? ["Group 3", "Group 4"] : [course.group.slice(0, 7)]
-    )
-  );
+  const groups = new Set(selected.flatMap(courseGroupKeys));
   const hlCount = selected.filter((course) => course.level === "HL").length;
   const slCount = selected.filter((course) => course.level.includes("SL")).length;
   const customCount = plan.custom.length;
@@ -870,6 +874,19 @@ function renderChecks() {
   const hasMath = selected.some((course) => course.group.includes("Group 5"));
   const hasLanguage = selected.some((course) => course.group.includes("Group 1"));
   const hasSecondLanguage = selected.some((course) => course.group.includes("Group 2"));
+  const substituteGroups = new Map();
+  selected.forEach((course) => {
+    const isSlOfSelectedHl = course.level === "SL" && selected.some((other) =>
+      other.level === "HL" &&
+      courseSubject(other) === courseSubject(course) &&
+      courseGroupKeys(other).some((group) => courseGroupKeys(course).includes(group))
+    );
+    if (isSlOfSelectedHl) return;
+    courseGroupKeys(course).forEach((group) => {
+      substituteGroups.set(group, (substituteGroups.get(group) || 0) + 1);
+    });
+  });
+  const hasArtsSubstitution = [...substituteGroups.values()].some((count) => count > 1);
 
   // A full diploma is 3 HL and 3 SL, or 4 HL and 2 SL.
   const hlTarget = hlCount >= 4 ? 4 : 3;
@@ -890,7 +907,7 @@ function renderChecks() {
     { ok: slCount >= slTarget, title: "SL target", detail: `${slCount}/${slTarget} SL courses selected (${slTarget} with ${hlTarget} HL)` },
     { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: hasLanguage && hasSecondLanguage && hasMath ? "English, a second language, and math are in your plan" : missing([[hasLanguage, "English"], [hasSecondLanguage, "a second language"], [hasMath, "math"]]) },
     { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: groups.has("Group 3") && groups.has("Group 4") ? "Individuals and societies and a science are in your plan" : missing([[groups.has("Group 3"), "an individuals and societies class"], [groups.has("Group 4"), "a science"]]) },
-    { ok: hasArts || selected.length >= 6, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : "Another IB subject can substitute for the arts group" },
+    { ok: hasArts || hasArtsSubstitution, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : hasArtsSubstitution ? "More than one course is selected in the same subject group" : "Add an arts course or another subject from a group already in your plan" },
     { plus: true, optional: true, title: "Open schedule space", detail: customCount ? `${customCount} AP, CP, or other course added` : "Add AP or CP courses if space remains" },
     { plus: true, title: "Core required", detail: "Theory of Knowledge, the Extended Essay, and CAS. Your plan doesn't track these." },
   ];
