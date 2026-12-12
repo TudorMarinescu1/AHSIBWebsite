@@ -358,8 +358,8 @@ function isTwoYear(course) {
 
 // A class with earlyStart (Spanish SL) can have its first year in 10th grade.
 // It then sits in one grade column only, wherever the user places its card.
-function startedEarly(course) {
-  return Boolean(course.earlyStart && plan["11"].includes(course.id) !== plan["12"].includes(course.id));
+function startedEarly(course, snapshot = plan) {
+  return Boolean(course.earlyStart && snapshot["11"].includes(course.id) !== snapshot["12"].includes(course.id));
 }
 
 // "Group 2: Language Acquisition" -> ["Group 2", "Language acquisition"].
@@ -865,7 +865,16 @@ const checkMark = `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="
 function renderChecks() {
   if (!checks) return;
 
-  const selected = selectedIbCourses();
+  // A subject offered at both levels counts once. Use HL for the displayed
+  // totals when both are in the plan, and tell the reader to choose a level.
+  const bySubject = new Map();
+  const duplicateSubjects = new Set();
+  selectedIbCourses().forEach((course) => {
+    const subject = courseSubject(course);
+    if (bySubject.has(subject)) duplicateSubjects.add(subject);
+    if (!bySubject.has(subject) || course.level === "HL") bySubject.set(subject, course);
+  });
+  const selected = [...bySubject.values()];
   const groups = new Set(selected.flatMap(courseGroupKeys));
   const hlCount = selected.filter((course) => course.level === "HL").length;
   const slCount = selected.filter((course) => course.level.includes("SL")).length;
@@ -876,12 +885,6 @@ function renderChecks() {
   const hasSecondLanguage = selected.some((course) => course.group.includes("Group 2"));
   const substituteGroups = new Map();
   selected.forEach((course) => {
-    const isSlOfSelectedHl = course.level === "SL" && selected.some((other) =>
-      other.level === "HL" &&
-      courseSubject(other) === courseSubject(course) &&
-      courseGroupKeys(other).some((group) => courseGroupKeys(course).includes(group))
-    );
-    if (isSlOfSelectedHl) return;
     courseGroupKeys(course).forEach((group) => {
       substituteGroups.set(group, (substituteGroups.get(group) || 0) + 1);
     });
@@ -902,7 +905,13 @@ function renderChecks() {
   };
 
   const items = [
-    { ok: selected.length >= 6, title: "Six IB subjects", detail: `${selected.length}/6 IB subjects selected` },
+    {
+      ok: selected.length >= 6 && !duplicateSubjects.size,
+      title: "Six IB subjects",
+      detail: `${selected.length}/6 distinct IB subjects selected` + (duplicateSubjects.size
+        ? `. Choose either HL or SL for ${[...duplicateSubjects].map(escapeHtml).join(", ")}.`
+        : ""),
+    },
     { ok: hlCount >= 3 && hlCount <= 4, title: "HL requirement", detail: hlCount > 4 ? `${hlCount} HL courses selected; the diploma counts 3 or 4` : `${hlCount}/${hlTarget} HL courses selected (3 or 4)` },
     { ok: slCount >= slTarget, title: "SL target", detail: `${slCount}/${slTarget} SL courses selected (${slTarget} with ${hlTarget} HL)` },
     { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: hasLanguage && hasSecondLanguage && hasMath ? "English, a second language, and math are in your plan" : missing([[hasLanguage, "English"], [hasSecondLanguage, "a second language"], [hasMath, "math"]]) },
@@ -964,9 +973,14 @@ function stepHistory(direction) {
   plan = JSON.parse(currentPlan);
   typedSinceChange = false;
 
-  // Phones show one grade at a time, so switch to the one that changed.
-  const changed = ["11", "12"].filter((year) => JSON.stringify(before[year]) !== JSON.stringify(plan[year]));
-  if (changed.length === 1) activeMobileYear = changed[0];
+  // If a class now starts early, show where its card remains, not the grade
+  // it was removed from. Otherwise show the grade that changed, if just one did.
+  const years = ["11", "12"];
+  const earlyCourse = plannerCourses.find((course) => startedEarly(course, plan) &&
+    (!startedEarly(course, before) || before["11"].includes(course.id) !== plan["11"].includes(course.id)));
+  const changed = years.filter((year) => JSON.stringify(before[year]) !== JSON.stringify(plan[year]));
+  if (earlyCourse) activeMobileYear = years.find((year) => plan[year].includes(earlyCourse.id));
+  else if (changed.length === 1) activeMobileYear = changed[0];
 
   renderBank();
   renderSchedule();
