@@ -604,8 +604,10 @@ function scheduledCard(course) {
     <div class="scheduled-card is-${tagClass(course.level)}${twoYear ? " is-two-year" : ""}" draggable="true" data-course-id="${course.id}">
       <strong>${keepLevel(course.title)}</strong>
       ${twoYear ? `<span class="card-years">Both years</span>` : ""}
-      <span class="card-meta">${course.level} · ${groupNumber}${detail}</span>
-      ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Take it in 11th and 12th instead" : "Take year 1 in 10th grade instead"}</button>` : ""}
+      <div class="card-meta-row">
+        <span class="card-meta">${course.level} · ${groupNumber}${detail}</span>
+        ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Take it in 11th and 12th instead" : "Take the first year in 10th grade instead"}</button>` : ""}
+      </div>
     </div>
   `;
 }

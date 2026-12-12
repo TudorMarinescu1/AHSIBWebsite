@@ -395,8 +395,15 @@
   white-space: nowrap;
 }
 
+.card-meta-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+
 .card-meta {
-  grid-column: 1;
   font-size: 0.94rem;
   font-weight: 600;
   opacity: 0.8;
@@ -405,9 +412,7 @@
 /* On Spanish SL: move year 1 to 10th grade, or back. Deeper gold
    highlighter on hover, like links on the site's gold blocks. */
 .card-switch {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: 4px;
+  margin-top: 0;
   padding: 2px 0;
   color: inherit;
   background: linear-gradient(var(--gold-deep), var(--gold-deep)) no-repeat 0 60% / 0 84%;
