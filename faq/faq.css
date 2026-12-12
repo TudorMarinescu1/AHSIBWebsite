@@ -348,7 +348,7 @@
 .faq-item[open] {
   margin-bottom: 6px;
   padding: 0 clamp(18px, 2.4vw, 28px);
-  --highlight: #fff; /* Links in the answer: white highlighter on gold. */
+  --highlight: var(--gold-deep); /* Links in the answer: deeper gold highlighter on gold. */
   background: var(--gold);
   border-bottom-color: transparent;
 }
