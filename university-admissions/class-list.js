@@ -51,6 +51,7 @@
   // U.S. News Best Colleges, National Universities, ranked 25 or better (ties
   // included), by website. A class uses the edition from the fall it applied:
   // the Class of 2026 applied in fall 2025, when the 2026 edition came out.
+  // Until a new class has its own list here, it uses the newest one.
   // Source: Aron Frishberg's archive of U.S. News rankings, built from Andrew
   // G. Reiter's historical data. Add a year here when a new class is added.
   const usNewsTop25 = {
@@ -67,8 +68,10 @@
     2016: ['princeton.edu','harvard.edu','yale.edu','columbia.edu','stanford.edu','uchicago.edu','mit.edu','duke.edu','upenn.edu','caltech.edu','jhu.edu','dartmouth.edu','northwestern.edu','brown.edu','cornell.edu','vanderbilt.edu','wustl.edu','nd.edu','rice.edu','berkeley.edu','emory.edu','georgetown.edu','cmu.edu','ucla.edu','usc.edu'],
     2015: ['princeton.edu','harvard.edu','yale.edu','columbia.edu','stanford.edu','uchicago.edu','mit.edu','duke.edu','upenn.edu','caltech.edu','dartmouth.edu','jhu.edu','northwestern.edu','wustl.edu','cornell.edu','brown.edu','nd.edu','vanderbilt.edu','rice.edu','berkeley.edu','emory.edu','georgetown.edu','ucla.edu','virginia.edu','cmu.edu','usc.edu'],
   };
+  const newestTop25 = Math.max(...Object.keys(usNewsTop25).map(Number));
+  const top25For = (year) => usNewsTop25[Math.min(year, newestTop25)] || [];
   const topStudents = (c) => c.schools
-    .filter((school) => (usNewsTop25[c.year] || []).includes(school[2]))
+    .filter((school) => top25For(c.year).includes(school[2]))
     .reduce((sum, school) => sum + school[1], 0);
 
   // ---------- Totals across every class ----------

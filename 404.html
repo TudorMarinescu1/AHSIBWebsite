@@ -348,7 +348,7 @@
 
     <script>
       (function () {
-        // Every IB class a junior could have, by subject group, so a swapped-in
+        // Every IB class on the schedule, by subject group, so a swapped-in
         // class never doubles up a subject already on the schedule.
         var classes = [
           ["IB English Literature HL", "g1"], ["IB English Literature SL", "g1"],
@@ -367,13 +367,17 @@
 
         function nameOf(link) { return link.querySelector(".roll-class").textContent; }
 
+        // English SL is only for seniors.
+        function isSeniorYear() { return document.querySelector(".year").classList.contains("is-flipped"); }
+        function fitsYear(name) { return isSeniorYear() || name !== "IB English Literature SL"; }
+
         function newClassFor(link) {
           var current = nameOf(link);
           var taken = {};
           links.forEach(function (other) {
             if (other !== link) taken[groupOf[nameOf(other)]] = true;
           });
-          var options = classes.filter(function (c) { return !taken[c[1]] && c[0] !== current; });
+          var options = classes.filter(function (c) { return !taken[c[1]] && c[0] !== current && fitsYear(c[0]); });
           return options.length ? options[Math.floor(Math.random() * options.length)][0] : current;
         }
 
@@ -401,6 +405,9 @@
           var senior = year.classList.toggle("is-flipped");
           years[senior ? 0 : 1].setAttribute("aria-hidden", "true");
           years[senior ? 1 : 0].removeAttribute("aria-hidden");
+          links.forEach(function (link) {
+            if (!fitsYear(nameOf(link))) link.querySelector(".roll-class").textContent = "IB English Literature HL";
+          });
         }
         year.addEventListener("pointerenter", function (event) {
           if (event.pointerType !== "touch") flipYear();
