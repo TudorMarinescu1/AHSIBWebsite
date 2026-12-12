@@ -27,6 +27,8 @@
     <!-- Hides the main heading until motion.js raises it word by word (styles.css, "Motion"). -->
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("heading-rise");</script>
     <script src="../site.js?v=jump-1" defer></script>
+    <script src="../content-sheet.js?v=sheet-6" defer></script>
+    <script src="alumni.js?v=totals-1" defer></script>
     <link rel="stylesheet" href="alumni.css?v=revamp-1">
     <link rel="stylesheet" href="../navigation.css?v=revamp-2">
     <script src="../navigation.js?v=select-1" defer></script>
@@ -49,15 +51,15 @@
       </section>
       <section class="section ruled coming-soon" aria-labelledby="coming-soon-title">
         <h2 id="coming-soon-title">Alumni stories and videos are <span>coming&nbsp;soon.</span></h2>
-        <p class="sub">This page is reserved for alumni reflections and video interviews. New stories will be added here soon.</p>
+        <p class="sub">This page is reserved for alumni reflections and video interviews.</p>
         <ul class="video-slots">
-          <li class="slot slot--main"><h3>Alumni video</h3><p>Video coming soon</p></li>
-          <li class="slot"><h3>Alumni video</h3><p>Video coming soon</p></li>
-          <li class="slot"><h3>Alumni video</h3><p>Video coming soon</p></li>
+          <li class="slot slot--main"><h3>Alumni video</h3></li>
+          <li class="slot"><h3>Alumni video</h3></li>
+          <li class="slot"><h3>Alumni video</h3></li>
         </ul>
       </section>
       <section class="section statement band blue where-they-went" aria-label="Where AHS IB graduates went">
-        <p>Until the stories arrive, see where they went. <b>239&nbsp;IB&nbsp;Diploma students</b> from the Classes of 2015 through&nbsp;2026 committed to <a href="../university-admissions/index.html"><b>104&nbsp;different&nbsp;colleges</b></a>.</p>
+        <p>Until the stories arrive, see where they went. <b><span data-total="students">239</span>&nbsp;IB&nbsp;Diploma students</b> from the Classes of <span data-total="first-year">2015</span> through&nbsp;<span data-total="last-year">2026</span> committed to <a href="../university-admissions/index.html"><b><span data-total="colleges">104</span>&nbsp;different&nbsp;colleges</b></a>.</p>
       </section>
     </main>
     <footer class="site-footer">

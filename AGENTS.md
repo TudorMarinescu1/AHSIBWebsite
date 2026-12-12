@@ -13,6 +13,7 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the Agoura 
 - Shared by every page: `styles.css` (design tokens, type, top bar, footer, shared components), `navigation.css` and `navigation.js` (menus, phone menu, footer reveal, mouse-wheel bounce), `site.js` (the top bar's size and scroll behavior on every page except the homepage), `motion.js` (headlines that rise into place, scoreboard numbers, giant words that follow the mouse, and the gold wipe between pages; see Motion below).
 - Page scripts: `home/home.js` (photo slideshow, homepage top bar, the numbers over the stadium photo, the stadium photo's layers and the newest class), `app.js` (Course Catalog and Schedule Builder, including all course data; the Schedule Builder search also finds each class by its acronym, like IBMAISL, and by any other name in its `aka` list, like IB Precalculus), `faq/faq.js` (the FAQ), `student-board/student-board.js` (the board roster), `university-admissions/commitments.js` and `class-list.js` (the globes, the row of classes you swipe through, and the college lists).
 - `content-sheet.js` reads the "AHS IB Website – Content" Google Sheet for the pages that use it (FAQ, Student Board, homepage, University Admissions). The sheet has one tab for each kind of content: FAQ (gid 0), Student Board (gid 2), Colleges (gid 3: Class, College, Students), College list (gid 5: each college's name and website, which the Colleges tab's dropdown picks from), and Dates (coming soon) (gid 4, not on the site yet). Each tab is a Google Sheets table with dropdowns, and the Colleges tab has one row group per class that editors can fold up. Its "How to edit" tab explains each one to editors.
+- `alumni/alumni.js` fills in the totals on the Alumni page from the same sheet.
 - `assets/`: logo, favicons, share image, photos. `favicon.ico` and `site.webmanifest` sit at the root.
 - Photos live in `assets/photos/` and are loaded from there. Don't hotlink images from other websites: they can disappear, change, or be someone else's copyrighted photo. Use photos the school or a student owns and has said the site can use.
 - `university-admissions/commitments.js` and `commitments.css` use CRLF (Windows) line endings. Keep them that way.
@@ -104,7 +105,29 @@ Motion is short and shows something real (a number, a word, which class is on sh
 
 ### Writing
 
-- Plain, specific sentences. Short paragraphs. Second person ("you") for students and families.
+- Plain, specific sentences. Short paragraphs.
+- Talk to the reader as "you" ("You take six subjects"), not "students" ("Students take six subjects"). On For Families, it's "your student". Use "students" only when it means a group the reader may not be in ("The core is for diploma students only").
+- Be concise. Cut any word the sentence still works without, and say each thing once:
+
+| Instead of | Write |
+|---|---|
+| in order to take IB | for IB |
+| discuss with your counselor about whether | ask your counselor whether |
+| updates on news and events regarding IB | IB news and events |
+| a schedule you can actually live with | a schedule you can live with |
+| rather than simply recall | rather than recall |
+| at a quicker pace than Film HL does | at a quicker pace than Film HL |
+| broad, not narrowly specialized | broad |
+
+  Watch for "actually", "simply", "really", "in order to", "regarding", a second sentence that repeats the first, and a table cell that repeats its neighbor.
+- American English, even where the IB uses British spelling: "program", not "programme"; "advisor", not "adviser". Keep the IB's spelling only in the title of a source or a link to it.
+- Use the same words for the same thing:
+  - The six parts of the diploma are "subject groups", not "subject areas" or "academic areas".
+  - CAS spelled out is "creativity, activity, and service", in lower case inside a sentence.
+  - The Extended Essay is "up to 4,000 words", not "4,000 words".
+  - A full diploma is always three HL and three SL, or four HL and two SL. Don't give only one of the two.
+- Settled facts the site used to get wrong or leave out: every IB class is weighted; Chinese Ab Initio is for years 3 and 4; Film SL requires Film 1 and Film 2, and Film HL doesn't; English SL is for seniors only.
+- Exam fees and the October deadline are on Exams, AHS IB Merit Scholar and IB Course Candidate. Change all three together.
 - No em dashes; use a comma, colon, period or parentheses.
 - Never invent facts, names, dates, quotes or numbers. If something is unknown, leave it out or ask.
 - When a page mentions another page's topic (exam registration, the Schedule Builder, Theory of Knowledge), link to that page. Link the first mention in each section, not every one, and never inside a heading that is already a link or a big number. Where IB words point:

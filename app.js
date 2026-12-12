@@ -13,7 +13,7 @@ const courses = [
     ],
     details: [
       "A two-year literature sequence centered on close reading, literary discussion, writing, oral analysis, and global works in translation.",
-      "Students practice building arguments from textual evidence and preparing polished analytical work over time.",
+      "You practice building arguments from textual evidence and preparing polished analytical work over time.",
       "Because it is an HL course, it occupies both junior and senior year in the planner."
     ],
   },
@@ -46,8 +46,8 @@ const courses = [
     ],
     details: [
       "Spanish HL develops reading, writing, listening, and speaking through culturally rich units and authentic documents.",
-      "Students extend grammar and communication skills while considering language, culture, globalization, and identity.",
-      "The course prepares students for the IB Higher Level language assessment."
+      "You extend your grammar and communication skills while considering language, culture, globalization, and identity.",
+      "The course prepares you for the IB Higher Level language assessment."
     ],
   },
   {
@@ -79,8 +79,9 @@ const courses = [
       "Individual oral (IO): 7 to 10 minutes on a picture"
     ],
     details: [
-      "Chinese Ab Initio introduces and develops Mandarin communication through reading, writing, speaking, and listening.",
-      "Students explore Chinese culture, traditions, and modern society while practicing real-world language use."
+      "Chinese Ab Initio is a two-year language pathway for students continuing Chinese study at the year 3 and 4 level.",
+      "You develop Mandarin communication through reading, writing, speaking, and listening.",
+      "You explore Chinese culture, traditions, and modern society while practicing real-world language use."
     ],
   },
   {
@@ -98,7 +99,7 @@ const courses = [
     details: [
       "History HL is a two-year sequence built around historical interpretation, source analysis, and evidence-based argument.",
       "Topics include causes and effects of war, single-party states, regional studies in the Americas, and a student Historical Investigation.",
-      "Students learn to evaluate how historians construct different interpretations of the same events.",
+      "You learn to evaluate how historians construct different interpretations of the same events.",
       "At AHS, HL2 comes first: you take IB History of the Americas HL2 in 11th grade, then IB 20th Century Global Studies HL1 in 12th grade."
     ],
   },
@@ -113,8 +114,8 @@ const courses = [
       "Internal assessment (IA): a research proposal, where you design a study"
     ],
     details: [
-      "Psychology SL introduces students to behavior, research methods, experimental design, data analysis, and interpretation.",
-      "Students evaluate theories and empirical studies while considering cultural, ethical, gender, and methodological factors.",
+      "Psychology SL introduces you to behavior, research methods, experimental design, data analysis, and interpretation.",
+      "You evaluate theories and empirical studies while considering cultural, ethical, gender, and methodological factors.",
       "CP Psychology is recommended before taking this IB course."
     ],
   },
@@ -130,7 +131,7 @@ const courses = [
     ],
     details: [
       "ESS is an interdisciplinary course that connects environmental science with social and ethical questions.",
-      "Students study ecosystems, global cycles, physical systems, population, carrying capacity, pollution, and environmental decision-making.",
+      "You study ecosystems, global cycles, physical systems, population, carrying capacity, pollution, and environmental decision-making.",
       "The course uses practical investigations and can support planning across both Individuals and Societies and Sciences."
     ],
   },
@@ -197,7 +198,7 @@ const courses = [
     ],
     details: [
       "Math Applications and Interpretation SL focuses on applying math to real-world contexts.",
-      "Students work with statistics, modeling, data analysis, technology-based approaches, and practical problem-solving.",
+      "You work with statistics, modeling, data analysis, technology-based approaches, and practical problem-solving.",
       "It is a strong match for interests such as social sciences, business, design, and data-informed decision-making."
     ],
   },
@@ -214,9 +215,10 @@ const courses = [
       "Collaborative film project (IA, HL only): a short film made with a group"
     ],
     details: [
-      "Film HL develops students as both interpreters and makers of film texts.",
-      "Students combine theoretical study with practical production, refining the knowledge, skills, and habits needed for the art form.",
-      "The two-year HL sequence gives students a deeper foundation for further study in film or media."
+      "Film HL develops you as both an interpreter and a maker of film texts.",
+      "You combine theoretical study with practical production, refining the knowledge, skills, and habits needed for the art form.",
+      "The two-year HL sequence gives you a deeper foundation for further study in film or media.",
+      "Film 1 and Film 2 aren't required before taking this course."
     ],
   },
   {
@@ -230,8 +232,8 @@ const courses = [
       "Film portfolio (IA): your work in three filmmaking roles"
     ],
     details: [
-      "Film SL introduces students to film analysis, creative exploration, and technical production at a much quicker pace than Film HL does.",
-      "Students develop skills in areas such as directing, cinematography, editing, sound design, screenwriting, and analysis of films from around the world.",
+      "Film SL introduces you to film analysis, creative exploration, and technical production at a much quicker pace than Film HL.",
+      "You develop skills in areas such as directing, cinematography, editing, sound design, screenwriting, and analysis of films from around the world.",
       "Film 1 and Film 2 are required before taking this course."
     ],
   },
@@ -248,8 +250,8 @@ const courses = [
       "The contemporary music maker (IA, HL only): a collaborative project presented in up to 15 minutes"
     ],
     details: [
-      "Music HL gives students an advanced path through music theory, history, performance, composition, critical listening, and analysis.",
-      "Students engage with diverse musical genres and cultures through individual and group work."
+      "Music HL gives you an advanced path through music theory, history, performance, composition, critical listening, and analysis.",
+      "You engage with diverse musical genres and cultures through individual and group work."
     ],
   },
   {
@@ -263,7 +265,7 @@ const courses = [
     ],
     details: [
       "TOK explores how knowledge is created, tested, communicated, and challenged across disciplines.",
-      "Students consider reason, language, emotion, perception, and the assumptions behind claims.",
+      "You consider reason, language, emotion, perception, and the assumptions behind claims.",
       "TOK connects the academic subject groups back to the learner at the center of the diploma.",
       "At AHS, TOK runs from the second semester of junior year through the first semester of senior year. It's a zero period, before first period, so you have to get to school early.",
       "TOK is for diploma students only, not AHS IB Merit Scholars or IB Course Candidates."
@@ -279,9 +281,9 @@ const courses = [
       "Three reflection sessions with your supervisor, the last one a short interview"
     ],
     details: [
-      "The Extended Essay is an independent research project on a student-selected topic approved by an AHS advisor.",
-      "Students learn to narrow a question, gather sources, manage drafts, and write in a formal academic style.",
-      "The final paper is 4,000 words and is required for diploma candidates.",
+      "The Extended Essay is an independent research project on a topic you choose, approved by an AHS advisor.",
+      "You learn to narrow a question, gather sources, manage drafts, and write in a formal academic style.",
+      "The final paper is up to 4,000 words and is required for diploma students.",
       "The Extended Essay is for diploma students only, not AHS IB Merit Scholars or IB Course Candidates."
     ],
   },
@@ -293,12 +295,12 @@ const courses = [
     assessments: [
       "No exam and no grade",
       "At least one CAS project, plus regular experiences in creativity, activity and service",
-      "A CAS portfolio with reflections, and three interviews with your CAS adviser"
+      "A CAS portfolio with reflections, and three interviews with your CAS advisor"
     ],
     details: [
       "CAS stands for creativity, activity, and service.",
-      "Students pursue meaningful experiences outside class and reflect on how those experiences shape their growth.",
-      "CAS helps students maintain balance and connect the diploma experience to their community.",
+      "You pursue meaningful experiences outside class and reflect on how they shape your growth.",
+      "CAS helps you maintain balance and connect the diploma experience to your community.",
       "CAS is for diploma students only, not AHS IB Merit Scholars or IB Course Candidates."
     ],
   },
