@@ -232,7 +232,7 @@ const courses = [
     details: [
       "Film SL introduces students to film analysis, creative exploration, and technical production at a much quicker pace than Film HL does.",
       "Students develop skills in areas such as directing, cinematography, editing, sound design, screenwriting, and analysis of films from around the world.",
-      "Taking other film courses such as Film 2 before taking this course is highly recommended."
+      "Film 1 and Film 2 are required before taking this course."
     ],
   },
   {
