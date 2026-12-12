@@ -67,7 +67,7 @@ const courses = [
     ],
     details: [
       "Spanish SL is a two-year language pathway for students continuing Spanish study at the year 3 and 4 level.",
-      "You can take the first year, IB Spanish SL 1 (though it will be called Spanish III Honors in your transcript), as a sophomore and finish year 2 in 11th or 12th grade. Additionally, you can start in 11th grade and finish in 12th.",
+      "You can take the first year, IB Spanish SL 1 (though it will be called Spanish III Honors in your transcript), as a sophomore and finish the second year in 11th or 12th grade. Additionally, you can start in 11th grade and finish in 12th.",
       "You strengthen your communication through reading, writing, speaking, listening, current events, culture, and authentic sources.",
       "The course supports global awareness and practical cross-cultural communication."
     ],
