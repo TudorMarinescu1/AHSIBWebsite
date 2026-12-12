@@ -22,6 +22,8 @@ const courses = [
     title: "IB English Literature SL",
     group: "Group 1: Studies in Language and Literature",
     level: "SL",
+    onlyYear: "12",
+    note: "Seniors only",
     assessments: [
       "Paper 1: guided literary analysis of one unseen passage (1 hr 15 min)",
       "Paper 2: comparative essay on two works you studied (1 hr 45 min)",
@@ -29,8 +31,8 @@ const courses = [
     ],
     details: [
       "English Literature SL offers a focused college-level study of literature, communication, literary interpretation, and analytical writing.",
-      "Students examine texts from different cultures and time periods while developing discussion and written argument skills.",
-      "Students should confirm the current grade-level availability with the IB coordinator before final scheduling."
+      "You examine texts from different cultures and time periods while developing discussion and written argument skills.",
+      "This class is only for seniors, so you take it in 12th grade."
     ],
   },
   {
@@ -56,6 +58,8 @@ const courses = [
     group: "Group 2: Language Acquisition",
     level: "SL",
     twoYear: true,
+    earlyStart: true,
+    note: "Can start in 10th grade",
     assessments: [
       "Paper 1: writing, one task of 250 to 400 words (1 hr 15 min)",
       "Paper 2: listening and reading",
@@ -63,7 +67,8 @@ const courses = [
     ],
     details: [
       "Spanish SL is a two-year language pathway for students continuing Spanish study at the year 3 and 4 level.",
-      "Students strengthen communication through reading, writing, speaking, listening, current events, culture, and authentic sources.",
+      "You can take the first year, IB Spanish SL 1, as a sophomore and finish in 11th grade, or start in 11th grade and finish in 12th.",
+      "You strengthen your communication through reading, writing, speaking, listening, current events, culture, and authentic sources.",
       "The course supports global awareness and practical cross-cultural communication."
     ],
   },
@@ -138,6 +143,7 @@ const courses = [
     id: "sehs-hl",
     title: "IB Sport Exercise and Health Science HL",
     group: "Group 4: Sciences",
+    note: "Requires KASMA and Kinesiology 1",
     level: "HL",
     twoYear: true,
     assessments: [
@@ -147,14 +153,15 @@ const courses = [
     ],
     details: [
       "SEHS explores the science behind athletic performance, personal health, movement, and physical well-being.",
-      "Students study physiological, biomechanical, psychological, mental, and nutritional factors that shape performance and long-term health.",
-      "Kinesiology 1 is mandatory for taking this course."
+      "You study physiological, biomechanical, psychological, mental, and nutritional factors that shape performance and long-term health.",
+      "KASMA (the AHS Kinesiology and Sports Medicine Academy) and Kinesiology 1 are required before taking this course."
     ],
   },
   {
     id: "sehs-sl",
     title: "IB Sport Exercise and Health Science SL",
     group: "Group 4: Sciences",
+    note: "Requires KASMA and Kinesiology 1",
     level: "SL",
     assessments: [
       "Paper 1: multiple choice and data-based questions (1 hr 30 min)",
@@ -163,8 +170,8 @@ const courses = [
     ],
     details: [
       "SEHS SL connects scientific inquiry to health, fitness, training, and athletic performance.",
-      "Students apply evidence-based thinking to personal fitness, community wellness, and healthier lifestyles.",
-      "Kinesiology 1 is mandatory for taking this course."
+      "You apply evidence-based thinking to personal fitness, community wellness, and healthier lifestyles.",
+      "KASMA (the AHS Kinesiology and Sports Medicine Academy) and Kinesiology 1 are required before taking this course."
     ],
   },
   {
@@ -324,6 +331,16 @@ const yearTabs = [...document.querySelectorAll("[data-show-year]")];
 let plan = loadPlan();
 let activeMobileYear = "11";
 
+// Undo and redo: copies of the plan from before and after each change. They
+// last until you leave the page.
+let currentPlan = JSON.stringify(plan);
+let undoSteps = [];
+let redoSteps = [];
+let typedSinceChange = false;
+
+// The grade a scheduled class is being dragged out of.
+let dragFrom = null;
+
 function tagClass(level) {
   if (level === "Core") return "core";
   if (level.includes("HL")) return "hl";
@@ -337,6 +354,12 @@ function getCourse(courseId) {
 // HL classes and the two-year SL pathways sit in both 11th and 12th grade.
 function isTwoYear(course) {
   return Boolean(course.twoYear || course.level.includes("HL"));
+}
+
+// A class with earlyStart (Spanish SL) can have its first year in 10th grade.
+// It then sits in 11th grade only, which is how the saved plan records it.
+function startedEarly(course) {
+  return Boolean(course.earlyStart && plan["11"].includes(course.id) && !plan["12"].includes(course.id));
 }
 
 // "Group 2: Language Acquisition" -> ["Group 2", "Language acquisition"].
@@ -559,11 +582,14 @@ function bankCard(course) {
       <div class="card-text">
         <strong>${keepLevel(course.title)}</strong>
         <span>${groupNumber} · ${groupTitle}</span>
+        ${course.note ? `<span class="card-note">${course.note}</span>` : ""}
       </div>
       <span class="card-level is-${tagClass(course.level)}">${course.level}</span>
       <div class="mobile-add-actions">
-        <button type="button" data-add-course="${course.id}" data-add-year="11" aria-label="Add ${course.title} to 11th grade">Add to 11th</button>
-        <button type="button" data-add-course="${course.id}" data-add-year="12" aria-label="Add ${course.title} to 12th grade">Add to 12th</button>
+        ${["11", "12"]
+          .filter((year) => !course.onlyYear || course.onlyYear === year)
+          .map((year) => `<button type="button" data-add-course="${course.id}" data-add-year="${year}" aria-label="Add ${course.title} to ${year}th grade">Add to ${year}th</button>`)
+          .join("")}
       </div>
     </div>
   `;
@@ -571,12 +597,15 @@ function bankCard(course) {
 
 function scheduledCard(course) {
   const [groupNumber] = groupParts(course.group);
-  const twoYear = isTwoYear(course);
+  const early = startedEarly(course);
+  const twoYear = isTwoYear(course) && !early;
+  const detail = early ? " · year 1 in 10th grade" : course.onlyYear ? ` · ${course.note.toLowerCase()}` : "";
   return `
     <div class="scheduled-card is-${tagClass(course.level)}${twoYear ? " is-two-year" : ""}" draggable="true" data-course-id="${course.id}">
       <strong>${keepLevel(course.title)}</strong>
       ${twoYear ? `<span class="card-years">Both years</span>` : ""}
-      <span class="card-meta">${course.level} · ${groupNumber}</span>
+      <span class="card-meta">${course.level} · ${groupNumber}${detail}</span>
+      ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Take it in 11th and 12th instead" : "Take year 1 in 10th grade instead"}</button>` : ""}
     </div>
   `;
 }
@@ -603,9 +632,10 @@ function renderSchedule() {
       .filter(Boolean);
     // Two-year classes go first, in the order they were added, so each one
     // lines up with its twin in the other grade.
+    const inBothYears = (item) => !item.type && isTwoYear(item) && !startedEarly(item);
     const ordered = [
-      ...scheduled.filter((item) => !item.type && isTwoYear(item)),
-      ...scheduled.filter((item) => item.type || !isTwoYear(item)),
+      ...scheduled.filter(inBothYears),
+      ...scheduled.filter((item) => !inBothYears(item)),
     ];
 
     zone.innerHTML = ordered.length
@@ -628,15 +658,59 @@ function cardFromEvent(event) {
 [bankList, ...dropzones].filter(Boolean).forEach((container) => {
   container.addEventListener("dragstart", (event) => {
     const card = cardFromEvent(event);
-    if (card) event.dataTransfer.setData("text/plain", card.dataset.courseId);
+    if (!card) return;
+    event.dataTransfer.setData("text/plain", card.dataset.courseId);
+    dragFrom = container.dataset.year || null;
+    showDropHint(getCourse(card.dataset.courseId));
   });
+  container.addEventListener("dragend", endDrag);
 });
+
+// Spanish SL: dragging the 12th grade card onto 11th means year 1 was in 10th
+// grade, and dragging it back to 12th puts it in both years. The drop space
+// says so while you drag.
+function showDropHint(course) {
+  if (!course || !course.earlyStart || !dragFrom) return;
+  if (startedEarly(course)) setDropText("12", "Drop here to take it in 11th and 12th");
+  else if (dragFrom === "12") setDropText("11", "Drop here to take year 1 in 10th grade");
+}
+
+function setDropText(year, text) {
+  const zone = dropzones.find((item) => item.dataset.year === year);
+  if (!zone) return;
+  zone.dataset.dropText = text;
+  const empty = zone.querySelector(".empty-message");
+  if (empty) empty.textContent = text;
+}
+
+function endDrag() {
+  dragFrom = null;
+  ["11", "12"].forEach((year) => setDropText(year, "Drop classes here"));
+}
 
 // Double-click a scheduled class to take it out of the plan.
 dropzones.forEach((zone) => {
   zone.addEventListener("dblclick", (event) => {
+    if (event.target.closest("button")) return;
     const card = cardFromEvent(event);
     if (card) removeFromPlan(card.dataset.courseId);
+  });
+
+  // "Take year 1 in 10th grade instead" on a class that can start early.
+  zone.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-early-start]");
+    if (!button) return;
+    const id = button.dataset.earlyStart;
+    if (startedEarly(getCourse(id))) {
+      plan["12"].push(id);
+    } else {
+      plan["12"] = plan["12"].filter((item) => item !== id);
+      activeMobileYear = "11";
+    }
+    renderSchedule();
+    // The cards were just re-drawn, so keep the keyboard where it was.
+    const next = document.querySelector(`.dropzone[data-year="11"] [data-early-start="${id}"]`);
+    if (next) next.focus({ preventScroll: true });
   });
 });
 
@@ -662,7 +736,8 @@ dropzones.forEach((zone) => {
   zone.addEventListener("drop", (event) => {
     event.preventDefault();
     zone.classList.remove("is-over");
-    addToPlan(event.dataTransfer.getData("text/plain"), zone.dataset.year);
+    addToPlan(event.dataTransfer.getData("text/plain"), zone.dataset.year, dragFrom);
+    endDrag();
   });
 });
 
@@ -701,10 +776,11 @@ if (bankList) {
     event.preventDefault();
     bankDropTarget.classList.remove("is-over");
     removeFromPlan(event.dataTransfer.getData("text/plain"));
+    endDrag();
   });
 }
 
-function addToPlan(courseId, year) {
+function addToPlan(courseId, year, from = null) {
   if (courseId.startsWith("custom-")) {
     plan["11"] = plan["11"].filter((id) => id !== courseId);
     plan["12"] = plan["12"].filter((id) => id !== courseId);
@@ -716,9 +792,17 @@ function addToPlan(courseId, year) {
   const course = getCourse(courseId);
   if (!course) return;
 
+  // Dropping the 12th grade card of a class like Spanish SL on 11th starts it
+  // in 10th grade; dropping it on 12th puts it back in both years.
+  const early = Boolean(course.earlyStart) && year === "11" && (from === "12" || startedEarly(course));
   removeFromPlan(courseId, false);
 
-  if (isTwoYear(course)) {
+  if (course.onlyYear) {
+    plan[course.onlyYear].push(courseId);
+    activeMobileYear = course.onlyYear;
+  } else if (early) {
+    plan["11"].push(courseId);
+  } else if (isTwoYear(course)) {
     plan["11"].push(courseId);
     plan["12"].push(courseId);
   } else {
@@ -764,6 +848,8 @@ function addCustomCourse(event) {
   renderSchedule();
 }
 
+const checkMark = `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M6.5 12.3 10.5 16.2 17.6 8.2" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="miter"/></svg>`;
+
 function renderChecks() {
   if (!checks) return;
 
@@ -787,22 +873,29 @@ function renderChecks() {
   if (hlCounter) hlCounter.textContent = `${Math.min(hlCount, hlTarget)}/${hlTarget}`;
   if (slCounter) slCounter.textContent = `${Math.min(slCount, slTarget)}/${slTarget}`;
 
+  // "Add English, a second language, and math", naming only what's missing.
+  const missing = (parts) => {
+    const names = parts.filter(([has]) => !has).map(([, name]) => name);
+    const last = names.pop();
+    return `Add ${names.length > 1 ? `${names.join(", ")}, and ` : names.length ? `${names[0]} and ` : ""}${last}`;
+  };
+
   const items = [
     { ok: selected.length >= 6, title: "Six IB subjects", detail: `${selected.length}/6 IB subjects selected` },
     { ok: hlCount >= 3 && hlCount <= 4, title: "HL requirement", detail: hlCount > 4 ? `${hlCount} HL courses selected; the diploma counts 3 or 4` : `${hlCount}/${hlTarget} HL courses selected (3 or 4)` },
     { ok: slCount >= slTarget, title: "SL target", detail: `${slCount}/${slTarget} SL courses selected (${slTarget} with ${hlTarget} HL)` },
-    { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: "English, second language, and math are represented" },
-    { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: "Individuals and Societies plus Science are represented" },
+    { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: hasLanguage && hasSecondLanguage && hasMath ? "English, a second language, and math are in your plan" : missing([[hasLanguage, "English"], [hasSecondLanguage, "a second language"], [hasMath, "math"]]) },
+    { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: groups.has("Group 3") && groups.has("Group 4") ? "Individuals and societies and a science are in your plan" : missing([[groups.has("Group 3"), "an individuals and societies class"], [groups.has("Group 4"), "a science"]]) },
     { ok: hasArts || selected.length >= 6, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : "Another IB subject can substitute for the arts group" },
     { ok: customCount > 0, title: "Open schedule space", detail: customCount ? `${customCount} AP, CP, or other course added` : "Add AP or CP courses if space remains" },
-    { ok: true, title: "Core required", detail: coreCourses.map((course) => course.title).join(", ") },
+    { untracked: true, title: "Core required", detail: "Theory of Knowledge, the Extended Essay, and CAS. Your plan doesn't track these." },
   ];
 
   checks.innerHTML = items
     .map(
       (item) => `
-        <div class="check ${item.ok ? "ok" : "warn"}">
-          <span class="check-icon">${item.ok ? "OK" : `<span aria-hidden="true">!</span><span class="sr-only">To do</span>`}</span>
+        <div class="check ${item.untracked ? "also" : item.ok ? "ok" : "warn"}">
+          <span class="check-icon">${item.untracked ? `<span aria-hidden="true">+</span><span class="sr-only">Also needed</span>` : item.ok ? `${checkMark}<span class="sr-only">Done</span>` : `<span aria-hidden="true">!</span><span class="sr-only">To do</span>`}</span>
           <strong>${item.title}</strong>
           <span class="check-detail">${item.detail}</span>
         </div>
@@ -811,18 +904,101 @@ function renderChecks() {
     .join("");
 }
 
+// Every change to the plan ends here, so this is also where undo steps are kept.
 function savePlan() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(plan));
+  const next = JSON.stringify(plan);
+  if (next !== currentPlan) {
+    undoSteps.push(currentPlan);
+    redoSteps = [];
+    currentPlan = next;
+    typedSinceChange = false;
+  }
+  localStorage.setItem(STORAGE_KEY, next);
+  updateHistoryButtons();
+}
+
+/* ---------- Undo and redo ----------
+   The Undo and Redo buttons, plus Cmd+Z, Cmd+Y and Shift+Cmd+Z on a Mac, and
+   Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z on Windows, ChromeOS and Linux. */
+const undoButton = document.querySelector("#undoPlan");
+const redoButton = document.querySelector("#redoPlan");
+const historyStatus = document.querySelector("#historyStatus");
+const isApple = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
+
+// aria-disabled, not disabled, so the keyboard stays on the button after the last step.
+function updateHistoryButtons() {
+  if (undoButton) undoButton.setAttribute("aria-disabled", String(!undoSteps.length));
+  if (redoButton) redoButton.setAttribute("aria-disabled", String(!redoSteps.length));
+}
+
+function stepHistory(direction) {
+  const [from, to] = direction === "undo" ? [undoSteps, redoSteps] : [redoSteps, undoSteps];
+  if (!from.length) {
+    if (historyStatus) historyStatus.textContent = `Nothing to ${direction}.`;
+    return;
+  }
+  const before = plan;
+  to.push(currentPlan);
+  currentPlan = from.pop();
+  plan = JSON.parse(currentPlan);
+  typedSinceChange = false;
+
+  // Phones show one grade at a time, so switch to the one that changed.
+  const changed = ["11", "12"].filter((year) => JSON.stringify(before[year]) !== JSON.stringify(plan[year]));
+  if (changed.length === 1) activeMobileYear = changed[0];
+
+  renderBank();
+  renderSchedule();
+  if (historyStatus) historyStatus.textContent = direction === "undo" ? "Change undone." : "Change redone.";
+}
+
+if (undoButton && redoButton) {
+  undoButton.addEventListener("click", () => stepHistory("undo"));
+  redoButton.addEventListener("click", () => stepHistory("redo"));
+  const key = isApple ? "Cmd" : "Ctrl";
+  undoButton.title = `Undo (${key}+Z)`;
+  redoButton.title = `Redo (${key}+Y)`;
+  undoButton.setAttribute("aria-keyshortcuts", isApple ? "Meta+Z" : "Control+Z");
+  redoButton.setAttribute("aria-keyshortcuts", isApple ? "Meta+Y Meta+Shift+Z" : "Control+Y Control+Shift+Z");
+  const hint = document.querySelector("#undoHint");
+  if (hint) hint.textContent = ` ${key}+Z undoes a change and ${key}+Y redoes it.`;
+
+  const isTextBox = (element) => Boolean(element && element.matches("input, textarea"));
+  document.addEventListener("input", (event) => {
+    if (isTextBox(event.target)) typedSinceChange = true;
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const command = isApple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
+    if (!command || event.altKey) return;
+    // Keyboards in other alphabets report another letter, so go by the key's place.
+    const letter = /^[a-z]$/i.test(event.key) ? event.key.toLowerCase() : event.code.replace("Key", "").toLowerCase();
+    const direction = letter === "z" ? (event.shiftKey ? "redo" : "undo") : letter === "y" && !event.shiftKey ? "redo" : null;
+    if (!direction) return;
+    // Right after typing in a box, the shortcut undoes the typing as usual.
+    if (isTextBox(document.activeElement) && typedSinceChange) return;
+    if (document.querySelector("dialog[open]")) return;
+    event.preventDefault();
+    stepHistory(direction);
+  });
 }
 
 function normalizePlan(saved) {
   const base = { 11: [], 12: [], custom: [] };
   if (!saved || typeof saved !== "object") return base;
-  return {
+  const clean = {
     11: Array.isArray(saved["11"]) ? saved["11"].filter((id) => id !== "chinese-hl") : [],
     12: Array.isArray(saved["12"]) ? saved["12"].filter((id) => id !== "chinese-hl") : [],
     custom: Array.isArray(saved.custom) ? saved.custom : [],
   };
+  // Plans saved before a class was limited to one grade move it there.
+  plannerCourses.filter((course) => course.onlyYear).forEach(({ id, onlyYear }) => {
+    const otherYear = onlyYear === "12" ? "11" : "12";
+    if (!clean[otherYear].includes(id)) return;
+    clean[otherYear] = clean[otherYear].filter((item) => item !== id);
+    if (!clean[onlyYear].includes(id)) clean[onlyYear].push(id);
+  });
+  return clean;
 }
 
 function loadPlan() {
@@ -868,15 +1044,16 @@ if (customCourseName) {
 const resetPlanButton = document.querySelector("#resetPlan");
 if (resetPlanButton) {
   resetPlanButton.addEventListener("click", async () => {
-    // The plan is saved in the browser, so clearing it can't be undone. Ask
-    // first, in the site's own popup (siteDialog, navigation.js).
+    // Undo only lasts until you leave the page, so ask first, in the site's
+    // own popup (siteDialog, navigation.js).
     const hasPlan = plan["11"].length || plan["12"].length || plan.custom.length;
     if (hasPlan) {
       const ok = await window.siteDialog.confirm({
         title: "Clear your whole plan?",
-        message: "Every class in 11th and 12th grade will be removed. This can't be undone.",
+        message: "Every class in 11th and 12th grade will be removed. You can bring them back with Undo until you leave this page.",
         confirmLabel: "Clear plan",
         cancelLabel: "Keep my plan",
+        danger: true,
       });
       if (!ok) return;
     }

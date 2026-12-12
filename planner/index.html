@@ -23,13 +23,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=highlight-2">
+    <link rel="stylesheet" href="../styles.css?v=danger-1">
     <!-- Hides the main heading until motion.js raises it word by word (styles.css, "Motion"). -->
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("heading-rise");</script>
     <script src="../site.js?v=jump-1" defer></script>
-    <link rel="stylesheet" href="planner.css?v=select-1">
+    <link rel="stylesheet" href="planner.css?v=checks-2">
     <link rel="stylesheet" href="../navigation.css?v=revamp-2">
-    <script src="../navigation.js?v=select-1" defer></script>
+    <script src="../navigation.js?v=danger-1" defer></script>
     <script src="../motion.js?v=motion-2" defer></script>
   </head>
   <body>
@@ -56,7 +56,7 @@
             <button class="button secondary" type="submit">Add</button>
             <p class="field-error" id="customCourseError" role="alert" hidden>Type the name of a class first, like AP Government.</p>
           </form>
-          <div class="tool-buttons"><button class="button secondary" id="resetPlan" type="button">Reset</button><button class="button solid" id="printPlan" type="button">Print</button></div>
+          <div class="tool-buttons"><button class="button secondary icon-button" id="undoPlan" type="button" aria-label="Undo" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 4 9l5 5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10"/></svg></button><button class="button secondary icon-button" id="redoPlan" type="button" aria-label="Redo" aria-disabled="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 4 5 5-5 5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H14"/></svg></button><button class="button danger" id="resetPlan" type="button">Reset</button><button class="button solid icon-button" id="printPlan" type="button" aria-label="Print" title="Print"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5"/><path d="M7 17H3V8h18v9h-4"/><path d="M7 14h10v7H7z"/></svg></button><span class="visually-hidden" id="historyStatus" role="status"></span></div>
         </div>
       </section>
       <section class="band plan-summary">
@@ -77,12 +77,12 @@
         <div class="planner-layout">
           <aside class="course-bank" aria-label="Draggable course list">
             <h3>Available IB classes <span class="bank-count" id="bankCount"></span></h3>
-            <p>Drag a class into a grade column, or use the add buttons on mobile. Double-click any scheduled class to remove it.</p>
+            <p>Drag a class into a grade column, or use the add buttons on mobile. Double-click any scheduled class to remove it.<span class="undo-hint" id="undoHint"></span></p>
             <div id="bankList" class="bank-list"></div>
           </aside>
           <div class="schedule-board" role="group" aria-label="Two year schedule">
-            <div class="grade-column"><div class="grade-heading"><h3>11th grade</h3><span>IB year 1</span></div><div class="dropzone" data-year="11" aria-label="11th grade courses"></div></div>
-            <div class="grade-column"><div class="grade-heading"><h3>12th grade</h3><span>IB year 2</span></div><div class="dropzone" data-year="12" aria-label="12th grade courses"></div></div>
+            <div class="grade-column"><div class="grade-heading"><h3>11th grade</h3><span>IB year 1</span></div><div class="dropzone" data-year="11" data-drop-text="Drop classes here" aria-label="11th grade courses"></div></div>
+            <div class="grade-column"><div class="grade-heading"><h3>12th grade</h3><span>IB year 2</span></div><div class="dropzone" data-year="12" data-drop-text="Drop classes here" aria-label="12th grade courses"></div></div>
           </div>
         </div>
       </section>
@@ -115,6 +115,6 @@
         <a class="footer-top" href="#">Back to top &uarr;</a>
       </div>
     </footer>
-    <script src="../app.js?v=content-3"></script>
+    <script src="../app.js?v=content-9"></script>
   </body>
 </html>
