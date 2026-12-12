@@ -139,10 +139,6 @@ main p {
   text-underline-offset: 0.16em;
 }
 
-.grp h3 a:hover {
-  color: var(--blue);
-}
-
 .grp ul {
   margin: 0 0 14px;
   padding: 0;

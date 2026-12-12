@@ -348,6 +348,7 @@
 .faq-item[open] {
   margin-bottom: 6px;
   padding: 0 clamp(18px, 2.4vw, 28px);
+  --highlight: #fff; /* Links in the answer: white highlighter on gold. */
   background: var(--gold);
   border-bottom-color: transparent;
 }
@@ -423,11 +424,6 @@
   font-weight: 700;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-}
-
-.faq-a a:hover,
-.faq-a a:focus-visible {
-  text-decoration-thickness: 3px;
 }
 
 .faq-a a:focus-visible {
