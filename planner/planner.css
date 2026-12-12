@@ -499,8 +499,8 @@
   color: var(--green);
 }
 
-/* Needed, but the plan doesn't track it: a + in a plain circle. */
-.check.also .check-icon {
+/* Suggested or needed outside the tracked checks: a + in a plain circle. */
+.check.plus .check-icon {
   display: inline-flex;
   width: 30px;
   height: 30px;
@@ -561,7 +561,7 @@
   }
 
   .check.ok .check-icon,
-  .check.also .check-icon,
+  .check.plus .check-icon,
   .check.warn .check-icon {
     align-self: start;
   }

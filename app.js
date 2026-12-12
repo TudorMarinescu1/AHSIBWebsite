@@ -357,9 +357,9 @@ function isTwoYear(course) {
 }
 
 // A class with earlyStart (Spanish SL) can have its first year in 10th grade.
-// It then sits in 11th grade only, which is how the saved plan records it.
+// It then sits in one grade column only, wherever the user places its card.
 function startedEarly(course) {
-  return Boolean(course.earlyStart && plan["11"].includes(course.id) && !plan["12"].includes(course.id));
+  return Boolean(course.earlyStart && plan["11"].includes(course.id) !== plan["12"].includes(course.id));
 }
 
 // "Group 2: Language Acquisition" -> ["Group 2", "Language acquisition"].
@@ -599,7 +599,7 @@ function scheduledCard(course) {
   const [groupNumber] = groupParts(course.group);
   const early = startedEarly(course);
   const twoYear = isTwoYear(course) && !early;
-  const detail = early ? " · year 1 in 10th grade" : course.onlyYear ? ` · ${course.note.toLowerCase()}` : "";
+  const detail = early ? " · first year in 10th grade" : course.onlyYear ? ` · ${course.note.toLowerCase()}` : "";
   return `
     <div class="scheduled-card is-${tagClass(course.level)}${twoYear ? " is-two-year" : ""}" draggable="true" data-course-id="${course.id}">
       <strong>${keepLevel(course.title)}</strong>
@@ -668,13 +668,14 @@ function cardFromEvent(event) {
   container.addEventListener("dragend", endDrag);
 });
 
-// Spanish SL: dragging the 12th grade card onto 11th means year 1 was in 10th
-// grade, and dragging it back to 12th puts it in both years. The drop space
-// says so while you drag.
+// Spanish SL: dragging its 12th grade card onto 11th starts the first year in
+// 10th grade. Once early, its card can move between grade columns without
+// changing the two-year drop space label.
 function showDropHint(course) {
   if (!course || !course.earlyStart || !dragFrom) return;
-  if (startedEarly(course)) setDropText("12", "Drop here to take it in 11th and 12th");
-  else if (dragFrom === "12") setDropText("11", "Drop here to take year 1 in 10th grade");
+  if (!startedEarly(course) && dragFrom === "12") {
+    setDropText("11", "Drop here to take the first year in 10th grade");
+  }
 }
 
 function setDropText(year, text) {
@@ -698,20 +699,21 @@ dropzones.forEach((zone) => {
     if (card) removeFromPlan(card.dataset.courseId);
   });
 
-  // "Take year 1 in 10th grade instead" on a class that can start early.
+  // "Take the first year in 10th grade instead" on a class that can start early.
   zone.addEventListener("click", (event) => {
     const button = event.target.closest("[data-early-start]");
     if (!button) return;
     const id = button.dataset.earlyStart;
     if (startedEarly(getCourse(id))) {
-      plan["12"].push(id);
+      if (!plan["11"].includes(id)) plan["11"].push(id);
+      if (!plan["12"].includes(id)) plan["12"].push(id);
     } else {
       plan["12"] = plan["12"].filter((item) => item !== id);
       activeMobileYear = "11";
     }
     renderSchedule();
     // The cards were just re-drawn, so keep the keyboard where it was.
-    const next = document.querySelector(`.dropzone[data-year="11"] [data-early-start="${id}"]`);
+    const next = document.querySelector(`.dropzone [data-early-start="${id}"]`);
     if (next) next.focus({ preventScroll: true });
   });
 });
@@ -794,16 +796,16 @@ function addToPlan(courseId, year, from = null) {
   const course = getCourse(courseId);
   if (!course) return;
 
-  // Dropping the 12th grade card of a class like Spanish SL on 11th starts it
-  // in 10th grade; dropping it on 12th puts it back in both years.
-  const early = Boolean(course.earlyStart) && year === "11" && (from === "12" || startedEarly(course));
+  // Dropping a regular Spanish SL card from 12th onto 11th starts it in 10th.
+  // Once early, dragging its card keeps it early in whichever grade you drop it.
+  const early = Boolean(course.earlyStart) && (startedEarly(course) || (year === "11" && from === "12"));
   removeFromPlan(courseId, false);
 
   if (course.onlyYear) {
     plan[course.onlyYear].push(courseId);
     activeMobileYear = course.onlyYear;
   } else if (early) {
-    plan["11"].push(courseId);
+    plan[year].push(courseId);
   } else if (isTwoYear(course)) {
     plan["11"].push(courseId);
     plan["12"].push(courseId);
@@ -889,15 +891,15 @@ function renderChecks() {
     { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: hasLanguage && hasSecondLanguage && hasMath ? "English, a second language, and math are in your plan" : missing([[hasLanguage, "English"], [hasSecondLanguage, "a second language"], [hasMath, "math"]]) },
     { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: groups.has("Group 3") && groups.has("Group 4") ? "Individuals and societies and a science are in your plan" : missing([[groups.has("Group 3"), "an individuals and societies class"], [groups.has("Group 4"), "a science"]]) },
     { ok: hasArts || selected.length >= 6, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : "Another IB subject can substitute for the arts group" },
-    { ok: customCount > 0, title: "Open schedule space", detail: customCount ? `${customCount} AP, CP, or other course added` : "Add AP or CP courses if space remains" },
-    { untracked: true, title: "Core required", detail: "Theory of Knowledge, the Extended Essay, and CAS. Your plan doesn't track these." },
+    { plus: true, optional: true, title: "Open schedule space", detail: customCount ? `${customCount} AP, CP, or other course added` : "Add AP or CP courses if space remains" },
+    { plus: true, title: "Core required", detail: "Theory of Knowledge, the Extended Essay, and CAS. Your plan doesn't track these." },
   ];
 
   checks.innerHTML = items
     .map(
       (item) => `
-        <div class="check ${item.untracked ? "also" : item.ok ? "ok" : "warn"}">
-          <span class="check-icon">${item.untracked ? `<span aria-hidden="true">+</span><span class="sr-only">Also needed</span>` : item.ok ? `${checkMark}<span class="sr-only">Done</span>` : `<span aria-hidden="true">!</span><span class="sr-only">To do</span>`}</span>
+        <div class="check ${item.plus ? "plus" : item.ok ? "ok" : "warn"}">
+          <span class="check-icon">${item.plus ? `<span aria-hidden="true">+</span><span class="sr-only">${item.optional ? "Suggested option" : "Also needed"}</span>` : item.ok ? `${checkMark}<span class="sr-only">Done</span>` : `<span aria-hidden="true">!</span><span class="sr-only">To do</span>`}</span>
           <strong>${item.title}</strong>
           <span class="check-detail">${item.detail}</span>
         </div>
