@@ -70,7 +70,7 @@ main p {
    its own padding so its big terms stay level with HL and SL. */
 .eq-core {
   --core-pad: clamp(14px, 1.8vw, 24px);
-  --highlight: #fff;
+  --highlight: var(--gold-deep);
   flex: 0 0 auto;
   margin-top: calc(var(--core-pad) * -1);
   padding: var(--core-pad);

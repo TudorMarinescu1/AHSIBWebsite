@@ -13,6 +13,7 @@
   --navy: #0b1aa0;
   --blue: #0b1aa0;
   --gold: #ffc72c;
+  --gold-deep: #f09a00;
   --green: #1d7a55;
   --red: #b84a4a;
   --shadow: 0 18px 50px rgba(13, 13, 18, 0.12);
@@ -67,7 +68,7 @@ a {
    highlighter draws across the words from left to right on hover or keyboard
    focus, like a real highlighter, and wipes off the same way when you leave.
    The text turns ink so it reads on gold (even on a blue band). On blocks
-   that are already gold the highlighter is white (--highlight, below).
+   that are already gold the highlighter is a deeper gold (--highlight, below).
    The trick: at rest the color is anchored right with no width; on hover it
    jumps to the left anchor and grows, and only the width animates.
    It's 84% of the line's box, not 100%: the font's box is taller than the
@@ -868,7 +869,7 @@ main:focus {
   padding: clamp(26px, 3vw, 36px);
 }
 
-.block.gold { background: var(--gold); --highlight: #fff; }
+.block.gold { background: var(--gold); --highlight: var(--gold-deep); }
 .block.blue { background: var(--blue); color: #fff; }
 .block.ink { background: var(--ink); color: #fff; }
 
@@ -884,7 +885,7 @@ main:focus {
 }
 
 .band {
-  --highlight: #fff;
+  --highlight: var(--gold-deep);
   color: var(--ink);
   background: var(--gold);
 }
