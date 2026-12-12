@@ -23,6 +23,7 @@
 .presidents {
   padding-top: clamp(48px, 5vw, 64px);
   padding-bottom: clamp(56px, 5.6vw, 72px);
+  --highlight: #fff;
   background: var(--gold);
 }
 
@@ -99,9 +100,10 @@
   transition: color 0.2s ease;
 }
 
+/* The highlighter (styles.css) covers the words, so the line under them goes. */
 .presidents-list a:hover,
 .presidents-list a:focus-visible {
-  color: var(--blue);
+  border-bottom-color: transparent;
 }
 
 /* Everyone else, on blue: role on the left, names set big. */

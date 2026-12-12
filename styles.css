@@ -63,36 +63,40 @@ a {
   color: inherit;
 }
 
-/* Underlined links in the text: a gold highlighter draws across the words
-   from left to right on hover or keyboard focus, like a real highlighter,
-   and wipes off the same way when you leave. The text turns ink so it reads
-   on gold (even on a blue band). The trick: at rest the gold is anchored
-   right with no width; on hover it jumps to the left anchor and grows, and
-   only the width animates. Only links inside a sentence get it (links in headings turn blue, below);
-   buttons, pills, block links and big lists keep their own hovers. */
-main :is(p, small) > a:not([class]):not(.hero a, .crumb a) {
-  background: linear-gradient(var(--gold), var(--gold)) right bottom / 0 100% no-repeat;
+/* Every underlined link in the text, headings and the footer sentence: a gold
+   highlighter draws across the words from left to right on hover or keyboard
+   focus, like a real highlighter, and wipes off the same way when you leave.
+   The text turns ink so it reads on gold (even on a blue band). On blocks
+   that are already gold the highlighter is white (--highlight, below).
+   The trick: at rest the color is anchored right with no width; on hover it
+   jumps to the left anchor and grows, and only the width animates.
+   It's 84% of the line's box, not 100%: the font's box is taller than the
+   space between lines in big headings, so a full-height bar on the second
+   line covered the bottoms of letters like g and p on the line above.
+   Buttons, pills, block links and big lists keep their own hovers. */
+:is(
+  main :is(p, small, li, td, dd, h2, h3) > a:not([class]),
+  .hero .grade-note a,
+  .hero-link,
+  .site-footer .footer-ask a
+):not(.crumb a, .biglist a, .faq-index a, .group-jump a) {
+  background: linear-gradient(var(--highlight, var(--gold)), var(--highlight, var(--gold))) right bottom / 0 84% no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   transition: background-size 0.35s ease-out, color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-main :is(p, small) > a:not([class]):not(.hero a, .crumb a):is(:hover, :focus-visible) {
+:is(
+  main :is(p, small, li, td, dd, h2, h3) > a:not([class]),
+  .hero .grade-note a,
+  .hero-link,
+  .site-footer .footer-ask a
+):not(.crumb a, .biglist a, .faq-index a, .group-jump a):is(:hover, :focus-visible) {
   background-position: left bottom;
-  background-size: 100% 100%;
+  background-size: 100% 84%;
   color: var(--ink);
   text-decoration-color: transparent;
-}
-
-/* Links that are headings (the subject groups on the Diploma page, "internal
-   assessment" on the Certificate page) turn royal blue instead, so a big
-   heading doesn't become a big gold bar. */
-main h3 > a:not([class]) {
-  transition: color 0.2s ease;
-}
-
-main h3 > a:not([class]):is(:hover, :focus-visible) {
-  color: var(--blue);
+  text-shadow: none; /* The homepage photo text has one; it blurs on gold. */
 }
 
 /* Links to a spot on a page (diploma/index.html#tok) stop below the top bar. */
@@ -864,7 +868,7 @@ main:focus {
   padding: clamp(26px, 3vw, 36px);
 }
 
-.block.gold { background: var(--gold); }
+.block.gold { background: var(--gold); --highlight: #fff; }
 .block.blue { background: var(--blue); color: #fff; }
 .block.ink { background: var(--ink); color: #fff; }
 
@@ -880,11 +884,13 @@ main:focus {
 }
 
 .band {
+  --highlight: #fff;
   color: var(--ink);
   background: var(--gold);
 }
 
 .band.blue {
+  --highlight: var(--gold);
   color: #fff;
   background: var(--blue);
 }
@@ -1064,25 +1070,14 @@ body > main {
 
 /* The two links in the footer sentence are the words themselves ("Email
    Todd Shipley", "IB Student Board"), not buttons: a gold underline marks
-   them, and the same gold highlighter as links in the page draws across
-   them on hover or keyboard focus. */
+   them, and they get the same gold highlighter as links in the page (near
+   the top of this file). */
 .site-footer .footer-ask a {
   color: #fff;
   text-decoration: underline;
   text-decoration-color: var(--gold);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.12em;
-  background: linear-gradient(var(--gold), var(--gold)) right bottom / 0 100% no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 0.35s ease-out, color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-.site-footer .footer-ask a:is(:hover, :focus-visible) {
-  background-position: left bottom;
-  background-size: 100% 100%;
-  color: var(--ink);
-  text-decoration-color: transparent;
 }
 
 .footer-row {
