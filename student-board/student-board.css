@@ -23,7 +23,7 @@
 .presidents {
   padding-top: clamp(48px, 5vw, 64px);
   padding-bottom: clamp(56px, 5.6vw, 72px);
-  --highlight: #fff;
+  --highlight: var(--gold-deep);
   background: var(--gold);
 }
 
