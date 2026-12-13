@@ -107,8 +107,9 @@
   margin-top: clamp(40px, 4.5vw, 56px);
   padding: clamp(32px, 4vw, 56px) var(--header-pad-x);
   overflow-x: clip;
-  background: #fff;
-  border-top: 1px solid var(--ink);
+  background: #fbfcfe;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .commitments-frame {
@@ -117,7 +118,7 @@
 
 .commitments-frame .stage {
   /* Leave room for the sticky header and the commitments heading. */
-  grid-template-columns: minmax(45px, 190px) minmax(0, min(820px, calc(100svh - 210px))) minmax(45px, 190px);
+  grid-template-columns: minmax(45px, 160px) minmax(0, min(820px, calc(100svh - 210px))) minmax(45px, 160px);
   justify-content: space-evenly;
   gap: 0;
   height: auto;
