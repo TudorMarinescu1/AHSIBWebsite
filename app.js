@@ -885,7 +885,8 @@ function renderChecks() {
   const customCount = plan.custom.length;
   const hasArts = selected.some((course) => course.group.includes("Group 6"));
   const hasMath = selected.some((course) => course.group.includes("Group 5"));
-  const hasLanguage = selected.some((course) => course.group.includes("Group 1"));
+  const hasEnglishHL = selected.some((course) => course.id === "english-hl");
+  const hasEnglishSL = selected.some((course) => course.id === "english-sl");
   const hasSecondLanguage = selected.some((course) => course.group.includes("Group 2"));
   const substituteGroups = new Map();
   selected.forEach((course) => {
@@ -908,6 +909,18 @@ function renderChecks() {
     return `Add ${names.length > 1 ? `${names.join(", ")}, and ` : names.length ? `${names[0]} and ` : ""}${last}`;
   };
 
+  const anchorsOk = hasEnglishHL && hasSecondLanguage && hasMath;
+  const otherAnchors = [[hasSecondLanguage, "a second language"], [hasMath, "math"]];
+  let anchorsDetail;
+  if (anchorsOk) {
+    anchorsDetail = "English Literature HL, a second language, and math are in your plan";
+  } else if (!hasEnglishHL && hasEnglishSL) {
+    anchorsDetail = "Replace English Literature SL with English Literature HL.";
+    if (!hasSecondLanguage || !hasMath) anchorsDetail += ` ${missing(otherAnchors)}.`;
+  } else {
+    anchorsDetail = missing([[hasEnglishHL, "English Literature HL"], ...otherAnchors]);
+  }
+
   const items = [
     {
       ok: selected.length >= 6 && !duplicateSubjects.size,
@@ -918,7 +931,7 @@ function renderChecks() {
     },
     { ok: hlCount >= 3 && hlCount <= 4, title: "HL requirement", detail: hlCount > 4 ? `${hlCount} HL courses selected; the diploma counts 3 or 4` : `${hlCount}/${hlTarget} HL courses selected (3 or 4)` },
     { ok: slCount >= slTarget, title: "SL target", detail: `${slCount}/${slTarget} SL courses selected (${slTarget} with ${hlTarget} HL)` },
-    { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: hasLanguage && hasSecondLanguage && hasMath ? "English, a second language, and math are in your plan" : missing([[hasLanguage, "English"], [hasSecondLanguage, "a second language"], [hasMath, "math"]]) },
+    { ok: anchorsOk, title: "Required anchors", detail: anchorsDetail },
     { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: groups.has("Group 3") && groups.has("Group 4") ? "Individuals and societies and a science are in your plan" : missing([[groups.has("Group 3"), "an individuals and societies class"], [groups.has("Group 4"), "a science"]]) },
     { ok: hasArts || hasArtsSubstitution, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : hasArtsSubstitution ? "More than one course is selected in the same subject group" : "Add an arts course or another subject from a group already in your plan" },
     { plus: true, optional: true, title: "Open schedule space", detail: customCount ? `${customCount} AP, CP, or other course added` : "Add AP or CP courses if space remains" },
