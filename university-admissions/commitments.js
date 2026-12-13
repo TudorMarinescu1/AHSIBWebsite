@@ -537,7 +537,7 @@ const globes = (() => {
 
   // Read the map's pixels once.
   const source = new Image();
-  source.src = 'earth.svg?v=1';
+  source.src = 'earth.svg?v=3';
   source.decode().then(() => {
     const canvas = document.createElement('canvas');
     canvas.width = MAP_W;
