@@ -3,6 +3,7 @@ const courses = [
     id: "english-hl",
     title: "IB English Literature HL",
     group: "Group 1: Studies in Language and Literature",
+    note: "Required for IB Diploma students",
     level: "HL",
     twoYear: true,
     assessments: [
@@ -14,7 +15,7 @@ const courses = [
     details: [
       "A two-year literature sequence centered on close reading, literary discussion, writing, oral analysis, and global works in translation.",
       "You practice building arguments from textual evidence and preparing polished analytical work over time.",
-      "Because it is an HL course, it occupies both junior and senior year in the planner."
+      "This course is required for students pursuing the IB Diploma."
     ],
   },
   {
@@ -144,7 +145,7 @@ const courses = [
     id: "sehs-hl",
     title: "IB Sport Exercise and Health Science HL",
     group: "Group 4: Sciences",
-    note: "Requires KASMA and Kinesiology 1",
+    note: "Requires Kinesiology 1",
     level: "HL",
     twoYear: true,
     assessments: [
@@ -155,14 +156,14 @@ const courses = [
     details: [
       "SEHS explores the science behind athletic performance, personal health, movement, and physical well-being.",
       "You study physiological, biomechanical, psychological, mental, and nutritional factors that shape performance and long-term health.",
-      "KASMA (the AHS Kinesiology and Sports Medicine Academy) and Kinesiology 1 are required before taking this course."
+      "Kinesiology 1 is required before taking this course, or it can be taken concurrently."
     ],
   },
   {
     id: "sehs-sl",
     title: "IB Sport Exercise and Health Science SL",
     group: "Group 4: Sciences",
-    note: "Requires KASMA and Kinesiology 1",
+    note: "Requires Kinesiology 1",
     level: "SL",
     assessments: [
       "Paper 1: multiple choice and data-based questions (1 hr 30 min)",
@@ -172,7 +173,7 @@ const courses = [
     details: [
       "SEHS SL connects scientific inquiry to health, fitness, training, and athletic performance.",
       "You apply evidence-based thinking to personal fitness, community wellness, and healthier lifestyles.",
-      "KASMA (the AHS Kinesiology and Sports Medicine Academy) and Kinesiology 1 are required before taking this course."
+      "Kinesiology 1 is required before taking this course, or it can be taken concurrently."
     ],
   },
   {
@@ -225,13 +226,14 @@ const courses = [
       "Film HL develops you as both an interpreter and a maker of film texts.",
       "You combine theoretical study with practical production, refining the knowledge, skills, and habits needed for the art form.",
       "The two-year HL sequence gives you a deeper foundation for further study in film or media.",
-      "Film 1 and Film 2 aren't required before taking this course."
+      "Any student, regardless of film experience, can take this course."
     ],
   },
   {
     id: "film-sl",
     title: "IB Film SL",
     group: "Group 6: The Arts",
+    note: "Requires Film 1 and Film 2",
     level: "SL",
     assessments: [
       "Textual analysis: up to 1,750 words on a film extract",
@@ -883,7 +885,8 @@ function renderChecks() {
   const customCount = plan.custom.length;
   const hasArts = selected.some((course) => course.group.includes("Group 6"));
   const hasMath = selected.some((course) => course.group.includes("Group 5"));
-  const hasLanguage = selected.some((course) => course.group.includes("Group 1"));
+  const hasEnglishHL = selected.some((course) => course.id === "english-hl");
+  const hasEnglishSL = selected.some((course) => course.id === "english-sl");
   const hasSecondLanguage = selected.some((course) => course.group.includes("Group 2"));
   const substituteGroups = new Map();
   selected.forEach((course) => {
@@ -906,6 +909,18 @@ function renderChecks() {
     return `Add ${names.length > 1 ? `${names.join(", ")}, and ` : names.length ? `${names[0]} and ` : ""}${last}`;
   };
 
+  const anchorsOk = hasEnglishHL && hasSecondLanguage && hasMath;
+  const otherAnchors = [[hasSecondLanguage, "a second language"], [hasMath, "math"]];
+  let anchorsDetail;
+  if (anchorsOk) {
+    anchorsDetail = "English Literature HL, a second language, and math are in your plan";
+  } else if (!hasEnglishHL && hasEnglishSL) {
+    anchorsDetail = "Replace English Literature SL with English Literature HL.";
+    if (!hasSecondLanguage || !hasMath) anchorsDetail += ` ${missing(otherAnchors)}.`;
+  } else {
+    anchorsDetail = missing([[hasEnglishHL, "English Literature HL"], ...otherAnchors]);
+  }
+
   const items = [
     {
       ok: selected.length >= 6 && !duplicateSubjects.size,
@@ -916,7 +931,7 @@ function renderChecks() {
     },
     { ok: hlCount >= 3 && hlCount <= 4, title: "HL requirement", detail: hlCount > 4 ? `${hlCount} HL courses selected; the diploma counts 3 or 4` : `${hlCount}/${hlTarget} HL courses selected (3 or 4)` },
     { ok: slCount >= slTarget, title: "SL target", detail: `${slCount}/${slTarget} SL courses selected (${slTarget} with ${hlTarget} HL)` },
-    { ok: hasLanguage && hasSecondLanguage && hasMath, title: "Required anchors", detail: hasLanguage && hasSecondLanguage && hasMath ? "English, a second language, and math are in your plan" : missing([[hasLanguage, "English"], [hasSecondLanguage, "a second language"], [hasMath, "math"]]) },
+    { ok: anchorsOk, title: "Required anchors", detail: anchorsDetail },
     { ok: groups.has("Group 3") && groups.has("Group 4"), title: "Humanities and science", detail: groups.has("Group 3") && groups.has("Group 4") ? "Individuals and societies and a science are in your plan" : missing([[groups.has("Group 3"), "an individuals and societies class"], [groups.has("Group 4"), "a science"]]) },
     { ok: hasArts || hasArtsSubstitution, title: "Arts or substitution", detail: hasArts ? "Arts course selected" : hasArtsSubstitution ? "More than one course is selected in the same subject group" : "Add an arts course or another subject from a group already in your plan" },
     { plus: true, optional: true, title: "Open schedule space", detail: customCount ? `${customCount} AP, CP, or other course added` : "Add AP or CP courses if space remains" },
