@@ -272,8 +272,25 @@ function makeSystem(classData, miniature = false) {
     line.className = 'orbit';
     line.style.width = `${radius * 2}%`;
     line.style.height = `${radius * 2}%`;
-    line.dataset.radius = radius;
     system.append(line);
+  }
+  // Only the strokes are hit targets: a touch on a ring claims the gesture,
+  // but touching the empty space between rings can still scroll the page.
+  if (!miniature) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const grabbers = document.createElementNS(svgNS, 'svg');
+    grabbers.setAttribute('class', 'orbit-grabbers');
+    grabbers.setAttribute('viewBox', '0 0 100 100');
+    grabbers.setAttribute('aria-hidden', 'true');
+    radii.forEach((radius, ring) => {
+      const zone = document.createElementNS(svgNS, 'circle');
+      zone.setAttribute('cx', '50');
+      zone.setAttribute('cy', '50');
+      zone.setAttribute('r', radius);
+      zone.dataset.ring = ring;
+      grabbers.append(zone);
+    });
+    system.append(grabbers);
   }
   // The globes are a picture to look at, not buttons: the big list under them
   // (class-list.js) has the same colleges for every reader.
@@ -878,6 +895,11 @@ const ringSpeeds = (() => {
 
   function coast(now) {
     frame = 0;
+    // Check again before applying a throw in case the setting changed in flight.
+    if (reduceMotion.matches) {
+      thrown.clear();
+      return;
+    }
     const seconds = Math.min(0.05, Math.max(0, now - lastFrame) / 1000);
     lastFrame = now;
     // The emblem under the mouse, even if the mouse is still and it's the
@@ -904,11 +926,8 @@ const ringSpeeds = (() => {
     if (event.target.closest('.planet')) return { system, globe: true };
     const orbiting = event.target.closest('.orbiting');
     if (orbiting) return { system, ring: [...system.querySelectorAll('.orbiting')].indexOf(orbiting) };
-    const box = system.getBoundingClientRect();
-    const distance = Math.hypot(event.clientX - box.left - box.width / 2, event.clientY - box.top - box.height / 2) / box.width * 100;
-    const reach = event.pointerType === 'mouse' ? 2.5 : 4;
-    const ring = [...system.querySelectorAll('.orbit')].findIndex(line => Math.abs(line.dataset.radius - distance) <= reach);
-    return ring < 0 ? null : { system, ring };
+    const zone = event.target.closest('.orbit-grabbers circle');
+    return zone ? { system, ring: Number(zone.dataset.ring) } : null;
   }
 
   // Darken the line of the ring that would move.

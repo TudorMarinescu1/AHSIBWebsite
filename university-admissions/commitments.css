@@ -53,9 +53,12 @@
 
 /* Pointing at an emblem slows its ring to a stop, and moving away speeds it back up (commitments.js). */
 
-/* Dragging the globe and rings (commitments.js). Vertical page scrolling still
-   works when a touch starts in the globe system outside the globe and moons. */
+/* Claim a touch on a ring before the browser can turn it into a page scroll.
+   The transparent strokes receive touches; the empty space does not. */
 .main-system .system { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.orbit-grabbers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; touch-action: none; }
+.orbit-grabbers circle { fill: none; stroke: transparent; stroke-width: 8; pointer-events: stroke; touch-action: none; }
+@media (pointer: fine) { .orbit-grabbers circle { stroke-width: 5; } }
 .main-system .planet, .main-system .cluster-target { cursor: grab; touch-action: none; }
 .main-system .cluster-target { cursor: pointer; }
 .main-system .on-ring { cursor: grab; }
