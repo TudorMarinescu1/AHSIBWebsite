@@ -511,7 +511,7 @@ function switchClass(index, fromKeyboard = false) {
 }
 
 // ---------- Spinning globes ----------
-// Each class's planet is a globe. island-world.svg is a flat 2:1 map (like a
+// Each class's planet is a globe. earth.svg is a flat 2:1 map of Earth (a
 // world map: across = longitude, down = latitude). To wrap it onto a sphere,
 // every pixel of the round planet is turned into spherical coordinates:
 //   x, y on the disk  ->  z = sqrt(1 - x² - y²)   (how far it bulges toward you)
@@ -523,8 +523,9 @@ function switchClass(index, fromKeyboard = false) {
 // atan2) runs once per canvas size and each frame is just copying colors.
 const globes = (() => {
   const SECONDS_PER_TURN = 60;
-  const MAP_W = 800;
-  const MAP_H = 400;
+  const FIRST_SIDE = 95 / 360; // start with the Americas (95° west) facing you
+  const MAP_W = 1600;
+  const MAP_H = 800;
   const views = new Map(); // canvas -> { size, longitude, row, image }
   // Redraw a globe when its planet changes size (like when the window is
   // resized).
@@ -536,7 +537,7 @@ const globes = (() => {
 
   // Read the map's pixels once.
   const source = new Image();
-  source.src = 'island-world.svg';
+  source.src = 'earth.svg?v=1';
   source.decode().then(() => {
     const canvas = document.createElement('canvas');
     canvas.width = MAP_W;
@@ -571,7 +572,7 @@ const globes = (() => {
   }
 
   function prepare(canvas) {
-    const size = Math.max(8, Math.min(400, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
+    const size = Math.max(8, Math.min(480, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
     let view = views.get(canvas);
     if (view && view.size === size) return view;
     canvas.width = size;
@@ -604,7 +605,7 @@ const globes = (() => {
 
   // How far round the globes are: one full turn per minute, shared by every
   // globe so switching years doesn't make them jump. Still when motion is off.
-  const turnNow = () => reduceMotion.matches ? 0 : (performance.now() / 1000 / SECONDS_PER_TURN) % 1;
+  const turnNow = () => (FIRST_SIDE + (reduceMotion.matches ? 0 : performance.now() / 1000 / SECONDS_PER_TURN)) % 1;
 
   function drawAll() {
     for (const canvas of views.keys()) {
