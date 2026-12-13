@@ -295,6 +295,12 @@
   line-height: 1;
   text-align: center;
   opacity: 1;
+  transition: scale 0.3s ease;
+}
+
+/* The college just clicked in the globes (class-list.js). */
+.ua-year li.is-picked .ua-logo {
+  scale: 1.3;
 }
 
 .ua-year .ua-logo img {

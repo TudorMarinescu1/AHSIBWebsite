@@ -131,6 +131,7 @@
     const detail = longName && longName !== title ? longName : places[domain] || '';
 
     const item = document.createElement('li');
+    item.dataset.college = domain;
     paint(item, domain);
     const row = document.createElement('div');
 
@@ -220,6 +221,29 @@
     show(stage.dataset.year, false);
   });
 
+  // ---------- Clicking a college in the globes ----------
+  // Scroll down to its row, in the middle of the screen, and grow its logo
+  // there for a moment (like its moon on the globes) to show which one it is.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pickedTimer = 0;
+  let watcher = null;
+  stage?.addEventListener('collegepick', (event) => {
+    const row = [...list.children].find((item) => item.dataset.college === event.detail?.college);
+    if (!row) return;
+    watcher?.disconnect();
+    clearTimeout(pickedTimer);
+    list.querySelector('.is-picked')?.classList.remove('is-picked');
+    row.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    // Wait until the row is on screen.
+    watcher = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watcher.disconnect();
+      row.classList.add('is-picked');
+      pickedTimer = setTimeout(() => row.classList.remove('is-picked'), 1600);
+    }, { rootMargin: '-20% 0px' });
+    watcher.observe(row);
+  });
+
   // ---------- Swipe through the classes ----------
   // A row of class blocks under the globes, oldest on the left like the
   // globes. Swipe it on a phone, drag it or scroll it with a mouse, and
@@ -229,7 +253,6 @@
   // changes, and is rebuilt when the Content sheet's lists load.
   const deck = document.querySelector('.ua-deck');
   if (!deck || typeof switchClass !== 'function' || typeof years === 'undefined') return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let cards = [];
 
   const build = () => {
