@@ -325,6 +325,7 @@ function makeSystem(classData, miniature = false) {
       // One hover target and one label represent the entire university group.
       const target = document.createElement('span');
       target.className = 'cluster-target';
+      target.dataset.college = domain;
       const groupDiameter = 1 + 0.2 * (count - 1);
       target.style.setProperty('--group-diameter', groupDiameter);
       const clusterSpin = document.createElement('span');
@@ -563,7 +564,7 @@ const globes = (() => {
 
   // Read the map's pixels once.
   const source = new Image();
-  source.src = 'earth.svg?v=1';
+  source.src = 'earth.svg?v=3';
   source.decode().then(() => {
     const canvas = document.createElement('canvas');
     canvas.width = MAP_W;
@@ -910,7 +911,7 @@ const ringSpeeds = (() => {
     return ring < 0 ? null : { system, ring };
   }
 
-  // Thicken the line of the ring that would move.
+  // Darken the line of the ring that would move.
   function light(hit) {
     stage.querySelectorAll('.orbit.is-lit').forEach(line => line.classList.remove('is-lit'));
     const system = mainSystem();
@@ -945,6 +946,8 @@ const ringSpeeds = (() => {
       drag.orbiting = hit.system.querySelectorAll('.orbiting')[drag.ring];
       drag.emblem = event.target.closest('.cluster-target');
       drag.emblem?.classList.add('is-held');
+      // Pressing a logo to catch a ring that's still flying isn't a click on it.
+      drag.caught = Math.abs(thrown.get(drag.key)?.speed || 0) > 30;
       thrown.delete(drag.key);
       ringSpeeds.hold(drag.orbiting);
     }
@@ -963,7 +966,7 @@ const ringSpeeds = (() => {
     if (event.pointerId !== drag.id) return;
     if (stage.dataset.year !== drag.year) { end(event); return; } // another class came up
     if (!drag.moved) {
-      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 3) return;
+      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < (event.pointerType === 'mouse' ? 3 : 8)) return;
       drag.moved = true;
       stage.setPointerCapture(event.pointerId); // keep following outside the globes
     }
@@ -995,6 +998,10 @@ const ringSpeeds = (() => {
     if (done.globe) { globes.release(done.year, x, y); return; }
     done.emblem?.classList.remove('is-held');
     ringSpeeds.letGo(done.orbiting);
+    // A click or tap, not a drag: class-list.js scrolls down to that college.
+    if (done.emblem && !done.moved && !done.caught && event.type === 'pointerup') {
+      stage.dispatchEvent(new CustomEvent('collegepick', { bubbles: true, detail: { college: done.emblem.dataset.college } }));
+    }
     if (!x || reduceMotion.matches) return;
     thrown.set(done.key, { speed: Math.max(-MAX_RING_SPEED, Math.min(MAX_RING_SPEED, x)), since: 0 });
     if (!frame) { lastFrame = performance.now(); frame = requestAnimationFrame(coast); }
