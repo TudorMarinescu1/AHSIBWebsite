@@ -251,6 +251,12 @@ let current = years.length - 1;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const animationsAllowed = () => !reduceMotion.matches && !document.hidden;
 
+// How far each ring has been turned by hand, in degrees on top of its normal
+// orbit. Kept by class and ring ("2026-0"), so a ring stays where it was put
+// when its class is drawn again.
+const ORBIT_SECONDS = [120, 165, 210, 255];
+const ringTurns = new Map();
+
 function makeSystem(classData, miniature = false) {
   const system = document.createElement('div');
   system.className = 'system';
@@ -266,6 +272,7 @@ function makeSystem(classData, miniature = false) {
     line.className = 'orbit';
     line.style.width = `${radius * 2}%`;
     line.style.height = `${radius * 2}%`;
+    line.dataset.radius = radius;
     system.append(line);
   }
   // The globes are a picture to look at, not buttons: the big list under them
@@ -299,7 +306,8 @@ function makeSystem(classData, miniature = false) {
   sizes.forEach((amount, ring) => {
     const orbiting = document.createElement('div');
     orbiting.className = 'orbiting';
-    const orbitSeconds = [120, 165, 210, 255][ring];
+    const orbitSeconds = ORBIT_SECONDS[ring];
+    orbiting.style.setProperty('--turn', `${ringTurns.get(`${classData.year}-${ring}`) || 0}deg`);
     orbiting.style.setProperty('--duration', `${orbitSeconds}s`);
     orbiting.style.setProperty('--orbit-delay', `${-(seconds % orbitSeconds)}s`);
     for (let i = 0; i < amount; i++) {
@@ -369,6 +377,15 @@ function render() {
   const data = years[current];
   if (title) title.textContent = `Class of ${data.year}`;
   if (details) details.textContent = `${data.schools.reduce((sum, school) => sum + school[1], 0)} commitments`;
+  // A ring that was slowed or held is behind the clock the new one starts
+  // from, so add that to its turn and it won't jump.
+  stage.querySelectorAll('.main-system .orbiting').forEach((orbiting, ring) => {
+    const progress = orbiting.getAnimations().find(a => a.animationName === 'rotate')?.effect.getComputedTiming().progress;
+    if (progress == null) return;
+    const key = `${orbiting.closest('.system').dataset.year}-${ring}`;
+    const clock = (performance.now() / 1000 / ORBIT_SECONDS[ring]) % 1;
+    ringTurns.set(key, ((ringTurns.get(key) || 0) + (progress - clock) * 360) % 360);
+  });
   // Keep any small globes still sliding off the side (see switchClass).
   [...stage.children].forEach(child => { if (!child.classList.contains('leaving')) child.remove(); });
   if (current > 0) stage.append(makeNeighbor(years[current - 1], current - 1, 'previous'));
@@ -521,6 +538,10 @@ function switchClass(index, fromKeyboard = false) {
 // moves fastest across the middle and squeezes together near the edges.
 // Spinning the globe only adds to the longitude, so the slow math (asin,
 // atan2) runs once per canvas size and each frame is just copying colors.
+//
+// A globe someone has grabbed can point any way, so it's drawn the slow way
+// (drawLoose) from its own rotation matrix. After a throw it keeps spinning,
+// slows down, tips back upright, and goes back to the quick way.
 const globes = (() => {
   const SECONDS_PER_TURN = 60;
   const FIRST_SIDE = 95 / 360; // start with the Americas (95° west) facing you
@@ -533,6 +554,11 @@ const globes = (() => {
   let map = null;
   let frame = 0;
   let lastDraw = 0;
+  let lastTick = 0;
+  const NORMAL_SPIN = 2 * Math.PI / SECONDS_PER_TURN; // radians a second
+  const MAX_SPIN = 14;
+  const loose = new Map();   // class year -> { R, spin, held, since }
+  const offsets = new Map(); // class year -> turns ahead of the shared spin
   let onScreen = true;
 
   // Read the map's pixels once.
@@ -586,6 +612,9 @@ const globes = (() => {
   function draw(canvas, turn) {
     if (!map || !canvas.isConnected || !canvas.clientWidth) return;
     const view = prepare(canvas);
+    const year = canvas.closest('.system').dataset.year;
+    if (loose.has(year)) { drawLoose(canvas, view, loose.get(year).R); return; }
+    turn += offsets.get(year) || 0;
     const { longitude, row, image } = view;
     const out = image.data;
     for (let i = 0; i < longitude.length; i++) {
@@ -603,6 +632,91 @@ const globes = (() => {
     canvas.getContext('2d').putImageData(image, 0, 0);
   }
 
+  // R turns the globe's own directions into screen ones (x right, y up,
+  // z toward you), so its transpose takes each pixel back to the map.
+  function drawLoose(canvas, { size, image }, R) {
+    const out = image.data;
+    const radius = size / 2;
+    for (let py = 0; py < size; py++) {
+      const y = -(py + 0.5 - radius) / radius;
+      for (let px = 0; px < size; px++) {
+        const x = (px + 0.5 - radius) / radius;
+        const flat = x * x + y * y;
+        if (flat > 1) continue;
+        const z = Math.sqrt(1 - flat);
+        const bx = R[0] * x + R[3] * y + R[6] * z;
+        const by = R[1] * x + R[4] * y + R[7] * z;
+        const bz = R[2] * x + R[5] * y + R[8] * z;
+        const u = Math.min(MAP_W - 1, ((Math.atan2(bx, bz) / (2 * Math.PI) + 0.5) * MAP_W) | 0);
+        const v = Math.min(MAP_H - 1, ((0.5 - Math.asin(Math.max(-1, Math.min(1, by))) / Math.PI) * MAP_H) | 0);
+        const from = (v * MAP_W + u) * 4;
+        const to = (py * size + px) * 4;
+        out[to] = map[from];
+        out[to + 1] = map[from + 1];
+        out[to + 2] = map[from + 2];
+        out[to + 3] = map[from + 3];
+      }
+    }
+    canvas.getContext('2d').putImageData(image, 0, 0);
+  }
+
+  // Turn a globe around the screen's x, y and z by these many radians.
+  function rotate(globe, rx, ry, rz) {
+    const angle = Math.hypot(rx, ry, rz);
+    if (angle < 1e-9) return;
+    const x = rx / angle, y = ry / angle, z = rz / angle;
+    const c = Math.cos(angle), s = Math.sin(angle), t = 1 - c;
+    const T = [t*x*x + c, t*x*y - s*z, t*x*z + s*y, t*x*y + s*z, t*y*y + c, t*y*z - s*x, t*x*z - s*y, t*y*z + s*x, t*z*z + c];
+    const R = globe.R;
+    globe.R = T.map((_, i) => {
+      const r = i - i % 3, k = i % 3;
+      return T[r] * R[k] + T[r + 1] * R[k + 3] + T[r + 2] * R[k + 6];
+    });
+  }
+
+  // One moment of a thrown globe: the throw wears off, and as it does, the
+  // globe tips back upright.
+  function coast(year, globe, seconds) {
+    globe.since += seconds;
+    const keep = Math.exp(-seconds / 1.2);
+    globe.spin = [globe.spin[0] * keep, NORMAL_SPIN + (globe.spin[1] - NORMAL_SPIN) * keep, globe.spin[2] * keep];
+    const extra = Math.hypot(globe.spin[0], globe.spin[1] - NORMAL_SPIN, globe.spin[2]);
+    const [upX, upY, upZ] = [globe.R[1], globe.R[4], globe.R[7]]; // where its north pole points
+    const tilt = Math.atan2(Math.hypot(upX, upZ), upY);
+    if (tilt < 0.002 && extra < 0.01) {
+      offsets.set(year, Math.atan2(globe.R[2], globe.R[8]) / (2 * Math.PI) - turnNow());
+      loose.delete(year);
+      return;
+    }
+    const wait = Math.min(1, globe.since / 1.2);
+    const pull = tilt * 2.8 * Math.exp(-extra / 1.5) * wait * wait * (3 - 2 * wait) * seconds;
+    const flat = Math.hypot(upX, upZ);
+    const [tipX, tipZ] = flat > 1e-6 ? [-upZ / flat, upX / flat] : [1, 0];
+    rotate(globe, globe.spin[0] * seconds + tipX * pull, globe.spin[1] * seconds, globe.spin[2] * seconds + tipZ * pull);
+  }
+
+  // Grab a globe, turn it by a distance on screen (in globe radiuses), and
+  // let go with a speed (radiuses a second).
+  function grab(year) {
+    if (!loose.has(year)) {
+      const angle = (turnNow() + (offsets.get(year) || 0)) * 2 * Math.PI;
+      const c = Math.cos(angle), s = Math.sin(angle);
+      loose.set(year, { R: [c, 0, s, 0, 1, 0, -s, 0, c] });
+    }
+    Object.assign(loose.get(year), { held: true, spin: [0, 0, 0], since: 0 });
+  }
+
+  function turnBy(year, right, down) {
+    rotate(loose.get(year), down, right, 0);
+    if (!frame) drawAll(); // with reduced motion, nothing else redraws it
+  }
+
+  function release(year, right, down) {
+    const speed = Math.hypot(right, down);
+    const limit = reduceMotion.matches ? 0 : Math.min(1, MAX_SPIN / (speed || 1));
+    Object.assign(loose.get(year), { held: false, spin: [down * limit, right * limit, 0], since: 0 });
+  }
+
   // How far round the globes are: one full turn per minute, shared by every
   // globe so switching years doesn't make them jump. Still when motion is off.
   const turnNow = () => (FIRST_SIDE + (reduceMotion.matches ? 0 : performance.now() / 1000 / SECONDS_PER_TURN)) % 1;
@@ -617,7 +731,10 @@ const globes = (() => {
 
   function tick(now) {
     frame = 0;
-    if (now - lastDraw >= 33) { // about 30 frames a second is plenty for a slow spin
+    const seconds = Math.min(0.05, Math.max(0, now - lastTick) / 1000);
+    lastTick = now;
+    for (const [year, globe] of loose) if (!globe.held) coast(year, globe, seconds);
+    if (loose.size || now - lastDraw >= 33) { // about 30 frames a second is plenty for a slow spin
       lastDraw = now;
       drawAll();
     }
@@ -641,7 +758,7 @@ const globes = (() => {
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   reduceMotion.addEventListener('change', () => { stop(); drawAll(); start(); });
 
-  return { refresh: drawAll };
+  return { refresh: drawAll, grab, turnBy, release };
 })();
 
 // ---------- Slowing a ring down on hover ----------
@@ -651,6 +768,9 @@ const globes = (() => {
 // moons coast to a stop and pick up speed again.
 const ringSpeeds = (() => {
   const EASE_MS = 600; // time to coast to a stop, or to get back up to speed
+  const RELEASE_MS = 1600; // slower, for a ring that was just let go of
+  let held = null;    // the ring being dragged: it stays stopped
+  let hovered = null; // the ring whose emblem the mouse is on
   const rings = new Map(); // ring element -> { rate, from, to, start }
   let frame = 0;
 
@@ -664,7 +784,7 @@ const ringSpeeds = (() => {
     frame = 0;
     for (const [ring, state] of rings) {
       if (!ring.isConnected) { rings.delete(ring); continue; }
-      const t = Math.min(1, (now - state.start) / EASE_MS);
+      const t = Math.min(1, (now - state.start) / state.ms);
       state.rate = state.from + (state.to - state.from) * easeInOut(t);
       orbitAnimations(ring).forEach(animation => animation.updatePlaybackRate(state.rate));
       if (t === 1 && state.to === 1) rings.delete(ring);
@@ -673,12 +793,12 @@ const ringSpeeds = (() => {
     if (moving) frame = requestAnimationFrame(step);
   }
 
-  function aim(ring, target) {
-    if (!ring || reduceMotion.matches) return;
+  function aim(ring, target, ms = EASE_MS) {
+    if (!ring || ring === held || reduceMotion.matches) return;
     const state = rings.get(ring) || { rate: 1, to: 1 };
     if (state.to === target) return;
     // Start from the current speed, so changing your mind mid-way is smooth too.
-    Object.assign(state, { from: state.rate, to: target, start: performance.now() });
+    Object.assign(state, { from: state.rate, to: target, start: performance.now(), ms });
     rings.set(ring, state);
     if (!frame) frame = requestAnimationFrame(step);
   }
@@ -687,11 +807,205 @@ const ringSpeeds = (() => {
   const ringOf = node => node?.closest?.('.main-system .cluster-target')?.closest('.orbiting');
   stage.addEventListener('pointerover', event => {
     const ring = ringOf(event.target);
+    if (ring) hovered = ring;
     if (ring && !ring.contains(event.relatedTarget)) aim(ring, 0);
   });
   stage.addEventListener('pointerout', event => {
     const ring = ringOf(event.target);
-    if (ring && ringOf(event.relatedTarget) !== ring) aim(ring, 1);
+    if (ring && ringOf(event.relatedTarget) !== ring) { hovered = null; aim(ring, 1); }
+  });
+
+  return {
+    // Stop a ring dead while it's being dragged...
+    hold(ring) {
+      held = ring;
+      rings.set(ring, { rate: 0, from: 0, to: 0, start: 0, ms: 1 });
+      orbitAnimations(ring).forEach(animation => animation.updatePlaybackRate(0));
+    },
+    // ...then ease it back into its orbit, unless the mouse is still on it.
+    letGo(ring) {
+      held = null;
+      if (hovered !== ring) aim(ring, 1, RELEASE_MS);
+    },
+    // A thrown ring that came to rest with an emblem under the mouse stays
+    // stopped, until the mouse moves off it.
+    caught(ring) {
+      hovered = ring;
+      aim(ring, 0);
+    },
+    movedTo(node) {
+      if (!hovered || ringOf(node) === hovered) return;
+      const ring = hovered;
+      hovered = null;
+      aim(ring, 1);
+    }
+  };
+})();
+
+// ---------- Dragging the globe and the rings ----------
+// Only the big system in the middle. Drag the globe to spin it any way, or a
+// ring (its line or one of its emblems) to swing it around the globe. Let go
+// while moving and it keeps going, then settles back into its normal spin.
+// A thrown ring flies free for a moment; after that, an emblem under the mouse
+// brakes it, so you can catch it: a fast one drags past, a slow one stops.
+// With reduced motion on, dragging still works, but nothing keeps going.
+(() => {
+  const MAX_RING_SPEED = 540; // degrees a second
+  const FREE_SECONDS = 0.7;   // how long a throw can't be slowed by the mouse
+  const thrown = new Map();   // "2026-0" -> { speed (degrees a second on top of its orbit), since }
+  let mouse = null;           // where the mouse is, while it's over the globes
+  let drag = null;
+  let frame = 0;
+  let lastFrame = 0;
+
+  const mainSystem = () => stage.querySelector('.main-system > .system');
+
+  function ringFor(key) {
+    const [year, ring] = key.split('-');
+    const system = mainSystem();
+    return system?.dataset.year === year ? system.querySelectorAll('.orbiting')[ring] : null;
+  }
+
+  function turnRing(key, degrees) {
+    const turn = ((ringTurns.get(key) || 0) + degrees) % 360;
+    ringTurns.set(key, turn);
+    const [year, ring] = key.split('-');
+    stage.querySelectorAll(`.system[data-year="${year}"]`).forEach(system => {
+      system.querySelectorAll('.orbiting')[ring]?.style.setProperty('--turn', `${turn}deg`);
+    });
+  }
+
+  function coast(now) {
+    frame = 0;
+    const seconds = Math.min(0.05, Math.max(0, now - lastFrame) / 1000);
+    lastFrame = now;
+    // The emblem under the mouse, even if the mouse is still and it's the
+    // ring that's moving.
+    const emblem = mouse && !drag ? document.elementFromPoint(mouse.x, mouse.y)?.closest('.main-system .cluster-target') : null;
+    for (const [key, toss] of thrown) {
+      turnRing(key, toss.speed * seconds);
+      toss.since += seconds;
+      const ring = emblem?.closest('.orbiting');
+      const braking = ring && toss.since > FREE_SECONDS && ring === ringFor(key);
+      toss.speed *= Math.exp(-seconds / (braking ? 0.14 : 1.1));
+      if (braking && Math.abs(toss.speed) < 4) {
+        thrown.delete(key);
+        ringSpeeds.caught(ring);
+      } else if (Math.abs(toss.speed) < 0.2) thrown.delete(key);
+    }
+    if (thrown.size) frame = requestAnimationFrame(coast);
+  }
+
+  // What's under the pointer: the globe, a ring's number, or nothing.
+  function under(event) {
+    const system = mainSystem();
+    if (!system || !system.contains(event.target)) return null;
+    if (event.target.closest('.planet')) return { system, globe: true };
+    const orbiting = event.target.closest('.orbiting');
+    if (orbiting) return { system, ring: [...system.querySelectorAll('.orbiting')].indexOf(orbiting) };
+    const box = system.getBoundingClientRect();
+    const distance = Math.hypot(event.clientX - box.left - box.width / 2, event.clientY - box.top - box.height / 2) / box.width * 100;
+    const reach = event.pointerType === 'mouse' ? 2.5 : 4;
+    const ring = [...system.querySelectorAll('.orbit')].findIndex(line => Math.abs(line.dataset.radius - distance) <= reach);
+    return ring < 0 ? null : { system, ring };
+  }
+
+  // Thicken the line of the ring that would move.
+  function light(hit) {
+    stage.querySelectorAll('.orbit.is-lit').forEach(line => line.classList.remove('is-lit'));
+    const system = mainSystem();
+    system?.classList.toggle('on-ring', hit?.ring >= 0);
+    if (hit?.ring >= 0) system.querySelectorAll('.orbit')[hit.ring].classList.add('is-lit');
+  }
+
+  function speedOf(samples) {
+    const now = performance.now();
+    const recent = samples.filter(sample => now - sample.time < 100);
+    if (recent.length < 2) return [0, 0];
+    const first = recent[0], last = recent[recent.length - 1];
+    const seconds = Math.max(0.016, (now - first.time) / 1000);
+    return [(last.x - first.x) / seconds, (last.y - first.y) / seconds];
+  }
+
+  stage.addEventListener('pointerdown', event => {
+    if (drag || event.button !== 0 || !event.isPrimary) return;
+    const hit = under(event);
+    if (!hit) return;
+    const box = hit.system.getBoundingClientRect();
+    drag = {
+      ...hit, id: event.pointerId, year: hit.system.dataset.year, moved: false,
+      centerX: box.left + box.width / 2, centerY: box.top + box.height / 2,
+      radius: hit.system.querySelector('.planet').getBoundingClientRect().width / 2,
+      startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastY: event.clientY,
+      x: 0, y: 0, samples: [{ time: performance.now(), x: 0, y: 0 }]
+    };
+    if (drag.globe) globes.grab(drag.year);
+    else {
+      drag.key = `${drag.year}-${drag.ring}`;
+      drag.orbiting = hit.system.querySelectorAll('.orbiting')[drag.ring];
+      drag.emblem = event.target.closest('.cluster-target');
+      drag.emblem?.classList.add('is-held');
+      thrown.delete(drag.key);
+      ringSpeeds.hold(drag.orbiting);
+    }
+    stage.classList.add('is-dragging');
+    light(hit);
+  });
+
+  stage.addEventListener('pointermove', event => {
+    mouse = event.pointerType === 'mouse' ? { x: event.clientX, y: event.clientY } : null;
+    if (!drag) {
+      if (!mouse) return;
+      light(under(event));
+      ringSpeeds.movedTo(event.target);
+      return;
+    }
+    if (event.pointerId !== drag.id) return;
+    if (stage.dataset.year !== drag.year) { end(event); return; } // another class came up
+    if (!drag.moved) {
+      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 3) return;
+      drag.moved = true;
+      stage.setPointerCapture(event.pointerId); // keep following outside the globes
+    }
+    if (drag.globe) {
+      const right = (event.clientX - drag.lastX) / drag.radius;
+      const down = (event.clientY - drag.lastY) / drag.radius;
+      globes.turnBy(drag.year, right, down);
+      drag.x += right;
+      drag.y += down;
+    } else {
+      const angle = (x, y) => Math.atan2(y - drag.centerY, x - drag.centerX) * 180 / Math.PI;
+      const degrees = ((angle(event.clientX, event.clientY) - angle(drag.lastX, drag.lastY) + 540) % 360) - 180;
+      turnRing(drag.key, degrees);
+      drag.x += degrees;
+    }
+    drag.lastX = event.clientX;
+    drag.lastY = event.clientY;
+    drag.samples.push({ time: performance.now(), x: drag.x, y: drag.y });
+    if (drag.samples.length > 60) drag.samples.shift();
+  });
+
+  function end(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const done = drag;
+    drag = null;
+    stage.classList.remove('is-dragging');
+    light(null);
+    const [x, y] = event.type === 'pointerup' && done.moved ? speedOf(done.samples) : [0, 0];
+    if (done.globe) { globes.release(done.year, x, y); return; }
+    done.emblem?.classList.remove('is-held');
+    ringSpeeds.letGo(done.orbiting);
+    if (!x || reduceMotion.matches) return;
+    thrown.set(done.key, { speed: Math.max(-MAX_RING_SPEED, Math.min(MAX_RING_SPEED, x)), since: 0 });
+    if (!frame) { lastFrame = performance.now(); frame = requestAnimationFrame(coast); }
+  }
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+  stage.addEventListener('pointerleave', () => {
+    mouse = null;
+    if (drag) return;
+    light(null);
+    ringSpeeds.movedTo(null);
   });
 })();
 

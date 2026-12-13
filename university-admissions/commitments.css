@@ -19,12 +19,12 @@
 .planet .class-label { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: .9cqi 1.23cqi .98cqi; color: var(--ink); background: white; border-radius: 1.48cqi; }
 
 .planet span { font-size: 1.72cqi; font-weight: 700; line-height: 1; }.planet strong { margin-top: .08em; font-size: 5.08cqi; font-weight: 900; line-height: .9; letter-spacing: -.04em; }
-.orbiting { position: absolute; z-index: 3; inset: 0; animation: rotate var(--duration) linear infinite; pointer-events: none; }
+.orbiting { position: absolute; z-index: 3; inset: 0; rotate: var(--turn, 0deg); animation: rotate var(--duration) linear infinite; pointer-events: none; }
 .cluster-position { position: absolute; width: 0; height: 0; }
-.counter { animation: counter var(--duration) linear infinite; }
+.counter { rotate: calc(var(--turn, 0deg) * -1); animation: counter var(--duration) linear infinite; }
 .cluster-target { position: absolute; left: 0; top: 0; display: block; width: calc(2em * var(--group-diameter) + 4px); height: calc(2em * var(--group-diameter) + 4px); padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 3.2cqi; transform: translate(-50%, -50%); pointer-events: auto; cursor: default; }
 .main-system .cluster-target { font-size: 4.7cqi; }
-.cluster-spin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; font-size: inherit; }
+.cluster-spin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; font-size: inherit; transition: scale .2s ease; }
 .cluster-spin.multiple { animation: rotate 24s linear infinite; }
 
 .moon { position: absolute; z-index: 2; left: var(--moon-x); top: var(--moon-y); display: grid; place-items: center; width: calc(2em * var(--moon-scale, 1)); height: calc(2em * var(--moon-scale, 1)); padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: white; transform: translate(-50%, -50%); font: inherit; color: var(--ink); pointer-events: none; }
@@ -34,10 +34,13 @@
 .main-system .moon { border-width: 1.5px; }
 /* Thin lines on the small ones, so they don't look heavy when a switch scales them up. */
 .neighbor .orbit, .neighbor .moon { border-width: .5px; }
-.cluster-target:hover .moon { outline: 5px solid var(--gold); }
-.orbiting:has(.cluster-target:hover) { z-index: 5; }
-.cluster-target:hover .tooltip { opacity: 1; visibility: visible; }
-.tooltip { visibility: hidden; opacity: 0; position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 220px; padding: 8px 12px 9px; background: var(--ink); color: white; font-family: var(--font); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; pointer-events: none; }
+/* Pointing at a college (or dragging by it) grows it and rings it in gold. */
+.cluster-target:is(:hover, .is-held) .cluster-spin { scale: 1.25; }
+.cluster-target:is(:hover, .is-held) .moon { outline: 4px solid var(--gold); }
+.cluster-position:has(.cluster-target:is(:hover, .is-held)) { z-index: 1; }
+.orbiting:has(.cluster-target:is(:hover, .is-held)) { z-index: 5; }
+.cluster-target:is(:hover, .is-held) .tooltip { opacity: 1; visibility: visible; }
+.tooltip { visibility: hidden; opacity: 0; position: absolute; bottom: calc(112.5% + 12px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 220px; padding: 8px 12px 9px; background: var(--ink); color: white; font-family: var(--font); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; pointer-events: none; }
 .neighbor { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--ink); font: inherit; text-align: center; min-width: 0; }
 .neighbor .system { transition: transform .2s ease; }.neighbor:hover .system, .neighbor:focus-visible .system { transform: scale(1.06); }.neighbor:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
 .neighbor .planet { cursor: inherit; }.neighbor .cluster-target { pointer-events: none; }.neighbor-label { display: inline-block; margin-top: 12px; padding: 0 .2em; font-weight: 800; font-size: 1.05rem; line-height: 1.2; letter-spacing: -.02em; }
@@ -56,6 +59,14 @@
 @media (max-width: 400px) { .stage { grid-template-columns: minmax(42px, 1fr) minmax(175px, 3.2fr) minmax(42px, 1fr); }.neighbor-label { font-size: .6rem; } }
 
 /* Pointing at an emblem slows its ring to a stop, and moving away speeds it back up (commitments.js). */
+
+/* Dragging the globe and the rings (commitments.js). On phones, a swipe up or
+   down still scrolls the page unless it starts on the globe or an emblem. */
+.main-system .system { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.main-system .planet, .main-system .cluster-target { cursor: grab; touch-action: none; }
+.main-system .on-ring { cursor: grab; }
+.main-system .orbit.is-lit { border-width: 3px; }
+.stage.is-dragging, .stage.is-dragging * { cursor: grabbing !important; }
 
 /* Fit the larger classes across four rings. */
 .dense-system .cluster-target { font-size: 3cqi; }
