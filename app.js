@@ -3,6 +3,7 @@ const courses = [
     id: "english-hl",
     title: "IB English Literature HL",
     group: "Group 1: Studies in Language and Literature",
+    note: "Required for IB Diploma students",
     level: "HL",
     twoYear: true,
     assessments: [
@@ -14,7 +15,7 @@ const courses = [
     details: [
       "A two-year literature sequence centered on close reading, literary discussion, writing, oral analysis, and global works in translation.",
       "You practice building arguments from textual evidence and preparing polished analytical work over time.",
-      "Because it is an HL course, it occupies both junior and senior year in the planner."
+      "This course is required for students pursuing the IB Diploma."
     ],
   },
   {
@@ -144,7 +145,7 @@ const courses = [
     id: "sehs-hl",
     title: "IB Sport Exercise and Health Science HL",
     group: "Group 4: Sciences",
-    note: "Requires KASMA and Kinesiology 1",
+    note: "Requires Kinesiology 1",
     level: "HL",
     twoYear: true,
     assessments: [
@@ -155,14 +156,14 @@ const courses = [
     details: [
       "SEHS explores the science behind athletic performance, personal health, movement, and physical well-being.",
       "You study physiological, biomechanical, psychological, mental, and nutritional factors that shape performance and long-term health.",
-      "KASMA (the AHS Kinesiology and Sports Medicine Academy) and Kinesiology 1 are required before taking this course."
+      "Kinesiology 1 is required before taking this course, or it can be taken concurrently."
     ],
   },
   {
     id: "sehs-sl",
     title: "IB Sport Exercise and Health Science SL",
     group: "Group 4: Sciences",
-    note: "Requires KASMA and Kinesiology 1",
+    note: "Requires Kinesiology 1",
     level: "SL",
     assessments: [
       "Paper 1: multiple choice and data-based questions (1 hr 30 min)",
@@ -172,7 +173,7 @@ const courses = [
     details: [
       "SEHS SL connects scientific inquiry to health, fitness, training, and athletic performance.",
       "You apply evidence-based thinking to personal fitness, community wellness, and healthier lifestyles.",
-      "KASMA (the AHS Kinesiology and Sports Medicine Academy) and Kinesiology 1 are required before taking this course."
+      "Kinesiology 1 is required before taking this course, or it can be taken concurrently."
     ],
   },
   {
@@ -225,13 +226,14 @@ const courses = [
       "Film HL develops you as both an interpreter and a maker of film texts.",
       "You combine theoretical study with practical production, refining the knowledge, skills, and habits needed for the art form.",
       "The two-year HL sequence gives you a deeper foundation for further study in film or media.",
-      "Film 1 and Film 2 aren't required before taking this course."
+      "Any student, regardless of film experience, can take this course."
     ],
   },
   {
     id: "film-sl",
     title: "IB Film SL",
     group: "Group 6: The Arts",
+    note: "Requires Film 1 and Film 2",
     level: "SL",
     assessments: [
       "Textual analysis: up to 1,750 words on a film extract",
