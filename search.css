@@ -1,0 +1,264 @@
+/* Search, on every page (search.js): the magnifier in the top bar, and the
+   white screen it opens, with every page, class and link on it. No boxes:
+   just names, as big as will fit. */
+
+/* ---------- The magnifier ---------- */
+.site-search-open,
+.site-search-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.site-search-open:focus-visible,
+.site-search-close:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* The menu stays on the right, beside it. */
+.site-header .nav {
+  margin-left: auto;
+}
+
+.site-search-open {
+  margin: 8px -11px 0 -8px;
+}
+
+.site-header.is-condensed .site-search-open {
+  margin-top: 0;
+}
+
+/* Small windows: a tighter menu, so the magnifier doesn't push it onto a
+   second line. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .site-header {
+    gap: 14px;
+  }
+
+  .site-header .nav {
+    column-gap: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-search-open,
+  .site-header.is-condensed .site-search-open {
+    order: 1;
+    width: 48px;
+    height: 48px;
+    margin: 0 -6px 0 auto;
+  }
+
+  .site-header .mobile-menu-toggle {
+    order: 2;
+  }
+
+  /* Keep the school's name on one line beside both buttons. */
+  .site-header {
+    gap: 6px;
+  }
+
+  .site-header .brand {
+    gap: 10px;
+  }
+
+  .site-header:not(.is-condensed) .brand-seal {
+    width: 52px;
+    height: 52px;
+  }
+
+  .site-header:not(.is-condensed) .brand-logo {
+    width: 49px;
+  }
+
+  .site-header:not(.is-condensed) .brand strong {
+    font-size: 1.05rem;
+  }
+
+  .site-header .brand small {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 760px) {
+  .site-header .brand {
+    white-space: nowrap;
+  }
+}
+
+/* The close button takes its place while search is open. */
+body:has(.site-search[open]) .site-search-open {
+  visibility: hidden;
+}
+
+/* ---------- The screen ---------- */
+html:has(.site-search[open]) {
+  overflow: hidden;
+}
+
+.site-search {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 max(var(--header-pad-x), env(safe-area-inset-right)) calc(24px + var(--keyboard, 0px)) max(var(--header-pad-x), env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  box-shadow: 0 60px 0 #fff; /* white past the edge while phone toolbars move */
+}
+
+.site-search[open] {
+  animation: site-search-in 0.2s ease-out;
+}
+
+@keyframes site-search-in {
+  from { opacity: 0; }
+}
+
+.site-search-close {
+  position: fixed;
+  top: 14px;
+  right: calc(var(--header-pad-x) - 11px);
+  z-index: 2;
+}
+
+/* What you type stays put while the rest scrolls under it. */
+.site-search-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: clamp(14px, 6vh, 64px) 52px 6px 0;
+  background: #fff;
+}
+
+.site-search input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: clamp(2.2rem, min(6vw, 11vh), 5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  caret-color: var(--blue);
+  outline: none;
+  appearance: none;
+}
+
+.site-search input::placeholder {
+  color: #767684;
+  opacity: 1;
+}
+
+.site-search-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.site-search-note:empty {
+  display: none;
+}
+
+/* ---------- The names. --list-size is the biggest that fits (search.js). ---------- */
+.site-search-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  align-items: baseline;
+  margin-top: clamp(4px, 1.4vh, 16px);
+  font-size: var(--list-size, 1.3rem);
+}
+
+.site-search-list a {
+  padding: 0.17em 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-search-list span {
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.site-search-list .is-quiet {
+  color: #74747f;
+}
+
+.site-search-list a:is(:hover, [aria-selected="true"]) {
+  color: var(--blue);
+}
+
+.site-search-leaving {
+  position: absolute;
+  padding: 0.17em 0;
+  pointer-events: none;
+}
+
+.site-search-break {
+  flex: 0 0 100%;
+  height: 0.5em;
+}
+
+.site-search-answer {
+  max-width: 40em;
+  margin: clamp(10px, 2vh, 20px) 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.site-search-answer b {
+  margin-right: 4px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Landing on a result: its words are blue for a moment ---------- */
+.site-search-landed {
+  scroll-margin-top: 90px;
+  animation: site-search-landed 1.6s ease-out;
+}
+
+/* Gold where the page is already blue. */
+.roster .site-search-landed {
+  animation-name: site-search-landed-gold;
+}
+
+@keyframes site-search-landed {
+  0%, 40% { color: var(--blue); }
+}
+
+@keyframes site-search-landed-gold {
+  0%, 40% { color: var(--gold); }
+}
+
+@media print {
+  .site-search {
+    display: none;
+  }
+}
