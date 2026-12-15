@@ -1,8 +1,8 @@
-/* Course Catalog: filter pills with counts, then each subject group as a
-   big ruled section that closes down to its heading (the round arrow on the
-   right). The classes inside are rows: the title with its level and length
-   on the left, the details and typical sequence on the right. Then why the
-   two-year plan matters, and a planning tip in blue. */
+/* Course Catalog: a class search and filter pills, then each subject group
+   as a ruled section that closes down to its heading (the round arrow on the
+   right). Inside, each class is one line (name, level and length, a small
+   round arrow) that opens to what it covers and how it's assessed. Every
+   class starts closed. Then why the two-year plan matters. */
 
 .sr-only {
   position: absolute;
@@ -79,12 +79,86 @@
   outline-offset: 3px;
 }
 
-.catalog-hint {
+/* Find a class: one line beside the filters. */
+.catalog-find {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 560px;
+  height: 50px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.25rem;
+}
+
+.catalog-find:has(input:focus-visible) {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.catalog-find svg {
+  flex: none;
+}
+
+.catalog-find input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 600;
+  outline: none;
+  appearance: none;
+}
+
+.catalog-find input::placeholder {
+  color: #767684;
+  opacity: 1;
+}
+
+.catalog-clear {
+  display: inline-flex;
+  padding: 8px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.catalog-clear[hidden] {
+  display: none;
+}
+
+.catalog-clear:focus-visible {
+  outline: 3px solid var(--blue);
+}
+
+.catalog-count {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.5;
-  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.catalog-count:empty {
+  display: none;
+}
+
+.catalog-none {
+  margin: 0;
+  padding: 40px 0 80px;
+  border-top: 2px solid var(--ink);
+  font-size: 1.2rem;
+}
+
+/* Search results and links can land on one class. */
+.course-row {
+  scroll-margin-top: 90px;
 }
 
 /* ---------- Subject groups ---------- */
@@ -106,7 +180,7 @@
   grid-template-areas: "num title arrow";
   gap: var(--group-gap);
   align-items: baseline;
-  padding: clamp(22px, 2.4vw, 30px) 0 clamp(26px, 2.7vw, 34px);
+  padding: clamp(16px, 1.8vw, 22px) 0;
 }
 
 .group-number {
@@ -122,9 +196,9 @@
 }
 
 .course-group-heading h2 {
-  max-width: 14em;
+  max-width: 16em;
   margin: 0;
-  font-size: clamp(2rem, 4.6vw, 3.65rem);
+  font-size: clamp(1.6rem, 3.3vw, 2.6rem);
   line-height: 1;
   letter-spacing: -0.035em;
 }
@@ -179,7 +253,7 @@
 }
 
 .group-names {
-  margin: 14px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
@@ -207,8 +281,8 @@
   display: grid;
   grid-area: arrow;
   align-self: start;
-  width: clamp(44px, 4.5vw, 58px);
-  height: clamp(44px, 4.5vw, 58px);
+  width: clamp(40px, 3.6vw, 48px);
+  height: clamp(40px, 3.6vw, 48px);
   place-items: center;
   color: #fff;
   background: var(--ink);
@@ -256,39 +330,116 @@
 
 /* ---------- Classes inside a group ---------- */
 .course-rows {
-  margin: 0 0 clamp(40px, 5vw, 64px) calc(var(--group-label) + var(--group-gap));
+  margin: 0 0 clamp(20px, 2.6vw, 32px) calc(var(--group-label) + var(--group-gap));
   border-top-width: 1px;
 }
 
 .course-rows > .course-row {
-  grid-template-columns: minmax(170px, 0.34fr) minmax(0, 1fr);
-  padding: clamp(20px, 2.2vw, 26px) 0 clamp(22px, 2.3vw, 28px);
+  display: block;
+  padding: 0;
 }
 
-.course-row h3 {
-  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+/* The whole line is the button: name, level and length, arrow. */
+.class-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name meta arrow";
+  gap: 6px 20px;
+  align-items: center;
+  width: 100%;
+  padding: clamp(12px, 1.3vw, 16px) 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.class-name {
+  grid-area: name;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
   line-height: 1.15;
+  text-wrap: balance;
 }
 
-.course-row h3 small {
-  margin-top: 6px;
-  font-size: 0.95rem;
+.course-row h3 .class-toggle small {
+  grid-area: meta;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.class-toggle:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* A small version of the group's round arrow: outlined and pointing down
+   while closed, filled and pointing up while open. */
+.class-arrow {
+  display: grid;
+  grid-area: arrow;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.class-arrow svg {
+  width: 50%;
+  height: 50%;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-row.is-open .class-arrow {
+  color: #fff;
+  background: var(--ink);
+}
+
+.course-row.is-open .class-arrow svg {
+  transform: rotate(180deg);
+}
+
+.class-toggle:hover .class-arrow {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+/* What the class covers, opened by animating its height. */
+.course-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-row.is-open .course-body {
+  grid-template-rows: 1fr;
+}
+
+.course-body > .course-text {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .course-text p {
-  max-width: 640px;
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  max-width: 680px;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
   line-height: 1.55;
 }
 
 .course-text .seq {
-  margin-top: 16px;
+  margin: 14px 0 clamp(18px, 2vw, 24px);
 }
 
 .course-text .seq ul {
   margin: 0;
   padding-left: 1.1em;
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
   font-weight: 600;
   line-height: 1.5;
 }
@@ -364,11 +515,6 @@
   background: var(--gold);
 }
 
-/* ---------- Planning tip ---------- */
-.planning-tip p {
-  max-width: 1160px;
-}
-
 /* ---------- Narrower screens ---------- */
 @media (max-width: 760px) {
   .catalog-controls {
@@ -376,8 +522,10 @@
     flex-direction: column;
   }
 
-  .catalog-hint {
-    text-align: left;
+  .catalog-find {
+    flex: none;
+    width: 100%;
+    max-width: none;
   }
 
   .chip {
@@ -390,21 +538,34 @@
     grid-template-areas:
       "num arrow"
       "title title";
-    row-gap: 10px;
+    row-gap: 6px;
     align-items: center;
   }
 
   .course-group-heading h2 {
-    font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+    font-size: clamp(1.6rem, 7.6vw, 2.1rem);
+  }
+
+  .expand-arrow {
+    width: 38px;
+    height: 38px;
   }
 
   .course-rows {
     margin-left: 0;
   }
 
-  .course-rows > .course-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  /* Name, then level and length under it; the arrow on the right. */
+  .class-toggle {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name arrow"
+      "meta arrow";
+    column-gap: 14px;
+  }
+
+  .course-row h3 .class-toggle small {
+    justify-self: start;
   }
 }
 
@@ -417,10 +578,6 @@
     gap: 5px;
     padding: 9px 13px 10px;
     font-size: 0.95rem;
-  }
-
-  .catalog-hint br {
-    display: none;
   }
 
   .year-bars-head,
@@ -449,6 +606,10 @@
   background: #fff;
   border-top: 1px solid var(--line);
   border-bottom: 2px solid var(--ink);
+}
+
+.group-jump[hidden] {
+  display: none;
 }
 
 .group-jump a {
