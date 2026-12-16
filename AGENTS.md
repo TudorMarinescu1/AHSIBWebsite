@@ -63,7 +63,7 @@ Every page except the homepage has the same frame:
 
 - The breadcrumb names the page's menu group, then the page. Only pages in the Home menu (For Families, For Students, FAQ) start with a "Home" link: `<a href="../home/index.html">Home</a> › <b>FAQ</b>`.
 - Keep the class `page-hero` on the intro: `site.js` uses it to leave room for the top bar.
-- Copy the header and footer from an existing page. They are identical everywhere except the menu item marked `is-active`. The magnifier at the end of the header opens the site search.
+- Copy the header and footer from an existing page. They are identical everywhere except the menu item marked `is-active`. The magnifier at the end of the header slides out the site search.
 - One `<h1>` per page, and headings in order.
 
 ### Shared components (`styles.css`)
@@ -87,12 +87,11 @@ Use these before writing new CSS. Each one has a comment in `styles.css`.
 
 ### Search (`search.js`, `search.css`)
 
-The magnifier in the top bar, or Cmd+K (Ctrl+K), opens a white screen with every page, class and link on it as plain names, pages first. Typing clears the rest away, and one line under the results answers for the one you're on. Keep it that simple: no boxes, icons or sections.
+The magnifier at the end of the top bar, or Cmd+K (Ctrl+K), slides out a search line: beside the menu on wide screens (1200px and up), across the whole bar on smaller ones. It looks like the site's dropdowns: bold text with a line under it, and results that drop down in a white list with a black border, gold for the one you're on. Each result is a name with one line from the page that answers. Escape, the ×, or a click anywhere else puts it away. Keep it that simple: no icons or sections in the list.
 
 - **Most things are found on their own.** The first time search opens, it reads the pages' headings, the FAQ, the board, the class list in `app.js` and the college lists, then the Content sheet, so a new question, person, class or college needs no change here.
 - **Add these by hand in `search.js`:** a new page (`PAGES`), another word people might type for something (`SYNONYMS`, or the words beside a page or place), and a link that isn't a page or a heading, like a form (`places`). The addresses of the forms, Instagram and the school's website come from the footer.
 - **Addresses.** `#q-…` (a question), `#person-…`, `#college-ucla.edu`, `#class-2024` (a graduating class) and `#s-…` (a heading without an id) are looked up by `search.js`, so they only work on pages that load it. `#class-film-hl` is a real id in the Course Catalog.
-- It shows names at the biggest size that fits the screen without scrolling (`sizeList`). Small phones scroll a little instead.
 
 ### Motion (`motion.js` and the "Motion" part of `styles.css`)
 
