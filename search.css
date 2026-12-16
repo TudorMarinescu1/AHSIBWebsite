@@ -1,8 +1,9 @@
-/* Search, on every page (search.js): the magnifier in the top bar, and the
-   white screen it opens, with every page, class and link on it. No boxes:
-   just names, as big as will fit. */
+/* Search, on every page (search.js): a search line in the top bar, with
+   its results dropping down under it like the site's dropdowns. Wide
+   screens show the line; smaller ones show the magnifier, which opens the
+   line across the bar. */
 
-/* ---------- The magnifier ---------- */
+/* ---------- The magnifier and the close button ---------- */
 .site-search-open,
 .site-search-close {
   display: inline-flex;
@@ -95,147 +96,220 @@
   }
 }
 
-/* The close button takes its place while search is open. */
-body:has(.site-search[open]) .site-search-open {
-  visibility: hidden;
-}
-
-/* ---------- The screen ---------- */
-html:has(.site-search[open]) {
-  overflow: hidden;
-}
-
+/* ---------- The search line: bold text with a line under it ----------
+   It starts as the magnifier. Clicking it slides the line out to the left:
+   beside the menu on wide screens, across the whole bar on smaller ones. */
 .site-search {
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0 max(var(--header-pad-x), env(safe-area-inset-right)) calc(24px + var(--keyboard, 0px)) max(var(--header-pad-x), env(safe-area-inset-left));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  color: var(--ink);
-  background: #fff;
-  border: 0;
-  box-shadow: 0 60px 0 #fff; /* white past the edge while phone toolbars move */
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-bottom: 2px solid currentColor;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s;
 }
 
-.site-search[open] {
-  animation: site-search-in 0.2s ease-out;
+.site-header.is-searching .site-search {
+  overflow: visible;
+  visibility: visible;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes site-search-in {
-  from { opacity: 0; }
+.site-header.is-searching .site-search-open {
+  display: none;
 }
 
-.site-search-close {
-  position: fixed;
-  top: 14px;
-  right: calc(var(--header-pad-x) - 11px);
-  z-index: 2;
-}
-
-/* What you type stays put while the rest scrolls under it. */
-.site-search-top {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: clamp(14px, 6vh, 64px) 52px 6px 0;
-  background: #fff;
+.site-search-icon {
+  flex: none;
 }
 
 .site-search input {
-  display: block;
+  flex: 1;
   width: 100%;
   min-width: 0;
-  padding: 0;
+  padding: 6px 0 7px;
   color: inherit;
   background: none;
   border: 0;
   border-radius: 0;
   font: inherit;
-  font-size: clamp(2.2rem, min(6vw, 11vh), 5rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.045em;
-  caret-color: var(--blue);
+  font-size: 1rem;
+  font-weight: 700;
   outline: none;
   appearance: none;
 }
 
 .site-search input::placeholder {
-  color: #767684;
-  opacity: 1;
+  color: inherit;
+  opacity: 0.62;
 }
 
-.site-search-note {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 1.05rem;
-  font-weight: 500;
+.site-search:focus-within {
+  border-bottom-color: var(--blue);
+  box-shadow: 0 2px 0 var(--blue);
 }
 
-.site-search-note:empty {
+/* Gold where the bar is see-through over the homepage photo. */
+.site-header--overlay .site-search:focus-within {
+  border-bottom-color: var(--gold);
+  box-shadow: 0 2px 0 var(--gold);
+}
+
+.site-search-close {
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+}
+
+/* Wide screens: it grows beside the menu, which moves over to make room. */
+@media (min-width: 1200px) {
+  .site-search {
+    margin-top: 4px;
+  }
+
+  .site-header.is-condensed .site-search {
+    margin-top: 0;
+  }
+
+  .site-header.is-searching .site-search {
+    width: clamp(220px, 19vw, 280px);
+  }
+}
+
+/* Smaller screens: it slides across the whole bar from the magnifier. */
+@media (max-width: 1199px) {
+  .site-search {
+    position: absolute;
+    top: 0;
+    right: var(--header-pad-x);
+    bottom: 0;
+    left: var(--header-pad-x);
+    width: auto;
+    border-bottom: 0;
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s;
+  }
+
+  .site-header.is-searching .site-search {
+    clip-path: inset(0 -50vw -100vh -50vw);
+    transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .site-search:focus-within,
+  .site-header--overlay .site-search:focus-within {
+    box-shadow: none;
+  }
+
+  .site-header > :not(.site-search) {
+    transition: opacity 0.2s ease;
+  }
+
+  .site-header.is-searching > :not(.site-search) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .site-search input {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---------- The results, like the site's dropdowns ---------- */
+.site-search-list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, calc(100vw - 2 * var(--header-pad-x)));
+  max-height: min(560px, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  animation: site-search-open 0.14s ease-out;
+}
+
+.site-search-list[hidden] {
   display: none;
 }
 
-/* ---------- The names. --list-size is the biggest that fits (search.js). ---------- */
-.site-search-list {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1em;
-  align-items: baseline;
-  margin-top: clamp(4px, 1.4vh, 16px);
-  font-size: var(--list-size, 1.3rem);
+@keyframes site-search-open {
+  from { opacity: 0; transform: translateY(-4px); }
 }
 
-.site-search-list a {
-  padding: 0.17em 0;
+/* Smaller screens: the full width under the bar. */
+@media (max-width: 1199px) {
+  .site-search-list {
+    top: calc(100% + 2px);
+    right: calc(-1 * var(--header-pad-x));
+    left: calc(-1 * var(--header-pad-x));
+    width: auto;
+    max-height: calc(100dvh - 110px);
+    border-width: 0 0 2px;
+  }
+}
+
+.site-search-message {
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-search-list [role="option"] {
+  display: block;
+  padding: 11px 14px;
   color: var(--ink);
   text-decoration: none;
 }
 
-.site-search-list span {
+.site-search-list [role="option"] + [role="option"] {
+  border-top: 1px solid var(--line);
+}
+
+.site-search-list [role="option"].is-active {
+  background: var(--gold);
+}
+
+@media (max-width: 1199px) {
+  .site-search-list [role="option"],
+  .site-search-message {
+    padding-right: var(--header-pad-x);
+    padding-left: var(--header-pad-x);
+  }
+}
+
+.site-search-name {
+  display: block;
+  font-size: 1.08rem;
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-.site-search-list .is-quiet {
-  color: #74747f;
-}
-
-.site-search-list a:is(:hover, [aria-selected="true"]) {
-  color: var(--blue);
-}
-
-.site-search-leaving {
-  position: absolute;
-  padding: 0.17em 0;
-  pointer-events: none;
-}
-
-.site-search-break {
-  flex: 0 0 100%;
-  height: 0.5em;
-}
-
-.site-search-answer {
-  max-width: 40em;
-  margin: clamp(10px, 2vh, 20px) 0 0;
+.site-search-about {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
   color: var(--muted);
-  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
-  line-height: 1.45;
-  text-wrap: pretty;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.site-search-answer b {
-  margin-right: 4px;
+.site-search-about b {
   color: var(--ink);
   font-weight: 700;
+}
+
+.is-active .site-search-about {
+  color: #3d3d47;
 }
 
 /* ---------- Landing on a result: its words are blue for a moment ---------- */

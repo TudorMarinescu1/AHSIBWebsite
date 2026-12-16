@@ -1,6 +1,6 @@
-/* Search, on every page: the magnifier in the top bar, or Cmd+K (Ctrl+K).
-   It opens with every page, class and link on one screen; typing clears the
-   rest away, and one line under the results answers for the one you're on.
+/* Search, on every page: the magnifier in the top bar, which slides out a
+   search line, or Cmd+K (Ctrl+K). Results drop down under it as you
+   type, each with a line from the page that answers.
 
    There's no list to keep up to date. The first time it opens, it reads the
    site's own pages, the class list (app.js) and the college lists
@@ -22,7 +22,6 @@
   const make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const slug = (text) => clean(text).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- What can be found ---------- */
 
@@ -435,172 +434,129 @@
   if (document.readyState === 'complete') arrive();
   else addEventListener('DOMContentLoaded', arrive, { once: true });
 
-  /* ---------- The search itself ---------- */
-  const dialog = make(`
-    <dialog class="site-search" aria-label="Search the site">
-      <div class="site-search-top">
-        <input type="text" placeholder="Search" aria-label="Search the site" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
-        <p class="site-search-note" role="status"></p>
-      </div>
-      <div class="site-search-list" id="site-search-list" role="listbox" aria-label="Results"></div>
-      <p class="site-search-answer" hidden></p>
-      <button class="site-search-close" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-    </dialog>`);
-  document.body.append(dialog);
-  const input = $('input', dialog);
-  const list = $('.site-search-list', dialog);
-  const note = $('.site-search-note', dialog);
-  const line = $('.site-search-answer', dialog);
-  const MOST = 9; // results shown at once
-  const ASK = { kind: 'tshipley@lvusd.org', title: 'Ask Todd Shipley', text: '', url: 'mailto:tshipley@lvusd.org' };
+  /* ---------- The search bar ----------
+     It starts as the magnifier at the end of the top bar. Clicking it slides
+     a search line out (beside the menu on wide screens, across the bar on
+     smaller ones), and results drop down under it like the site's
+     dropdowns. */
+  const header = opener.closest('.site-header') || document.body;
+  const form = make(`
+    <form class="site-search" role="search" action="#" novalidate>
+      <svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
+      <input type="text" placeholder="Search" aria-label="Search the site" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+      <button class="site-search-close" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <div class="site-search-list" id="site-search-list" role="listbox" aria-label="Results" hidden></div>
+      <p class="site-search-note visually-hidden" role="status"></p>
+    </form>`);
+  opener.before(form);
+  const input = $('input', form);
+  const list = $('.site-search-list', form);
+  const note = $('.site-search-note', form);
+  const MOST = 8; // results shown at once
+  const ASK = { kind: 'Ask', title: 'Ask Todd Shipley', text: 'tshipley@lvusd.org', url: 'mailto:tshipley@lvusd.org' };
 
-  let shown = []; // the results on screen, in order
-  let words = []; // the words they matched
-  let rows = new Map(); // result → its link
+  let shown = []; // the results in the list, in order
   let active = -1; // the one Enter opens
-  const keyOf = (item) => `${item.url} ${item.title}`;
-  const groupOf = (item) => (item.kind === 'Page' ? 0 : item.quick ? 2 : 1);
   const options = () => $$('[role=option]', list);
 
   function point(i) {
     const all = options();
+    all[active]?.classList.remove('is-active');
     all[active]?.setAttribute('aria-selected', 'false');
-    active = all.length && i !== null ? (i + all.length) % all.length : -1;
+    active = all.length ? (i + all.length) % all.length : -1;
     const row = all[active];
     if (!row) { input.removeAttribute('aria-activedescendant'); return; }
+    row.classList.add('is-active');
     row.setAttribute('aria-selected', 'true');
     input.setAttribute('aria-activedescendant', row.id);
     row.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    if (!words.length) return;
-    const item = shown[active];
-    line.innerHTML = `${item.kind ? `<b>${escape(item.kind)}</b> ` : ''}${escape(answer(item, words))}`;
   }
 
-  function makeRow(item) {
+  function makeRow(item, i, words) {
     const away = /^https?:/.test(item.url) && !item.url.startsWith(SITE) ? ' target="_blank" rel="noopener noreferrer"' : '';
     const name = item.kind === 'Class' ? item.title.replace(/^IB /, '') : item.title;
-    return make(`<a role="option" aria-selected="false" tabindex="-1" href="${escape(item.url)}"${away}><span>${escape(name)}</span></a>`);
+    const about = item === ASK ? item.text : answer(item, words, 120);
+    return make(`<a role="option" id="site-search-${i}" aria-selected="false" tabindex="-1" href="${escape(item.url)}"${away}>
+      <span class="site-search-name">${escape(name)}</span>
+      <span class="site-search-about"><b>${escape(item.kind)}</b> ${escape(about)}</span></a>`);
   }
 
-  // Names that stay slide to their new place; the rest fade away.
-  function show(items, matched) {
-    const was = new Map([...rows].map(([key, el]) => [key, el.getBoundingClientRect()]));
-    const next = new Map();
-    const content = [];
-    items.forEach((item, i) => {
-      const key = keyOf(item);
-      const el = rows.get(key) || makeRow(item);
-      el.id = `site-search-${i}`;
-      el.setAttribute('aria-selected', 'false');
-      el.classList.toggle('is-quiet', !matched.length && groupOf(item) > 0);
-      // Before you type, pages, classes and links each start their own line.
-      if (!matched.length && i && groupOf(item) !== groupOf(items[i - 1])) content.push(make('<i class="site-search-break" aria-hidden="true"></i>'));
-      next.set(key, el);
-      content.push(el);
-    });
-    const leaving = [...rows].filter(([key]) => !next.has(key));
-    const moving = !calm.matches && dialog.open && rows.size > 0;
-    list.replaceChildren(...content);
-    if (moving) {
-      next.forEach((el, key) => {
-        const from = was.get(key);
-        const to = el.getBoundingClientRect();
-        if (!from) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-        else if (Math.abs(from.left - to.left) + Math.abs(from.top - to.top) > 1) {
-          el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-        }
-      });
-      const box = list.getBoundingClientRect();
-      leaving.forEach(([key, el]) => {
-        const from = was.get(key);
-        const ghost = make(`<span class="site-search-leaving" aria-hidden="true"></span>`);
-        ghost.append(...el.cloneNode(true).childNodes);
-        ghost.style.cssText = `left: ${from.left - box.left}px; top: ${from.top - box.top}px; width: ${from.width + 1}px`;
-        list.append(ghost);
-        ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: 'forwards' }).finished.then(() => ghost.remove(), () => {});
-      });
-    }
-    rows = next;
-    shown = items;
-    words = matched;
+  function hideList() {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
     active = -1;
-    line.hidden = !matched.length;
-    line.textContent = '';
-    input.setAttribute('aria-expanded', String(items.length > 0));
-    point(matched.length ? 0 : null);
   }
 
   function update() {
     const typed = input.value.trim();
-    if (!index) return; // load() calls back when it's ready
-    if (!typed) {
-      note.textContent = '';
-      show(index.items.filter((item) => item.quick || ['Page', 'Class', 'The core'].includes(item.kind)).sort((a, b) => groupOf(a) - groupOf(b)), []);
-      sizeList();
-      return;
-    }
+    if (!typed) { hideList(); note.textContent = ''; return; }
+    if (!index) { load().then(update); return; }
     const found = search(typed);
-    show(found.results.length ? found.results.slice(0, MOST) : [ASK], found.results.length ? found.words : []);
-    note.textContent = found.results.length ? found.note : `Nothing for “${typed}”.`;
+    const results = found.results.slice(0, MOST);
+    shown = results.length ? results : [ASK];
+    const message = results.length ? found.note : `Nothing for “${typed}”.`;
+    list.replaceChildren(
+      ...(message ? [make(`<p class="site-search-message">${escape(message)}</p>`)] : []),
+      ...shown.map((item, i) => makeRow(item, i, found.words)),
+    );
+    note.textContent = message || count(results.length, 'result');
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    active = -1;
+    point(0);
   }
-  // The Content sheet came in while search was open: redraw only if that
-  // changes the results.
+  // The Content sheet came in while you were typing: redraw if that changes
+  // the results.
   function refresh() {
-    if (!dialog.open || !input.value.trim()) return;
+    if (list.hidden || !input.value.trim()) return;
     const fresh = search(input.value.trim()).results.slice(0, MOST);
-    if (fresh.length && fresh.map(keyOf).join() !== shown.map(keyOf).join()) update();
-  }
-
-  // Before you type, the biggest type that shows everything without
-  // scrolling. Small phones stop at a comfortable size and scroll instead.
-  function sizeList() {
-    if (input.value.trim()) return;
-    for (let size = 60; size >= 17; size -= 1) {
-      dialog.style.setProperty('--list-size', `${size}px`);
-      if (dialog.scrollHeight <= dialog.clientHeight) break;
-    }
-  }
-  // A long question gets smaller type instead of running off the edge.
-  function sizeInput() {
-    input.style.fontSize = '';
-    const room = input.clientWidth / input.scrollWidth;
-    if (room < 1) input.style.fontSize = `${parseFloat(getComputedStyle(input).fontSize) * Math.max(0.4, room * 0.98)}px`;
+    if (fresh.length && fresh.map((item) => item.url + item.title).join() !== shown.map((item) => item.url + item.title).join()) update();
   }
 
   function open() {
-    if ($('dialog[open]')) return;
+    header.classList.add('is-searching');
+    input.focus({ preventScroll: true });
+    load();
+  }
+  function close() {
+    hideList();
     input.value = '';
-    rows = new Map();
-    list.replaceChildren();
-    note.textContent = '';
-    line.hidden = true;
-    dialog.showModal();
-    input.focus();
-    sizeInput();
-    load().then(update);
+    if (!header.classList.contains('is-searching')) return;
+    header.classList.remove('is-searching');
+    opener.focus();
   }
 
   opener.addEventListener('click', open);
-  ['pointerenter', 'focus'].forEach((type) => opener.addEventListener(type, load, { once: true })); // a head start
+  $('.site-search-close', form).addEventListener('click', close);
+  ['pointerenter', 'focus'].forEach((type) => {
+    opener.addEventListener(type, load, { once: true }); // a head start
+    input.addEventListener(type, load, { once: true });
+  });
   addEventListener('keydown', (event) => {
     const apple = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
     const command = apple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
     if (!command || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'k') return;
     event.preventDefault();
-    if (dialog.open) dialog.close();
+    if (header.classList.contains('is-searching')) input.select();
     else open();
   });
 
-  input.addEventListener('input', () => { dialog.scrollTop = 0; sizeInput(); update(); });
+  input.addEventListener('input', update);
+  input.addEventListener('focus', () => { if (input.value.trim()) update(); });
   input.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      const down = event.key === 'ArrowDown';
-      point(active < 0 ? (down ? 0 : -1) : active + (down ? 1 : -1));
-    } else if (event.key === 'Enter' && !event.isComposing) {
+      if (list.hidden) { update(); return; }
+      point(active + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Escape') {
       event.preventDefault();
-      if (input.value.trim() || active >= 0) options()[Math.max(active, 0)]?.click();
+      close();
     }
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!list.hidden) options()[Math.max(active, 0)]?.click();
   });
   list.addEventListener('pointermove', (event) => {
     const i = options().indexOf(event.target.closest('[role=option]'));
@@ -609,15 +565,14 @@
   list.addEventListener('click', (event) => {
     const row = event.target.closest('a');
     if (!row || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    dialog.close();
+    close();
+    input.blur();
     // Picking the spot you're already at scrolls back to it.
     if (row.href === location.href && LOOKED_UP.test(hashId())) { event.preventDefault(); land(); }
   });
-  $('.site-search-close', dialog).addEventListener('click', () => dialog.close());
-
-  addEventListener('resize', () => { if (dialog.open) { sizeInput(); sizeList(); } });
-  // On phones, leave room to scroll the last results above the keyboard.
-  window.visualViewport?.addEventListener('resize', () => {
-    dialog.style.setProperty('--keyboard', `${Math.max(0, innerHeight - visualViewport.height)}px`);
+  // A click or tap anywhere else puts the list away.
+  addEventListener('pointerdown', (event) => {
+    if (form.contains(event.target) || opener.contains(event.target)) return;
+    if (header.classList.contains('is-searching')) close();
   });
 })();
