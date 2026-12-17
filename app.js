@@ -315,6 +315,7 @@ const courses = [
   },
 ];
 
+// search.js reads the list above, up to this line, on pages without app.js.
 const plannerCourses = courses.filter((course) => course.level !== "Core");
 const coreCourses = courses.filter((course) => course.level === "Core");
 const STORAGE_KEY = "ahs-ib-planner-v2";
@@ -410,9 +411,27 @@ function courseSubject(course) {
 
 // Course groups the reader has shrunk, kept while switching filters.
 const collapsedGroups = new Set();
+// Each class starts closed down to its name. These are the ones the reader
+// opened, kept while switching filters or searching.
+const openClasses = new Set();
+
+function setClassOpen(row, open) {
+  const toggle = row.querySelector(".class-toggle");
+  toggle.setAttribute("aria-expanded", String(open));
+  row.classList.toggle("is-open", open);
+  row.querySelector(".course-body").inert = !open;
+  if (open) openClasses.add(row.dataset.course);
+  else openClasses.delete(row.dataset.course);
+}
 
 if (courseGrid) {
   courseGrid.addEventListener("click", (event) => {
+    const classToggle = event.target.closest(".class-toggle");
+    if (classToggle) {
+      const row = classToggle.closest(".course-row");
+      setClassOpen(row, !row.classList.contains("is-open"));
+      return;
+    }
     const toggle = event.target.closest(".group-toggle");
     if (!toggle) return;
     const group = toggle.closest(".course-group");
@@ -440,9 +459,13 @@ function renderGroupJump(groupNames) {
 }
 
 // Open a group if it was closed, so a jump never lands on a closed group.
+// A link to one class (#class-film-hl) opens that class too.
 function openGroup(anchor) {
-  const group = document.getElementById(anchor);
-  if (!group || !group.classList.contains("course-group") || !group.classList.contains("is-collapsed")) return;
+  const target = document.getElementById(anchor);
+  const row = target?.closest(".course-row");
+  if (row && !row.classList.contains("is-open")) setClassOpen(row, true);
+  const group = target?.closest(".course-group");
+  if (!group || !group.classList.contains("is-collapsed")) return;
   const toggle = group.querySelector(".group-toggle");
   if (toggle) toggle.click();
 }
@@ -453,7 +476,19 @@ if (groupJump) {
     if (link) openGroup(link.hash.slice(1));
   });
 }
-window.addEventListener("hashchange", () => openGroup(window.location.hash.slice(1)));
+// A link to a class or group that the filter or the search is hiding shows
+// every class again, then goes to it.
+function landOnCatalogAnchor(scroll = false) {
+  const anchor = window.location.hash.slice(1);
+  if (courseGrid && /^(class|group)-|^core$/.test(anchor)) {
+    const hidden = !document.getElementById(anchor);
+    if (hidden) showAllClasses();
+    openGroup(anchor);
+    if (hidden || scroll) document.getElementById(anchor)?.scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", () => landOnCatalogAnchor());
+if (courseGrid) window.addEventListener("catalog:land", () => landOnCatalogAnchor(true));
 
 function matchesFilter(course, filter) {
   if (filter === "all") return true;
@@ -464,8 +499,37 @@ function matchesFilter(course, filter) {
 // An arrow pointing down; the stylesheet turns it up while the group is open.
 const expandArrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg>`;
 
+// The search above the list ("Find a class") works with the filter: both
+// have to match. It finds a class the way the Schedule Builder's search does.
+const catalogFind = document.querySelector("#catalogFind");
+const catalogClear = document.querySelector("#catalogClear");
+const catalogCount = document.querySelector("#catalogCount");
+let catalogFilter = "all";
+
+if (catalogFind) {
+  catalogFind.addEventListener("input", () => renderCatalog(catalogFilter));
+  catalogFind.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && catalogFind.value) {
+      event.preventDefault();
+      catalogClear.click();
+    }
+  });
+  catalogClear.addEventListener("click", () => {
+    catalogFind.value = "";
+    renderCatalog(catalogFilter);
+    catalogFind.focus();
+  });
+}
+
+function showAllClasses() {
+  if (catalogFind) catalogFind.value = "";
+  document.querySelector('[data-filter="all"]')?.click();
+}
+
 function renderCatalog(filter = "all") {
   if (!courseGrid) return;
+  catalogFilter = filter;
+  const query = catalogFind ? catalogFind.value.trim().toLowerCase() : "";
 
   const groupOrder = [
     "Group 1: Studies in Language and Literature",
@@ -476,7 +540,9 @@ function renderCatalog(filter = "all") {
     "Group 6: The Arts",
     "Core",
   ];
-  const visible = courses.filter((course) => matchesFilter(course, filter));
+  const visible = courses.filter((course) => matchesFilter(course, filter) && matchesSearch(course, query));
+  // A search that finds just one class opens it.
+  const found = query && visible.length === 1 ? visible[0].id : "";
 
   courseGrid.innerHTML = groupOrder
     .map((groupName) => {
@@ -496,7 +562,7 @@ function renderCatalog(filter = "all") {
         return subjectName(a).localeCompare(subjectName(b)) || a.level.localeCompare(b.level);
       });
 
-      const open = !collapsedGroups.has(groupName);
+      const open = query !== "" || !collapsedGroups.has(groupName); // a search shows what it found
       const bodyId = `group-${groupName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       const [groupNumber, groupTitle] = groupParts(groupName);
       const spokenNumber = groupName.includes(":") ? `<span class="sr-only">${groupNumber}: </span>` : "";
@@ -517,7 +583,7 @@ function renderCatalog(filter = "all") {
           <div class="course-group-body" id="${bodyId}"${open ? "" : " inert"}>
             <div class="course-stack">
               <div class="rows course-rows">
-                ${groupCourses.map(courseRow).join("")}
+                ${groupCourses.map((course) => courseRow(course, found === course.id || openClasses.has(course.id))).join("")}
               </div>
             </div>
           </div>
@@ -526,17 +592,26 @@ function renderCatalog(filter = "all") {
     })
     .join("");
 
+  if (!visible.length) courseGrid.innerHTML = `<p class="catalog-none">No classes match. Try a shorter word, or pick All.</p>`;
+  if (catalogClear) catalogClear.hidden = !query;
+  if (catalogCount) catalogCount.textContent = query ? `${visible.length} ${visible.length === 1 ? "class" : "classes"}` : "";
+  if (groupJump) groupJump.hidden = !visible.length;
+
   renderGroupJump(groupOrder.filter((groupName) => visible.some((course) => course.group === groupName)));
 }
 
-function courseRow(course) {
+// One class: its name is a button that opens and closes what it covers and
+// how it's assessed.
+function courseRow(course, open) {
   const meta = course.level === "Core" ? "Core" : `${course.level} · ${course.twoYear ? "2-year" : "1-year"}`;
   return `
-    <div class="course-row">
-      <h3>${keepLevel(course.title)} <small>${meta}</small></h3>
-      <div class="course-text">
-        ${course.details.map((detail) => `<p>${detail}</p>`).join("")}
-        <div class="seq"><span>Assessments</span><ul>${course.assessments.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+    <div class="course-row${open ? " is-open" : ""}" id="class-${course.id}" data-course="${course.id}">
+      <h3><button class="class-toggle" type="button" aria-expanded="${open}" aria-controls="about-${course.id}"><span class="class-name">${keepLevel(course.title)}</span> <small>${meta}</small><span class="class-arrow" aria-hidden="true">${expandArrow}</span></button></h3>
+      <div class="course-body" id="about-${course.id}"${open ? "" : " inert"}>
+        <div class="course-text">
+          ${course.details.map((detail) => `<p>${detail}</p>`).join("")}
+          <div class="seq"><span>Assessments</span><ul>${course.assessments.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+        </div>
       </div>
     </div>
   `;

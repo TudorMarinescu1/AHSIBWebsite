@@ -1,0 +1,338 @@
+/* Search, on every page (search.js): a search line in the top bar, with
+   its results dropping down under it like the site's dropdowns. Wide
+   screens show the line; smaller ones show the magnifier, which opens the
+   line across the bar. */
+
+/* ---------- The magnifier and the close button ---------- */
+.site-search-open,
+.site-search-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.site-search-open:focus-visible,
+.site-search-close:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* The menu stays on the right, beside it. */
+.site-header .nav {
+  margin-left: auto;
+}
+
+.site-search-open {
+  margin: 8px -11px 0 -8px;
+}
+
+.site-header.is-condensed .site-search-open {
+  margin-top: 0;
+}
+
+/* Small windows: a tighter menu, so the magnifier doesn't push it onto a
+   second line. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .site-header {
+    gap: 14px;
+  }
+
+  .site-header .nav {
+    column-gap: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-search-open,
+  .site-header.is-condensed .site-search-open {
+    order: 1;
+    width: 48px;
+    height: 48px;
+    margin: 0 -6px 0 auto;
+  }
+
+  .site-header .mobile-menu-toggle {
+    order: 2;
+  }
+
+  /* Keep the school's name on one line beside both buttons. */
+  .site-header {
+    gap: 6px;
+  }
+
+  .site-header .brand {
+    gap: 10px;
+  }
+
+  .site-header:not(.is-condensed) .brand-seal {
+    width: 52px;
+    height: 52px;
+  }
+
+  .site-header:not(.is-condensed) .brand-logo {
+    width: 49px;
+  }
+
+  .site-header:not(.is-condensed) .brand strong {
+    font-size: 1.05rem;
+  }
+
+  .site-header .brand small {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 760px) {
+  .site-header .brand {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- The search line: bold text with a line under it ----------
+   It starts as the magnifier. Clicking it slides the line out to the left:
+   beside the menu on wide screens, across the whole bar on smaller ones. */
+.site-search {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-bottom: 2px solid currentColor;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s;
+}
+
+.site-header.is-searching .site-search {
+  overflow: visible;
+  visibility: visible;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header.is-searching .site-search-open {
+  display: none;
+}
+
+.site-search-icon {
+  flex: none;
+}
+
+.site-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0 7px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+  appearance: none;
+}
+
+.site-search input::placeholder {
+  color: inherit;
+  opacity: 0.62;
+}
+
+.site-search:focus-within {
+  border-bottom-color: var(--blue);
+  box-shadow: 0 2px 0 var(--blue);
+}
+
+/* Gold where the bar is see-through over the homepage photo. */
+.site-header--overlay .site-search:focus-within {
+  border-bottom-color: var(--gold);
+  box-shadow: 0 2px 0 var(--gold);
+}
+
+.site-search-close {
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+}
+
+/* Wide screens: it grows beside the menu, which moves over to make room. */
+@media (min-width: 1200px) {
+  .site-search {
+    margin-top: 4px;
+  }
+
+  .site-header.is-condensed .site-search {
+    margin-top: 0;
+  }
+
+  .site-header.is-searching .site-search {
+    width: clamp(220px, 19vw, 280px);
+  }
+}
+
+/* Smaller screens: it slides across the whole bar from the magnifier. */
+@media (max-width: 1199px) {
+  .site-search {
+    position: absolute;
+    top: 0;
+    right: var(--header-pad-x);
+    bottom: 0;
+    left: var(--header-pad-x);
+    width: auto;
+    border-bottom: 0;
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s;
+  }
+
+  .site-header.is-searching .site-search {
+    clip-path: inset(0 -50vw -100vh -50vw);
+    transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .site-search:focus-within,
+  .site-header--overlay .site-search:focus-within {
+    box-shadow: none;
+  }
+
+  .site-header > :not(.site-search) {
+    transition: opacity 0.2s ease;
+  }
+
+  .site-header.is-searching > :not(.site-search) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .site-search input {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---------- The results, like the site's dropdowns ---------- */
+.site-search-list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, calc(100vw - 2 * var(--header-pad-x)));
+  max-height: min(560px, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  animation: site-search-open 0.14s ease-out;
+}
+
+.site-search-list[hidden] {
+  display: none;
+}
+
+@keyframes site-search-open {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+/* Smaller screens: the full width under the bar. */
+@media (max-width: 1199px) {
+  .site-search-list {
+    top: calc(100% + 2px);
+    right: calc(-1 * var(--header-pad-x));
+    left: calc(-1 * var(--header-pad-x));
+    width: auto;
+    max-height: calc(100dvh - 110px);
+    border-width: 0 0 2px;
+  }
+}
+
+.site-search-message {
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-search-list [role="option"] {
+  display: block;
+  padding: 11px 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-search-list [role="option"] + [role="option"] {
+  border-top: 1px solid var(--line);
+}
+
+.site-search-list [role="option"].is-active {
+  background: var(--gold);
+}
+
+@media (max-width: 1199px) {
+  .site-search-list [role="option"],
+  .site-search-message {
+    padding-right: var(--header-pad-x);
+    padding-left: var(--header-pad-x);
+  }
+}
+
+.site-search-name {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.site-search-about {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.site-search-about b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.is-active .site-search-about {
+  color: #3d3d47;
+}
+
+/* ---------- Landing on a result: its words are blue for a moment ---------- */
+.site-search-landed {
+  scroll-margin-top: 90px;
+  animation: site-search-landed 1.6s ease-out;
+}
+
+/* Gold where the page is already blue. */
+.roster .site-search-landed {
+  animation-name: site-search-landed-gold;
+}
+
+@keyframes site-search-landed {
+  0%, 40% { color: var(--blue); }
+}
+
+@keyframes site-search-landed-gold {
+  0%, 40% { color: var(--gold); }
+}
+
+@media print {
+  .site-search {
+    display: none;
+  }
+}

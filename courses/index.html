@@ -23,14 +23,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=gold-highlight-3">
+    <link rel="stylesheet" href="../styles.css?v=search-1">
     <!-- Hides the main heading until motion.js raises it word by word (styles.css, "Motion"). -->
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("heading-rise");</script>
     <script src="../site.js?v=jump-1" defer></script>
-    <link rel="stylesheet" href="courses.css?v=content-1">
-    <link rel="stylesheet" href="../navigation.css?v=revamp-2">
-    <script src="../navigation.js?v=danger-1" defer></script>
+    <link rel="stylesheet" href="courses.css?v=catalog-2">
+    <link rel="stylesheet" href="../navigation.css?v=menu-compact-1">
+    <link rel="stylesheet" href="../search.css?v=bar-2">
+    <script src="../navigation.js?v=menu-2" defer></script>
     <script src="../motion.js?v=motion-2" defer></script>
+    <script src="../search.js?v=bar-catalog-return-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -40,22 +42,28 @@
       <nav id="primary-nav" class="nav" aria-label="Primary">
         <details class="nav-dropdown"><summary>Home<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../home/index.html">About IB at AHS</a><a href="../families/index.html">For Families</a><a href="../students/index.html">For Students</a><a href="../faq/index.html">FAQ</a></div></details><details class="nav-dropdown"><summary>Pathways<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../diploma/index.html">IB Diploma</a><a href="../merit-scholar/index.html">AHS IB Merit Scholar</a><a href="../certificate/index.html">IB Course Candidate</a></div></details><details class="nav-dropdown is-active"><summary>Courses<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a class="is-active" href="../courses/index.html">Course Catalog</a><a href="../planner/index.html">Schedule Builder</a><a href="../exams/index.html">Exams</a></div></details><details class="nav-dropdown"><summary>IB Experiences<span class="nav-caret" aria-hidden="true"></span></summary><div class="nav-menu"><button class="mobile-nav-back" type="button"><span aria-hidden="true">←</span> Back</button><a href="../alumni/index.html">Alumni</a><a href="../university-admissions/index.html">University Admissions</a></div></details><a href="../student-board/index.html">IB Student Board</a>
       </nav>
+      <button class="site-search-open" type="button" aria-label="Search the site"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg></button>
     </header>
     <main id="main" tabindex="-1">
       <section class="page-hero">
         <p class="crumb">Courses › <b>Course Catalog</b></p>
         <h1>Classes offered at&nbsp;AHS</h1>
-        <p class="lead">Explore the IB subjects available to juniors and seniors, how each course contributes to the diploma, and what kind of work to expect.</p>
+        <p class="lead">Every IB class AHS offers juniors and seniors. Open one to see what it covers and how it&rsquo;s assessed.</p>
       </section>
       <section class="section catalog-section" aria-label="Course catalog">
         <div class="catalog-controls">
+          <div class="catalog-find" role="search">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
+            <input id="catalogFind" type="text" placeholder="Find a class" aria-label="Find a class" autocomplete="off" spellcheck="false">
+            <button class="catalog-clear" id="catalogClear" type="button" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+            <p class="catalog-count" id="catalogCount" role="status"></p>
+          </div>
           <div class="filter-pills" role="group" aria-label="Course filters">
             <button class="chip is-active" data-filter="all" type="button" aria-pressed="true">All <span class="chip-count"></span></button>
             <button class="chip" data-filter="hl" type="button" aria-pressed="false">HL <span class="chip-count"></span></button>
             <button class="chip" data-filter="sl" type="button" aria-pressed="false">SL <span class="chip-count"></span></button>
             <button class="chip" data-filter="core" type="button" aria-pressed="false">Core <span class="chip-count"></span></button>
           </div>
-          <p class="catalog-hint">Six subject groups and the core. <br>Use the arrow beside a group to close or open it.</p>
         </div>
         <nav class="group-jump" id="groupJump" aria-label="Jump to a subject group"></nav>
         <div class="course-grid" id="courseGrid"></div>
@@ -64,17 +72,15 @@
         <h2>Why the <span class="nowrap">two-year</span> plan matters</h2>
         <div class="prose">
           <p class="big">HL classes generally span both junior and senior year, so treat them as a two-year commitment.</p>
-          <p>SL courses are often one-year courses and can help you complete subject groups, balance workload, or explore a specific academic interest. SL exams don&rsquo;t earn college credit at the UCs or most other colleges.</p>
+          <p>SL courses are often one-year courses and can help you complete subject groups, balance workload, or explore a specific academic interest.</p>
           <p>Some classes have prerequisites or recommended prior coursework. Review your math placement, science sequence, language level, and arts experience with <a href="https://sites.google.com/lvusd.org/ahscounseling/home" target="_blank" rel="noopener noreferrer">counselors</a> and teachers before you finalize a plan.</p>
+          <p>The <a href="../planner/index.html">Schedule Builder</a> places HL classes in both years for you, and you can add AP or CP courses around them.</p>
           <div class="year-bars" aria-hidden="true">
             <div class="year-bars-head"><span></span><span>11th grade</span><span>12th grade</span></div>
             <div class="year-bars-row"><b>HL</b><span class="bar bar--hl">Spans both years</span></div>
             <div class="year-bars-row"><b>SL</b><span class="bar bar--sl">Often one year</span></div>
           </div>
         </div>
-      </section>
-      <section class="section statement small band blue planning-tip">
-        <p><b>Planning tip:</b> use the <a href="../planner/index.html">Schedule Builder</a> after reading the catalog. It automatically places HL classes in both years and lets you add AP or CP courses in the remaining space.</p>
       </section>
     </main>
     <footer class="site-footer">
@@ -98,6 +104,6 @@
         <a class="footer-top" href="#">Back to top &uarr;</a>
       </div>
     </footer>
-    <script src="../app.js?v=english-hl-check-1"></script>
+    <script src="../app.js?v=catalog-return-1"></script>
   </body>
 </html>

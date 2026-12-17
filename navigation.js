@@ -17,11 +17,10 @@
   mobileNav.className = 'mobile-nav';
   mobileNav.setAttribute('aria-label', nav.getAttribute('aria-label') || 'Primary');
   let rise = 0;
-  const reveal = el => el.style.setProperty('--rise', rise++);
   function copyLink(link) {
     const copy = link.cloneNode(true);
     if (copy.classList.contains('is-active')) copy.setAttribute('aria-current', 'page');
-    reveal(copy);
+    copy.style.setProperty('--rise', rise++); // one after another
     return copy;
   }
   [...nav.children].forEach(item => {
@@ -31,12 +30,13 @@
       const group = document.createElement('div');
       group.className = 'mobile-nav-group';
       group.setAttribute('role', 'group');
+      // The group's name, faded, above its pages.
       const label = document.createElement('div');
       label.className = 'mobile-nav-label';
       label.id = `mobile-nav-label-${rise}`;
       label.textContent = item.querySelector('summary').textContent.trim();
+      label.style.setProperty('--rise', rise++);
       group.setAttribute('aria-labelledby', label.id);
-      reveal(label);
       group.append(label, ...[...item.querySelectorAll('.nav-menu a[href]')].map(copyLink));
       mobileNav.append(group);
     }
@@ -60,12 +60,16 @@
       closeDropdowns();
       if (restoreFocus) toggle.focus();
     } else {
+      mobileNav.style.setProperty('--menu-top', `${header.offsetHeight}px`);
       mobileNav.scrollTop = 0;
       mobileNav.querySelector('a')?.focus({ preventScroll: true });
     }
   }
 
   toggle.addEventListener('click', () => setMenu(!menuOpen));
+  // The magnifier stays in the bar while the menu is open; search takes over.
+  const searchButton = header.querySelector('.site-search-open');
+  searchButton?.addEventListener('click', () => { if (menuOpen) setMenu(false, false); });
 
   // The footer waits behind the page and is uncovered as you scroll to the
   // end (styles.css), but only when it fits on screen; a taller footer
@@ -125,7 +129,7 @@
       }
     }
     if (event.key === 'Tab' && mobile.matches && menuOpen) {
-      const focusable = [toggle, ...mobileNav.querySelectorAll('a[href]')];
+      const focusable = [toggle, ...mobileNav.querySelectorAll('a[href]'), searchButton].filter(Boolean);
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
