@@ -478,15 +478,17 @@ if (groupJump) {
 }
 // A link to a class or group that the filter or the search is hiding shows
 // every class again, then goes to it.
-window.addEventListener("hashchange", () => {
+function landOnCatalogAnchor(scroll = false) {
   const anchor = window.location.hash.slice(1);
   if (courseGrid && /^(class|group)-|^core$/.test(anchor)) {
     const hidden = !document.getElementById(anchor);
     if (hidden) showAllClasses();
     openGroup(anchor);
-    if (hidden) document.getElementById(anchor)?.scrollIntoView();
+    if (hidden || scroll) document.getElementById(anchor)?.scrollIntoView();
   }
-});
+}
+window.addEventListener("hashchange", () => landOnCatalogAnchor());
+if (courseGrid) window.addEventListener("catalog:land", () => landOnCatalogAnchor(true));
 
 function matchesFilter(course, filter) {
   if (filter === "all") return true;

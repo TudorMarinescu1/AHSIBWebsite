@@ -568,7 +568,15 @@
     close();
     input.blur();
     // Picking the spot you're already at scrolls back to it.
-    if (row.href === location.href && LOOKED_UP.test(hashId())) { event.preventDefault(); land(); }
+    if (row.href !== location.href) return;
+    const id = hashId();
+    if (here === 'courses' && id.startsWith('class-')) {
+      event.preventDefault();
+      dispatchEvent(new Event('catalog:land'));
+    } else if (LOOKED_UP.test(id)) {
+      event.preventDefault();
+      land();
+    }
   });
   // A click or tap anywhere else puts the list away.
   addEventListener('pointerdown', (event) => {
