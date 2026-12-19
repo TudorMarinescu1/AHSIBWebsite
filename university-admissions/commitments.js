@@ -440,8 +440,11 @@ function makeSystem(classData, miniature = false) {
   return system;
 }
 
-function render() {
+function render({ restoreGlobe = false } = {}) {
   const data = years[current];
+  const oldPlanet = stage.querySelector('.main-system .planet');
+  const restoreFocus = restoreGlobe && oldPlanet === document.activeElement;
+  const keepOpen = restoreGlobe && globes.pinned() === String(data.year);
   if (title) title.textContent = `Class of ${data.year}`;
   if (details) details.textContent = `${data.schools.reduce((sum, school) => sum + school[1], 0)} commitments`;
   // A ring that was slowed or held is behind the clock the new one starts
@@ -453,17 +456,20 @@ function render() {
     const clock = (performance.now() / 1000 / ORBIT_SECONDS[ring]) % 1;
     ringTurns.set(key, ((ringTurns.get(key) || 0) + (progress - clock) * 360) % 360);
   });
-  globes.hidePlaces();
+  if (!keepOpen) globes.hidePlaces();
   // Keep any small globes still sliding off the side (see switchClass).
   [...stage.children].forEach(child => { if (!child.classList.contains('leaving')) child.remove(); });
   if (current > 0) stage.append(makeNeighbor(years[current - 1], current - 1, 'previous'));
   else stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
   const main = document.createElement('div');
   main.className = 'main-system';
-  main.append(makeSystem(data));
+  const system = makeSystem(data);
+  main.append(system);
   stage.append(main);
   if (current < years.length - 1) stage.append(makeNeighbor(years[current + 1], current + 1, 'next'));
   else stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
+  if (keepOpen) showPlaces(system, { keepView: true });
+  if (restoreFocus) system.querySelector('.planet')?.focus({ preventScroll: true });
   // Paint the new globes right away (before any switch animation snapshots them).
   globes.refresh();
   // Tell the list of colleges under the globes (class-list.js) which class
@@ -939,7 +945,7 @@ const globes = (() => {
   // Pin a class's colleges on its globe and turn it to face them: the middle
   // of all of them, counting each student, comes round to the front, with
   // the globe standing straight up (north at the top).
-  function showPlaces(year, schools, layer) {
+  function showPlaces(year, schools, layer, { keepView = false } = {}) {
     const pins = [];
     layer?.replaceChildren();
     for (const [name, count, domain] of schools) {
@@ -968,6 +974,12 @@ const globes = (() => {
     load(DETAILED);
     if (!loose.has(pinned.year)) grab(pinned.year);
     const globe = loose.get(pinned.year);
+    if (keepView && globe.still) {
+      // Replace the pins without restarting the spin or moving the globe.
+      drawAll();
+      start();
+      return;
+    }
     Object.assign(globe, { held: false, still: true, spin: [0, 0, 0], since: 0 });
     const sum = pins.reduce((total, pin) => total.map((v, i) => v + pin.at[i] * pin.count), [0, 0, 0]);
     const length = Math.hypot(...sum);
@@ -1142,7 +1154,7 @@ const ringSpeeds = (() => {
 // A thrown ring flies free for a moment; after that, an emblem under the mouse
 // brakes it, so you can catch it: a fast one drags past, a slow one stops.
 // With reduced motion on, dragging still works, but nothing keeps going.
-(() => {
+const cancelGlobeDrag = (() => {
   const MAX_RING_SPEED = 540; // degrees a second
   const FREE_SECONDS = 0.7;   // how long a throw can't be slowed by the mouse
   const thrown = new Map();   // "2026-0" -> { speed (degrees a second on top of its orbit), since }
@@ -1324,6 +1336,7 @@ const ringSpeeds = (() => {
     light(null);
     ringSpeeds.movedTo(null);
   });
+  return () => { if (drag) end({ type: 'pointercancel', pointerId: drag.id }); };
 })();
 
 // ---------- Where the colleges are ----------
@@ -1331,12 +1344,12 @@ const ringSpeeds = (() => {
 // to face the class's colleges and pins each one. Pointing at a pin, or
 // tapping it, names the colleges there. Clicking the globe away from the
 // pins, Escape, or picking another class puts them away.
-function showPlaces(system) {
+function showPlaces(system, options) {
   const data = years.find(c => String(c.year) === system.dataset.year);
   if (!data) return;
   system.classList.add('is-pinned');
   system.querySelector('.planet').setAttribute('aria-pressed', 'true');
-  globes.showPlaces(data.year, data.schools, system.querySelector('.pin-logos'));
+  globes.showPlaces(data.year, data.schools, system.querySelector('.pin-logos'), options);
 }
 
 function hidePlaces(system) {
@@ -1409,15 +1422,18 @@ const knownWebsites = new Map(classes.flatMap(c => c.schools.map(([name, , site]
 window.contentSheet?.collegeClasses(knownWebsites).then(fresh => {
   const same = (a, b) => JSON.stringify([...a].sort((x, y) => x.year - y.year)) === JSON.stringify([...b].sort((x, y) => x.year - y.year));
   if (!fresh.length || same(fresh, classes)) return;
+  cancelGlobeDrag();
+  settleSwitch();
   const wasNewest = current === years.length - 1;
   const showing = years[current].year;
-  settleSwitch();
+  const globeInUse = globes.pinned() === String(showing)
+    || stage.querySelector('.main-system .planet') === document.activeElement;
   classes.splice(0, classes.length, ...fresh);
   years.splice(0, years.length, ...[...classes].sort((a, b) => a.year - b.year));
   const kept = years.findIndex(c => c.year === showing);
-  current = wasNewest || kept < 0 ? years.length - 1 : kept;
+  current = kept < 0 || (wasNewest && !globeInUse) ? years.length - 1 : kept;
   stage.dataset.year = years[current].year;
   stage.dispatchEvent(new CustomEvent('classesupdate', { bubbles: true }));
-  render();
+  render({ restoreGlobe: true });
 }).catch(() => { /* keep the lists above */ });
 
