@@ -217,6 +217,46 @@ const schoolColors = {
   'osu.edu': ['#ba0101', '#676767'], 'siena.edu': ['#006e4f', '#ffffff'],
   'syracuse.edu': ['#d34400', '#ffffff'], 'tufts.edu': ['#3e8ede', '#63493a']
 };
+// Where each college is (latitude, longitude), for the pins that show when
+// you click the big globe. A college the Content sheet adds that isn't here
+// just gets no pin, so add it here too.
+const places = {
+  'acu.edu': [32.47, -99.71], 'american.edu': [38.94, -77.09], 'arizona.edu': [32.23, -110.95],
+  'aup.edu': [48.86, 2.3], 'bangor.ac.uk': [53.23, -4.13], 'barnard.edu': [40.81, -73.96],
+  'baylor.edu': [31.55, -97.11], 'berkeley.edu': [37.87, -122.26], 'brown.edu': [41.83, -71.4],
+  'brynmawr.edu': [40.03, -75.31], 'bu.edu': [42.35, -71.11], 'byu.edu': [40.25, -111.65],
+  'callutheran.edu': [34.22, -118.88], 'calpoly.edu': [35.3, -120.66], 'cgc.edu': [33.29, -111.79],
+  'clarku.edu': [42.25, -71.82], 'colorado.edu': [40.01, -105.27], 'coloradocollege.edu': [38.85, -104.82],
+  'concordia.ca': [45.5, -73.58], 'cornell.edu': [42.45, -76.48], 'csuci.edu': [34.16, -119.04],
+  'csun.edu': [34.24, -118.53], 'csus.edu': [38.56, -121.42], 'dickinson.edu': [40.2, -77.2],
+  'du.edu': [39.68, -104.96], 'duke.edu': [36.0, -78.94], 'fidm.edu': [34.04, -118.26],
+  'fitnyc.edu': [40.75, -73.99], 'fsu.edu': [30.44, -84.3], 'fullerton.edu': [33.88, -117.89],
+  'georgetown.edu': [38.91, -77.07], 'howard.edu': [38.92, -77.02], 'hunter.cuny.edu': [40.77, -73.96],
+  'illinois.edu': [40.1, -88.23], 'iu.edu': [39.17, -86.52], 'iwu.edu': [40.49, -88.99],
+  'kcl.ac.uk': [51.51, -0.12], 'lawrence.edu': [44.26, -88.4], 'lclark.edu': [45.45, -122.67],
+  'lehigh.edu': [40.61, -75.38], 'lmu.edu': [33.97, -118.42], 'london.ac.uk': [51.52, -0.13],
+  'mcgill.ca': [45.5, -73.58], 'moorparkcollege.edu': [34.3, -118.83], 'msu.edu': [42.72, -84.48],
+  'ncsu.edu': [35.79, -78.68], 'newhaven.edu': [41.29, -72.96], 'northeastern.edu': [42.34, -71.09],
+  'northwestern.edu': [42.06, -87.68], 'nyu.edu': [40.73, -74.0], 'olemiss.edu': [34.37, -89.54],
+  'oregonstate.edu': [44.56, -123.28], 'osu.edu': [40.01, -83.03], 'otis.edu': [33.96, -118.42],
+  'pepperdine.edu': [34.04, -118.71], 'piercecollege.edu': [34.18, -118.58], 'pratt.edu': [40.69, -73.96],
+  'princeton.edu': [40.34, -74.66], 'purdue.edu': [40.42, -86.92], 'queensu.ca': [44.23, -76.5],
+  'sarahlawrence.edu': [40.94, -73.84], 'sbcc.edu': [34.41, -119.7], 'sdsu.edu': [32.77, -117.07],
+  'sfsu.edu': [37.72, -122.48], 'siena.edu': [42.72, -73.75], 'sjsu.edu': [37.34, -121.88],
+  'smc.edu': [34.02, -118.47], 'smu.edu': [32.84, -96.78], 'st-andrews.ac.uk': [56.34, -2.79],
+  'suffolk.edu': [42.36, -71.06], 'syracuse.edu': [43.04, -76.13], 'tufts.edu': [42.41, -71.12],
+  'tulane.edu': [29.94, -90.12], 'ucalgary.ca': [51.08, -114.13], 'ucd.ie': [53.31, -6.22],
+  'ucdavis.edu': [38.54, -121.75], 'ucdenver.edu': [39.75, -105.0], 'uci.edu': [33.64, -117.84],
+  'ucla.edu': [34.07, -118.44], 'ucm.es': [40.45, -3.73], 'ucmerced.edu': [37.37, -120.42],
+  'ucr.edu': [33.97, -117.33], 'ucsb.edu': [34.41, -119.85], 'ucsc.edu': [36.99, -122.06],
+  'ucsd.edu': [32.88, -117.23], 'uga.edu': [33.95, -83.37], 'umd.edu': [38.99, -76.94],
+  'umich.edu': [42.28, -83.74], 'umt.edu': [46.86, -113.98], 'uncsa.edu': [36.08, -80.24],
+  'unh.edu': [43.14, -70.93], 'uoregon.edu': [44.04, -123.07], 'usc.edu': [34.02, -118.29],
+  'usfca.edu': [37.78, -122.45], 'usu.edu': [41.75, -111.81], 'uw.edu': [47.66, -122.31],
+  'virginia.edu': [38.03, -78.51], 'viterbo.edu': [43.81, -91.24], 'vt.edu': [37.23, -80.42],
+  'westpoint.edu': [41.39, -73.96], 'whitman.edu': [46.07, -118.33], 'wisc.edu': [43.08, -89.41],
+  'wsu.edu': [46.73, -117.16], 'wustl.edu': [38.65, -90.31]
+};
 // Approximate display order for the list of each class's colleges under the
 // globes (class-list.js), not an official ranking. Different types of schools
 // and specialized programs are not directly comparable. Edit these lists as needed.
@@ -292,11 +332,20 @@ function makeSystem(classData, miniature = false) {
     });
     system.append(grabbers);
   }
-  // The globes are a picture to look at, not buttons: the big list under them
-  // (class-list.js) has the same colleges for every reader.
+  // Clicking the big globe shows where the class's colleges are (see "Where
+  // the colleges are" below). The big list under the globes (class-list.js)
+  // has the same colleges for every reader.
   const planet = document.createElement('span');
   planet.className = 'planet';
   planet.innerHTML = `<canvas class="globe-surface" aria-hidden="true"></canvas><span class="class-label"><span>Class of</span><strong>${classData.year}</strong></span>`;
+  if (!miniature) {
+    planet.setAttribute('role', 'button');
+    planet.tabIndex = 0;
+    planet.setAttribute('aria-pressed', 'false');
+    planet.setAttribute('aria-label', `Show where the Class of ${classData.year}'s colleges are on the globe`);
+    system.append(Object.assign(document.createElement('div'), { className: 'pin-logos', ariaHidden: 'true' }));
+    system.append(Object.assign(document.createElement('span'), { className: 'pin-label', hidden: true }));
+  }
   system.append(planet);
   const schools = classData.schools;
   const sizes = radii.length > 3 ? [4, 5, Math.floor((schools.length - 9) / 2), Math.ceil((schools.length - 9) / 2)] : schools.length > 13 ? [4, 5, schools.length - 9] : [3, 4, schools.length - 7];
@@ -391,8 +440,11 @@ function makeSystem(classData, miniature = false) {
   return system;
 }
 
-function render() {
+function render({ restoreGlobe = false } = {}) {
   const data = years[current];
+  const oldPlanet = stage.querySelector('.main-system .planet');
+  const restoreFocus = restoreGlobe && oldPlanet === document.activeElement;
+  const keepOpen = restoreGlobe && globes.pinned() === String(data.year);
   if (title) title.textContent = `Class of ${data.year}`;
   if (details) details.textContent = `${data.schools.reduce((sum, school) => sum + school[1], 0)} commitments`;
   // A ring that was slowed or held is behind the clock the new one starts
@@ -404,16 +456,20 @@ function render() {
     const clock = (performance.now() / 1000 / ORBIT_SECONDS[ring]) % 1;
     ringTurns.set(key, ((ringTurns.get(key) || 0) + (progress - clock) * 360) % 360);
   });
+  if (!keepOpen) globes.hidePlaces();
   // Keep any small globes still sliding off the side (see switchClass).
   [...stage.children].forEach(child => { if (!child.classList.contains('leaving')) child.remove(); });
   if (current > 0) stage.append(makeNeighbor(years[current - 1], current - 1, 'previous'));
   else stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
   const main = document.createElement('div');
   main.className = 'main-system';
-  main.append(makeSystem(data));
+  const system = makeSystem(data);
+  main.append(system);
   stage.append(main);
   if (current < years.length - 1) stage.append(makeNeighbor(years[current + 1], current + 1, 'next'));
   else stage.append(Object.assign(document.createElement('div'), {className: 'neighbor-placeholder'}));
+  if (keepOpen) showPlaces(system, { keepView: true });
+  if (restoreFocus) system.querySelector('.planet')?.focus({ preventScroll: true });
   // Paint the new globes right away (before any switch animation snapshots them).
   globes.refresh();
   // Tell the list of colleges under the globes (class-list.js) which class
@@ -563,35 +619,44 @@ function switchClass(index, fromKeyboard = false) {
 const globes = (() => {
   const SECONDS_PER_TURN = 60;
   const FIRST_SIDE = 95 / 360; // start with the Americas (95° west) facing you
-  const MAP_W = 1600;
-  const MAP_H = 800;
+  // Two maps: earth.svg, simple and quick, for the globes as they normally
+  // are, and earth-detailed.svg, with every coastline and island, for the
+  // grown globe. The detailed one is only fetched the first time it's needed.
+  const SIMPLE = { src: 'earth.svg?v=5', w: 1600, h: 800, data: null };
+  const DETAILED = { src: 'earth-detailed.svg?v=2', w: 3200, h: 1600, data: null };
+  const MAP_W = SIMPLE.w;
+  const MAP_H = SIMPLE.h;
   const views = new Map(); // canvas -> { size, longitude, row, image }
   // Redraw a globe when its planet changes size (like when the window is
   // resized).
   const resized = new ResizeObserver(() => drawAll());
-  let map = null;
   let frame = 0;
   let lastDraw = 0;
   let lastTick = 0;
   const NORMAL_SPIN = 2 * Math.PI / SECONDS_PER_TURN; // radians a second
   const MAX_SPIN = 14;
-  const loose = new Map();   // class year -> { R, spin, held, since }
+  const loose = new Map();   // class year -> { R, spin, held, since, still, aim }
   const offsets = new Map(); // class year -> turns ahead of the shared spin
   let onScreen = true;
+  let pinned = null; // the class whose colleges are pinned: { year, pins, spots }
 
-  // Read the map's pixels once.
-  const source = new Image();
-  source.src = 'earth.svg?v=3';
-  source.decode().then(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = MAP_W;
-    canvas.height = MAP_H;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    context.drawImage(source, 0, 0, MAP_W, MAP_H);
-    map = context.getImageData(0, 0, MAP_W, MAP_H).data;
-    drawAll();
-    start();
-  }).catch(() => { /* no map: the planet keeps its plain ocean color */ });
+  // Read a map's pixels once.
+  function load(chart) {
+    if (chart.loading) return;
+    const source = new Image();
+    source.src = chart.src;
+    chart.loading = source.decode().then(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = chart.w;
+      canvas.height = chart.h;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      context.drawImage(source, 0, 0, chart.w, chart.h);
+      chart.data = context.getImageData(0, 0, chart.w, chart.h).data;
+      drawAll();
+      start();
+    }).catch(() => { /* no map: the planet keeps its plain ocean color, or the simple map */ });
+  }
+  load(SIMPLE);
 
   // For a canvas of `size` pixels, where on the map each pixel comes from.
   function project(size) {
@@ -615,8 +680,11 @@ const globes = (() => {
     return { longitude, row };
   }
 
-  function prepare(canvas) {
-    const size = Math.max(8, Math.min(480, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
+  // The grown globe gets more pixels: a middling number while it moves, and
+  // all the screen has once it stops.
+  function prepare(canvas, pins, sharp) {
+    const most = pins ? (sharp ? 1400 : 720) : 480;
+    const size = Math.max(8, Math.min(most, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
     let view = views.get(canvas);
     if (view && view.size === size) return view;
     canvas.width = size;
@@ -628,10 +696,23 @@ const globes = (() => {
   }
 
   function draw(canvas, turn) {
+    const map = SIMPLE.data;
     if (!map || !canvas.isConnected || !canvas.clientWidth) return;
-    const view = prepare(canvas);
     const year = canvas.closest('.system').dataset.year;
-    if (loose.has(year)) { drawLoose(canvas, view, loose.get(year).R); return; }
+    const pins = pinned?.year === year && !!canvas.closest('.main-system');
+    const globe = loose.get(year);
+    const view = prepare(canvas, pins, pins && globe && !(globe.held || globe.aim || globe.spin.some(Boolean)));
+    if (loose.has(year)) {
+      // A globe at rest looks the same as last time: skip the slow redraw.
+      const chart = pins && DETAILED.data ? DETAILED : SIMPLE;
+      const key = `${view.size} ${pins ? 'pins' : ''} ${chart.w} ${loose.get(year).R.join()}`;
+      if (view.drawn === key) return;
+      view.drawn = key;
+      drawLoose(canvas, view, loose.get(year).R, chart);
+      if (pins) drawPins(canvas, view, loose.get(year).R);
+      return;
+    }
+    view.drawn = '';
     turn += offsets.get(year) || 0;
     const { longitude, row, image } = view;
     const out = image.data;
@@ -648,11 +729,99 @@ const globes = (() => {
       out[to + 3] = map[from + 3];
     }
     canvas.getContext('2d').putImageData(image, 0, 0);
+    if (pins) drawPins(canvas, view, upright(turn));
+  }
+
+  // The rotation of a globe that's spinning normally, turned this far.
+  function upright(turn) {
+    const angle = turn * 2 * Math.PI;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return [c, 0, s, 0, 1, 0, -s, 0, c];
+  }
+
+  // A place on the map as a direction from the globe's center.
+  function direction([lat, lon]) {
+    const phi = lat * Math.PI / 180, a = lon * Math.PI / 180;
+    return [Math.cos(phi) * Math.sin(a), Math.sin(phi), Math.cos(phi) * Math.cos(a)];
+  }
+
+  // Each college gets its logo, standing a little above its spot like a pin
+  // on a stick, so as the globe turns it goes round the edge and behind the
+  // globe instead of fading.
+  const LIFT = 1.06; // how far out the logos stand, in globe radiuses
+
+  // How wide a logo is (set in commitments.css), measured even while they're
+  // all hidden.
+  function logoSize() {
+    const probe = pinned?.pins[0]?.element;
+    if (!probe) return 0;
+    if (!probe.hidden) return probe.offsetWidth;
+    probe.hidden = false;
+    const size = probe.offsetWidth;
+    probe.hidden = true;
+    return size;
+  }
+
+  function drawPins(canvas, view, R) {
+    const layer = canvas.closest('.system').querySelector('.pin-logos');
+    const width = layer?.clientWidth || 0;
+    const logo = logoSize();
+    for (const pin of pinned.pins) {
+      const [bx, by, bz] = pin.at;
+      const x = R[0] * bx + R[1] * by + R[2] * bz;
+      const y = R[3] * bx + R[4] * by + R[5] * bz;
+      const z = R[6] * bx + R[7] * by + R[8] * bz;
+      const ax = (0.5 + x * LIFT / 2) * width, ay = (0.5 - y * LIFT / 2) * width;
+      // Behind the globe and nowhere near its edge: out of sight.
+      const hidden = z < 0 && Math.hypot(ax - width / 2, ay - width / 2) < width / 2 - logo / 2;
+      pin.anchor = { ax, ay, z, front: z > 0, hidden };
+    }
+    if (!logo) view.drawn = ''; // the logos weren't laid out yet: try again next time
+    layout(layer);
+  }
+
+  // Put each logo on its spot. They never move against the globe: where two
+  // overlap, the one nearer you is on top, and that changes as you turn the
+  // globe (pointing at one brings it up).
+  //
+  // Two that are almost the same distance away (like UCLA and UC Berkeley)
+  // only swap once one is clearly nearer, so they don't flicker back and
+  // forth: the logos are kept in order from back to front, and each is only
+  // moved past a neighbor when it's at least DEPTH_GAP nearer.
+  const DEPTH_GAP = 0.004; // in globe radiuses
+  function layout(layer) {
+    if (!pinned || !layer?.isConnected) return;
+    const width = layer.clientWidth;
+    const logo = logoSize();
+    if (!width || !logo) return;
+    const middle = width / 2;
+    const order = [...pinned.pins].sort((a, b) => a.rank - b.rank);
+    for (let i = 1; i < order.length; i++) {
+      for (let j = i; j > 0 && (order[j - 1].anchor?.z ?? -2) - (order[j].anchor?.z ?? -2) > DEPTH_GAP; j--) {
+        [order[j - 1], order[j]] = [order[j], order[j - 1]];
+      }
+    }
+    order.forEach((pin, rank) => { pin.rank = rank; });
+    pinned.spots = [];
+    for (const pin of pinned.pins) {
+      const a = pin.anchor;
+      const el = pin.element;
+      if (!a || a.hidden) { if (el) el.hidden = true; continue; }
+      pin.spot = [a.ax / width, a.ay / width];
+      pinned.spots.push({ x: a.ax / width, y: a.ay / width, z: a.z, pin });
+      el.hidden = false;
+      el.style.transform = `translate(${a.ax.toFixed(2)}px, ${a.ay.toFixed(2)}px) translate(-50%, -50%)`;
+      el.style.zIndex = 10 + pin.rank;
+      // Behind the globe, the part of the logo the globe covers is cut away.
+      if (a.front) el.style.removeProperty('--hide');
+      else el.style.setProperty('--hide', `radial-gradient(circle ${middle}px at ${(middle - a.ax + logo / 2).toFixed(2)}px ${(middle - a.ay + logo / 2).toFixed(2)}px, transparent ${middle}px, #000 ${middle + 0.5}px)`);
+      el.classList.toggle('is-behind', !a.front);
+    }
   }
 
   // R turns the globe's own directions into screen ones (x right, y up,
   // z toward you), so its transpose takes each pixel back to the map.
-  function drawLoose(canvas, { size, image }, R) {
+  function drawLoose(canvas, { size, image }, R, { data: map, w: MAP_W, h: MAP_H }) {
     const out = image.data;
     const radius = size / 2;
     for (let py = 0; py < size; py++) {
@@ -696,6 +865,21 @@ const globes = (() => {
   // globe tips back upright.
   function coast(year, globe, seconds) {
     globe.since += seconds;
+    if (globe.still) {
+      if (globe.aim) {
+        const aim = globe.aim;
+        aim.t = Math.min(1, aim.t + seconds / 0.9);
+        const ease = aim.t * aim.t * (3 - 2 * aim.t);
+        globe.R = aim.from.slice();
+        rotate(globe, aim.turn[0] * ease, aim.turn[1] * ease, aim.turn[2] * ease);
+        if (aim.t >= 1) globe.aim = null;
+        return;
+      }
+      const keep = Math.exp(-seconds / 1.2);
+      globe.spin = globe.spin.map(speed => (Math.abs(speed * keep) < 1e-3 ? 0 : speed * keep));
+      rotate(globe, globe.spin[0] * seconds, globe.spin[1] * seconds, globe.spin[2] * seconds);
+      return;
+    }
     const keep = Math.exp(-seconds / 1.2);
     globe.spin = [globe.spin[0] * keep, NORMAL_SPIN + (globe.spin[1] - NORMAL_SPIN) * keep, globe.spin[2] * keep];
     const extra = Math.hypot(globe.spin[0], globe.spin[1] - NORMAL_SPIN, globe.spin[2]);
@@ -721,23 +905,125 @@ const globes = (() => {
       const c = Math.cos(angle), s = Math.sin(angle);
       loose.set(year, { R: [c, 0, s, 0, 1, 0, -s, 0, c] });
     }
-    Object.assign(loose.get(year), { held: true, spin: [0, 0, 0], since: 0 });
+    Object.assign(loose.get(year), { held: true, spin: [0, 0, 0], since: 0, aim: null });
   }
 
+  // The grown globe (with its colleges pinned) turns on its own axis, like a
+  // desk globe: dragging sideways spins it, and up and down leans the axis
+  // toward or away from you, up to MOST_TILT.
+  const poleOf = globe => [globe.R[1], globe.R[4], globe.R[7]];
+
+  // How far the grown globe's axis can lean toward or away from you: as far
+  // as Earth's own axis leans, and no more.
+  const MOST_TILT = 23.5 * Math.PI / 180;
+
   function turnBy(year, right, down) {
-    rotate(loose.get(year), down, right, 0);
+    const globe = loose.get(year);
+    if (globe.still) {
+      rotate(globe, ...poleOf(globe).map(v => v * right));
+      const [, up, toward] = poleOf(globe);
+      const tilt = Math.atan2(toward, up);
+      const lean = Math.max(-MOST_TILT, Math.min(MOST_TILT, tilt + down)) - tilt;
+      rotate(globe, lean, 0, 0);
+    } else rotate(globe, down, right, 0);
     if (!frame) drawAll(); // with reduced motion, nothing else redraws it
   }
 
   function release(year, right, down) {
+    const globe = loose.get(year);
+    if (globe.still) down = 0;
     const speed = Math.hypot(right, down);
     const limit = reduceMotion.matches ? 0 : Math.min(1, MAX_SPIN / (speed || 1));
-    Object.assign(loose.get(year), { held: false, spin: [down * limit, right * limit, 0], since: 0 });
+    const spin = globe.still ? poleOf(globe).map(v => v * right * limit) : [down * limit, right * limit, 0];
+    Object.assign(globe, { held: false, spin, since: 0 });
   }
 
   // How far round the globes are: one full turn per minute, shared by every
   // globe so switching years doesn't make them jump. Still when motion is off.
   const turnNow = () => (FIRST_SIDE + (reduceMotion.matches ? 0 : performance.now() / 1000 / SECONDS_PER_TURN)) % 1;
+
+  // Pin a class's colleges on its globe and turn it to face them: the middle
+  // of all of them, counting each student, comes round to the front, with
+  // the globe standing straight up (north at the top).
+  function showPlaces(year, schools, layer, { keepView = false } = {}) {
+    const pins = [];
+    layer?.replaceChildren();
+    for (const [name, count, domain] of schools) {
+      if (!places[domain]) continue;
+      const full = fullNames[domain] || name;
+      // A logo like the ones on the rings, or the college's initials.
+      const element = document.createElement('span');
+      element.className = 'pin-logo';
+      element.hidden = true;
+      const initials = document.createElement('span');
+      initials.className = 'initials';
+      initials.textContent = fallbackAbbreviations[domain] || full.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+      element.append(initials);
+      if (emblems[domain]) {
+        const img = document.createElement('img');
+        img.src = `university-emblems/${emblems[domain]}`;
+        img.alt = '';
+        img.addEventListener('error', () => img.remove());
+        element.append(img);
+      }
+      layer?.append(element);
+      pins.push({ name: full, count, at: direction(places[domain]), lat: places[domain][0], element });
+    }
+    pins.forEach((pin, rank) => { pin.rank = rank; });
+    pinned = { year: String(year), pins, spots: [] };
+    load(DETAILED);
+    if (!loose.has(pinned.year)) grab(pinned.year);
+    const globe = loose.get(pinned.year);
+    if (keepView && globe.still) {
+      // Replace the pins without restarting the spin or moving the globe.
+      drawAll();
+      start();
+      return;
+    }
+    Object.assign(globe, { held: false, still: true, spin: [0, 0, 0], since: 0 });
+    const sum = pins.reduce((total, pin) => total.map((v, i) => v + pin.at[i] * pin.count), [0, 0, 0]);
+    const length = Math.hypot(...sum);
+    if (length > 1e-6) {
+      const [x, , z] = sum;
+      // The turn from where it is to there, as one rotation (axis × angle).
+      const R = globe.R, T = upright(-Math.atan2(x, z) / (2 * Math.PI));
+      const D = [0, 1, 2].flatMap(r => [0, 1, 2].map(k => T[r * 3] * R[k * 3] + T[r * 3 + 1] * R[k * 3 + 1] + T[r * 3 + 2] * R[k * 3 + 2]));
+      const angle = Math.acos(Math.max(-1, Math.min(1, (D[0] + D[4] + D[8] - 1) / 2)));
+      const s = Math.sin(angle);
+      let axis = s > 1e-4 ? [(D[7] - D[5]) / (2 * s), (D[2] - D[6]) / (2 * s), (D[3] - D[1]) / (2 * s)] : [0, 0, 0];
+      if (angle > Math.PI - 1e-3) { // half a turn: any axis that works
+        const i = [D[0], D[4], D[8]].indexOf(Math.max(D[0], D[4], D[8]));
+        axis = [0, 1, 2].map(k => (k === i ? Math.sqrt((D[i * 4] + 1) / 2) : D[i * 3 + k] / (2 * Math.sqrt((D[i * 4] + 1) / 2))));
+      }
+      if (reduceMotion.matches) globe.R = T;
+      else if (angle > 1e-4) globe.aim = { from: R.slice(), turn: axis.map(v => v * angle), t: 0 };
+    }
+    drawAll();
+    start();
+  }
+
+  // Put the pins away. The globe tips back upright and picks up its spin
+  // again (or, with reduced motion, goes straight back).
+  function hidePlaces() {
+    if (!pinned) return;
+    const year = pinned.year;
+    const globe = loose.get(year);
+    pinned.pins.forEach(pin => pin.element?.remove());
+    pinned = null;
+    if (globe && reduceMotion.matches) loose.delete(year);
+    else if (globe) Object.assign(globe, { still: false, aim: null, since: 0 });
+    drawAll();
+    start();
+  }
+
+  // The colleges within `reach` (a share of the globe's width) of a point on it.
+  function placesAt(x, y, reach) {
+    return (pinned?.spots || [])
+      .map(spot => ({ spot, d: Math.hypot(spot.x - x, spot.y - y) }))
+      // The part of a logo behind the globe can't be pointed at.
+      .filter(({ spot, d }) => d < reach && (spot.pin.anchor.front || Math.hypot(x - 0.5, y - 0.5) > 0.5))
+      .sort((a, b) => a.d - b.d).map(({ spot }) => spot.pin);
+  }
 
   function drawAll() {
     for (const canvas of views.keys()) {
@@ -752,7 +1038,8 @@ const globes = (() => {
     const seconds = Math.min(0.05, Math.max(0, now - lastTick) / 1000);
     lastTick = now;
     for (const [year, globe] of loose) if (!globe.held) coast(year, globe, seconds);
-    if (loose.size || now - lastDraw >= 33) { // about 30 frames a second is plenty for a slow spin
+    const moving = [...loose.values()].some(globe => !globe.still || globe.held || globe.aim || globe.spin.some(Boolean));
+    if (moving || now - lastDraw >= 33) { // about 30 frames a second is plenty for a slow spin
       lastDraw = now;
       drawAll();
     }
@@ -760,7 +1047,7 @@ const globes = (() => {
   }
 
   function start() {
-    if (frame || !map || !onScreen || document.hidden || reduceMotion.matches) return;
+    if (frame || !SIMPLE.data || !onScreen || document.hidden || reduceMotion.matches) return;
     frame = requestAnimationFrame(tick);
   }
 
@@ -776,7 +1063,7 @@ const globes = (() => {
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   reduceMotion.addEventListener('change', () => { stop(); drawAll(); start(); });
 
-  return { refresh: drawAll, grab, turnBy, release };
+  return { refresh: drawAll, grab, turnBy, release, showPlaces, hidePlaces, placesAt, pinned: () => pinned?.year };
 })();
 
 // ---------- Slowing a ring down on hover ----------
@@ -867,7 +1154,7 @@ const ringSpeeds = (() => {
 // A thrown ring flies free for a moment; after that, an emblem under the mouse
 // brakes it, so you can catch it: a fast one drags past, a slow one stops.
 // With reduced motion on, dragging still works, but nothing keeps going.
-(() => {
+const cancelGlobeDrag = (() => {
   const MAX_RING_SPEED = 540; // degrees a second
   const FREE_SECONDS = 0.7;   // how long a throw can't be slowed by the mouse
   const thrown = new Map();   // "2026-0" -> { speed (degrees a second on top of its orbit), since }
@@ -923,7 +1210,7 @@ const ringSpeeds = (() => {
   function under(event) {
     const system = mainSystem();
     if (!system || !system.contains(event.target)) return null;
-    if (event.target.closest('.planet')) return { system, globe: true };
+    if (event.target.closest('.planet, .pin-logo')) return { system, globe: true };
     const orbiting = event.target.closest('.orbiting');
     if (orbiting) return { system, ring: [...system.querySelectorAll('.orbiting')].indexOf(orbiting) };
     const zone = event.target.closest('.orbit-grabbers circle');
@@ -978,6 +1265,9 @@ const ringSpeeds = (() => {
     mouse = event.pointerType === 'mouse' ? { x: event.clientX, y: event.clientY } : null;
     if (!drag) {
       if (!mouse) return;
+      const system = mainSystem();
+      const found = system && event.target.closest('.planet, .pin-logo') ? pinsUnder(system, event) : [];
+      if (found.length) nameAt(system, found, event); else hideName();
       light(under(event));
       ringSpeeds.movedTo(event.target);
       return;
@@ -987,6 +1277,7 @@ const ringSpeeds = (() => {
     if (!drag.moved) {
       if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < (event.pointerType === 'mouse' ? 3 : 8)) return;
       drag.moved = true;
+      hideName(); // the name would be left behind as the globe turns
       stage.setPointerCapture(event.pointerId); // keep following outside the globes
     }
     if (drag.globe) {
@@ -1014,7 +1305,18 @@ const ringSpeeds = (() => {
     stage.classList.remove('is-dragging');
     light(null);
     const [x, y] = event.type === 'pointerup' && done.moved ? speedOf(done.samples) : [0, 0];
-    if (done.globe) { globes.release(done.year, x, y); return; }
+    if (done.globe) {
+      globes.release(done.year, x, y);
+      // A click or tap, not a drag: pin the colleges, name the ones under
+      // it, or put the pins away.
+      if (!done.moved && event.type === 'pointerup') {
+        const found = pinsUnder(done.system, event);
+        if (globes.pinned() !== done.year) showPlaces(done.system);
+        else if (found.length) nameAt(done.system, found, event);
+        else hidePlaces(done.system);
+      }
+      return;
+    }
     done.emblem?.classList.remove('is-held');
     ringSpeeds.letGo(done.orbiting);
     // A click or tap, not a drag: class-list.js scrolls down to that college.
@@ -1029,11 +1331,82 @@ const ringSpeeds = (() => {
   stage.addEventListener('pointercancel', end);
   stage.addEventListener('pointerleave', () => {
     mouse = null;
+    hideName();
     if (drag) return;
     light(null);
     ringSpeeds.movedTo(null);
   });
+  return () => { if (drag) end({ type: 'pointercancel', pointerId: drag.id }); };
 })();
+
+// ---------- Where the colleges are ----------
+// Clicking the big globe (or Enter on it) grows it over the rings, turns it
+// to face the class's colleges and pins each one. Pointing at a pin, or
+// tapping it, names the colleges there. Clicking the globe away from the
+// pins, Escape, or picking another class puts them away.
+function showPlaces(system, options) {
+  const data = years.find(c => String(c.year) === system.dataset.year);
+  if (!data) return;
+  system.classList.add('is-pinned');
+  system.querySelector('.planet').setAttribute('aria-pressed', 'true');
+  globes.showPlaces(data.year, data.schools, system.querySelector('.pin-logos'), options);
+}
+
+function hidePlaces(system) {
+  system.classList.remove('is-pinned');
+  system.querySelector('.planet')?.setAttribute('aria-pressed', 'false');
+  hideName();
+  globes.hidePlaces();
+}
+
+// The pinned colleges under the pointer, the one whose center is closest
+// first. Where logos overlap, that splits the shared part between them (for
+// two, half each), so every one can be pointed at, even one mostly covered.
+function pinsUnder(system, event) {
+  if (globes.pinned() !== system.dataset.year) return [];
+  const box = system.querySelector('.pin-logos').getBoundingClientRect();
+  const logo = system.querySelector('.pin-logo')?.offsetWidth || 24;
+  const reach = Math.max(logo / 2 + 2, event.pointerType === 'mouse' ? 12 : 20) / box.width;
+  return globes.placesAt((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, reach);
+}
+
+// The name sits just above the logo it belongs to (not the pointer), so it
+// holds still while the pointer moves around on the logo.
+function nameAt(system, found) {
+  const label = system.querySelector('.pin-label');
+  const pin = found[0];
+  if (!label || !pin?.spot) return;
+  const text = `${pin.count > 1 ? `${pin.count}x ` : ''}${pin.name}`;
+  const box = system.getBoundingClientRect();
+  const layer = system.querySelector('.pin-logos').getBoundingClientRect();
+  const logo = pin.element?.offsetWidth || 0;
+  label.style.left = `${layer.left - box.left + pin.spot[0] * layer.width}px`;
+  label.style.top = `${layer.top - box.top + pin.spot[1] * layer.width - logo * 0.65}px`;
+  if (label.textContent !== text) label.textContent = text;
+  label.hidden = false;
+  // The one pointed at comes to the front with a gold outline.
+  system.querySelectorAll('.pin-logo.is-pointed').forEach(el => { if (el !== pin.element) el.classList.remove('is-pointed'); });
+  pin.element?.classList.add('is-pointed');
+}
+
+function hideName() {
+  stage.querySelectorAll('.pin-label').forEach(label => { label.hidden = true; });
+  stage.querySelectorAll('.pin-logo.is-pointed').forEach(el => el.classList.remove('is-pointed'));
+}
+
+stage.addEventListener('keydown', event => {
+  const planet = event.target.closest('.main-system .planet');
+  if (!planet || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  const system = planet.closest('.system');
+  if (system.classList.contains('is-pinned')) hidePlaces(system); else showPlaces(system);
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const system = stage.querySelector('.main-system .is-pinned');
+  if (system) hidePlaces(system);
+});
 
 render();
 
@@ -1049,15 +1422,18 @@ const knownWebsites = new Map(classes.flatMap(c => c.schools.map(([name, , site]
 window.contentSheet?.collegeClasses(knownWebsites).then(fresh => {
   const same = (a, b) => JSON.stringify([...a].sort((x, y) => x.year - y.year)) === JSON.stringify([...b].sort((x, y) => x.year - y.year));
   if (!fresh.length || same(fresh, classes)) return;
+  cancelGlobeDrag();
+  settleSwitch();
   const wasNewest = current === years.length - 1;
   const showing = years[current].year;
-  settleSwitch();
+  const globeInUse = globes.pinned() === String(showing)
+    || stage.querySelector('.main-system .planet') === document.activeElement;
   classes.splice(0, classes.length, ...fresh);
   years.splice(0, years.length, ...[...classes].sort((a, b) => a.year - b.year));
   const kept = years.findIndex(c => c.year === showing);
-  current = wasNewest || kept < 0 ? years.length - 1 : kept;
+  current = kept < 0 || (wasNewest && !globeInUse) ? years.length - 1 : kept;
   stage.dataset.year = years[current].year;
   stage.dispatchEvent(new CustomEvent('classesupdate', { bubbles: true }));
-  render();
+  render({ restoreGlobe: true });
 }).catch(() => { /* keep the lists above */ });
 
