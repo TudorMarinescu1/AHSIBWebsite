@@ -75,7 +75,7 @@
 
 /* Clicking the big globe grows it over the rings so you can turn it and look
    around, with a gold pin on each college (commitments.js). */
-.main-system .planet { transition: width .55s cubic-bezier(.16, 1, .3, 1); }
+.main-system .planet[aria-pressed] { transition: width .55s cubic-bezier(.16, 1, .3, 1); }
 .main-system .is-pinned .planet { width: 96%; }
 .main-system .system :is(.orbit, .orbiting) { transition: opacity .3s ease; }
 .main-system .is-pinned :is(.orbit, .orbiting, .orbit-grabbers) { opacity: 0; pointer-events: none; }

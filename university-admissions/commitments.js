@@ -288,6 +288,7 @@ let current = years.length - 1;
 // Motion follows the device's "reduce motion" setting, checked each time it
 // matters, so turning it on or off applies right away. With it on, the orbits
 // and globes hold still (commitments.css) and every change happens instantly.
+const desktopPins = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const animationsAllowed = () => !reduceMotion.matches && !document.hidden;
 
@@ -338,15 +339,8 @@ function makeSystem(classData, miniature = false) {
   const planet = document.createElement('span');
   planet.className = 'planet';
   planet.innerHTML = `<canvas class="globe-surface" aria-hidden="true"></canvas><span class="class-label"><span>Class of</span><strong>${classData.year}</strong></span>`;
-  if (!miniature) {
-    planet.setAttribute('role', 'button');
-    planet.tabIndex = 0;
-    planet.setAttribute('aria-pressed', 'false');
-    planet.setAttribute('aria-label', `Show where the Class of ${classData.year}'s colleges are on the globe`);
-    system.append(Object.assign(document.createElement('div'), { className: 'pin-logos', ariaHidden: 'true' }));
-    system.append(Object.assign(document.createElement('span'), { className: 'pin-label', hidden: true }));
-  }
   system.append(planet);
+  if (!miniature) syncPinControls(system);
   const schools = classData.schools;
   const sizes = radii.length > 3 ? [4, 5, Math.floor((schools.length - 9) / 2), Math.ceil((schools.length - 9) / 2)] : schools.length > 13 ? [4, 5, schools.length - 9] : [3, 4, schools.length - 7];
   // A class with only a few colleges so far (one just added to the sheet)
@@ -1309,7 +1303,7 @@ const cancelGlobeDrag = (() => {
       globes.release(done.year, x, y);
       // A click or tap, not a drag: pin the colleges, name the ones under
       // it, or put the pins away.
-      if (!done.moved && event.type === 'pointerup') {
+      if (desktopPins.matches && !done.moved && event.type === 'pointerup') {
         const found = pinsUnder(done.system, event);
         if (globes.pinned() !== done.year) showPlaces(done.system);
         else if (found.length) nameAt(done.system, found, event);
@@ -1340,11 +1334,38 @@ const cancelGlobeDrag = (() => {
 })();
 
 // ---------- Where the colleges are ----------
-// Clicking the big globe (or Enter on it) grows it over the rings, turns it
-// to face the class's colleges and pins each one. Pointing at a pin, or
+// On wide screens with a mouse or trackpad, clicking the big globe (or
+// Enter on it) grows it over the rings and pins the colleges. Pointing at a pin, or
 // tapping it, names the colleges there. Clicking the globe away from the
 // pins, Escape, or picking another class puts them away.
+function syncPinControls(system) {
+  const planet = system.querySelector('.planet');
+  if (!desktopPins.matches) {
+    if (system.classList.contains('is-pinned')) {
+      cancelGlobeDrag();
+      hidePlaces(system);
+    }
+    if (document.activeElement === planet) focusHeading?.focus({ preventScroll: true });
+    for (const name of ['role', 'tabindex', 'aria-pressed', 'aria-label']) planet.removeAttribute(name);
+    system.querySelectorAll('.pin-logos, .pin-label').forEach(node => node.remove());
+    return;
+  }
+  if (planet.hasAttribute('aria-pressed')) return;
+  planet.setAttribute('role', 'button');
+  planet.tabIndex = 0;
+  planet.setAttribute('aria-pressed', 'false');
+  planet.setAttribute('aria-label', `Show where the Class of ${system.dataset.year}'s colleges are on the globe`);
+  system.append(Object.assign(document.createElement('div'), { className: 'pin-logos', ariaHidden: 'true' }));
+  system.append(Object.assign(document.createElement('span'), { className: 'pin-label', hidden: true }));
+}
+
+desktopPins.addEventListener('change', () => {
+  const system = stage.querySelector('.main-system .system');
+  if (system) syncPinControls(system);
+});
+
 function showPlaces(system, options) {
+  if (!desktopPins.matches) return;
   const data = years.find(c => String(c.year) === system.dataset.year);
   if (!data) return;
   system.classList.add('is-pinned');
@@ -1396,7 +1417,7 @@ function hideName() {
 
 stage.addEventListener('keydown', event => {
   const planet = event.target.closest('.main-system .planet');
-  if (!planet || (event.key !== 'Enter' && event.key !== ' ')) return;
+  if (!desktopPins.matches || !planet || (event.key !== 'Enter' && event.key !== ' ')) return;
   event.preventDefault();
   const system = planet.closest('.system');
   if (system.classList.contains('is-pinned')) hidePlaces(system); else showPlaces(system);

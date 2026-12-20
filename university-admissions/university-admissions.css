@@ -132,6 +132,16 @@
   .commitments-frame .stage { grid-template-columns: minmax(35px, min(16vw, 100px)) minmax(0, min(60vw, 64svh)) minmax(35px, min(16vw, 100px)); gap: 0; height: min(65svh, 70vw); padding: 0; }
 }
 
+/* On touch screens, scrolling can resize the viewport as browser bars
+   appear. Size the center and its rings from width, not viewport height. */
+@media (pointer: coarse) {
+  .commitments-frame .stage { grid-template-columns: minmax(45px, 160px) minmax(0, min(40vw, 290px)) minmax(45px, 160px); }
+}
+
+@media (pointer: coarse) and (max-width: 700px) {
+  .commitments-frame .stage { grid-template-columns: minmax(35px, min(16vw, 100px)) minmax(0, 60vw) minmax(35px, min(16vw, 100px)); height: 70vw; }
+}
+
 /* ---------- Swipe through the classes ----------
    class-list.js fills this row with one block per class, oldest on the
    left like the globes. It runs edge to edge and scrolls sideways: a swipe
