@@ -72,3 +72,27 @@
    so a system that's drawn again after a switch doesn't jump. */
 .orbiting, .counter { animation-delay: var(--orbit-delay, 0s); }
 .cluster-spin.multiple, .multiple .moon { animation-delay: var(--spin-delay, 0s); }
+
+/* Clicking the big globe grows it over the rings so you can turn it and look
+   around, with a gold pin on each college (commitments.js). */
+.main-system .planet[aria-pressed] { transition: width .55s cubic-bezier(.16, 1, .3, 1); }
+.main-system .is-pinned .planet { width: 96%; }
+.main-system .system :is(.orbit, .orbiting) { transition: opacity .3s ease; }
+.main-system .is-pinned :is(.orbit, .orbiting, .orbit-grabbers) { opacity: 0; pointer-events: none; }
+.main-system .is-pinned .orbiting * { pointer-events: none !important; }
+.planet .class-label { transition: opacity .3s ease; }
+.is-pinned .planet .class-label { opacity: 0; }
+.main-system .planet:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+/* The college logos on the grown globe, laid out by commitments.js. */
+.pin-logos { position: absolute; z-index: 4; left: 50%; top: 50%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.system:not(.is-pinned) .pin-logos { display: none; }
+.pin-logo { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: clamp(16px, 6.5%, 40px); aspect-ratio: 1; border: 1px solid #b9cbdc; border-radius: 50%; background: white; color: var(--navy); font-size: clamp(11px, 2.4cqi, 20px); pointer-events: auto; cursor: grab; touch-action: none; }
+.pin-logo[hidden] { display: none; }
+.pin-logo.is-behind { -webkit-mask-image: var(--hide); mask-image: var(--hide); }
+.pin-logo img { position: absolute; width: 82%; height: 82%; object-fit: contain; border-radius: 50%; background: white; }
+.pin-logo.is-pointed { z-index: 999 !important; outline: 2px solid var(--gold); outline-offset: 1px; }
+.pin-label { position: absolute; z-index: 6; transform: translate(-50%, calc(-100% - 6px)); width: max-content; max-width: 220px; padding: 7px 10px; border-radius: 6px; background: #123c69; color: white; font-family: var(--font); font-size: 13px; font-weight: 600; line-height: 1.35; text-align: center; white-space: pre-line; pointer-events: none; }
+.pin-label[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .main-system .planet, .main-system .system :is(.orbit, .orbiting), .planet .class-label { transition: none; }
+}
