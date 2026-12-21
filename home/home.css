@@ -222,7 +222,6 @@
   width: min(1040px, calc(100% - 36px));
   margin: 0 0 var(--space-below) clamp(18px, 4vw, 56px);
   color: #fff;
-  transition: margin-bottom 0.25s ease;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
@@ -243,52 +242,27 @@
   text-underline-offset: 5px;
 }
 
-/* The note is a line of gold text that opens under the sentence while the
-   link is hovered or focused, pushing the buttons down, so it never covers
-   the headline or runs off the screen. The grid row animates from 0 to the
-   line's own height. The text block is pinned to the bottom of the photo, so
-   the space under the buttons shrinks by the same height (--note-h, measured
-   in home.js); that keeps the headline and the link still, and the buttons
-   move down instead. It stops 66px above the bottom so the buttons never
-   reach the photo thumbnails. On short screens the sentence can still rise a
-   little, so home.js adds .note-open on hover and keeps it until the pointer
-   leaves both the sentence and the note, which stops it flickering. Phones
-   can't hover, so there a tap just opens the page. */
+/* Keep the note in the layout so revealing it never shifts the hero. */
 .grade-note-line {
-  display: grid;
-  grid-template-rows: 0fr;
   max-width: 900px;
-  transition: grid-template-rows 0.25s ease, margin-top 0.25s ease;
-}
-
-.grade-note-line > div {
-  overflow: hidden;
-}
-
-.grade-note-line span {
-  display: block;
-  margin-bottom: 14px;
-  padding-left: 14px;
-  border-left: 3px solid var(--gold);
   color: var(--gold);
-  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  visibility: hidden;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0.2s;
 }
 
-.hero-content:is(.note-open, :has(.grade-note a:is(:hover, :focus-visible))) {
-  margin-bottom: max(66px, calc(var(--space-below) - var(--note-h, 0px)));
-}
-
-.hero-content:is(.note-open, :has(.grade-note a:is(:hover, :focus-visible))) .grade-note-line {
-  grid-template-rows: 1fr;
-  margin-top: -12px;
-}
-
-.hero-content:is(.note-open, :has(.grade-note a:is(:hover, :focus-visible))) .grade-note-line span {
+.hero-content.note-open .grade-note-line {
+  visibility: visible;
   opacity: 1;
+}
+
+@media (hover: none) {
+  .grade-note-line {
+    display: none;
+  }
 }
 
 .hero h1 {
@@ -305,31 +279,6 @@
   font-size: clamp(1.1rem, 1.8vw, 1.5rem);
   font-weight: 500;
   line-height: 1.35;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 24px;
-}
-
-.hero .button.primary {
-  text-shadow: none;
-}
-
-.hero .button.primary:hover,
-.hero .button.primary:focus-visible {
-  background: #fff;
-  border-color: #fff;
-}
-
-.hero-link {
-  color: #fff;
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
 }
 
 /* ---------- Sections below the photo ---------- */
@@ -513,10 +462,6 @@
   .hero-thumbs {
     bottom: 22px;
     left: 18px;
-  }
-
-  .hero .button.primary {
-    width: auto;
   }
 
   .who .block {
