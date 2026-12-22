@@ -1,6 +1,6 @@
 const classes = [
   { year: 2026, schools: [
-    ["University of Michigan", 2, "umich.edu"], ["UCLA", 1, "ucla.edu"], ["Georgetown", 1, "georgetown.edu"], ["Northwestern", 1, "northwestern.edu"], ["Oregon State", 1, "oregonstate.edu"], ["Northeastern", 2, "northeastern.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["CU Boulder", 1, "colorado.edu"], ["Bangor University", 1, "bangor.ac.uk"], ["CSUN", 1, "csun.edu"]
+    ["University of Michigan", 2, "umich.edu"], ["UCLA", 1, "ucla.edu"], ["Georgetown", 1, "georgetown.edu"], ["Northwestern", 1, "northwestern.edu"], ["University of Oregon", 1, "uoregon.edu"], ["Northeastern", 2, "northeastern.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["UC Santa Cruz", 1, "ucsc.edu"], ["CU Boulder", 1, "colorado.edu"], ["Bangor University", 1, "bangor.ac.uk"], ["CSUN", 1, "csun.edu"]
   ]},
   { year: 2025, schools: [
     ["UCLA", 4, "ucla.edu"], ["UC Santa Barbara", 1, "ucsb.edu"], ["UC San Diego", 1, "ucsd.edu"], ["UC Irvine", 1, "uci.edu"], ["Cal Poly SLO", 1, "calpoly.edu"], ["San Jose State", 1, "sjsu.edu"], ["UC Berkeley", 1, "berkeley.edu"], ["University of Wisconsin", 1, "wisc.edu"], ["University of Georgia", 1, "uga.edu"], ["Indiana University", 1, "iu.edu"], ["Viterbo University", 1, "viterbo.edu"], ["Michigan State", 1, "msu.edu"], ["Washington State University", 1, "wsu.edu"], ["Barnard College", 1, "barnard.edu"], ["Santa Barbara City College", 1, "sbcc.edu"], ["Moorpark College", 1, "moorparkcollege.edu"]
@@ -261,7 +261,7 @@ const places = {
 // globes (class-list.js), not an official ranking. Different types of schools
 // and specialized programs are not directly comparable. Edit these lists as needed.
 const prestigeOrder = {
-  2026: ['northwestern.edu', 'berkeley.edu', 'ucla.edu', 'umich.edu', 'georgetown.edu', 'northeastern.edu', 'colorado.edu', 'ucsc.edu', 'oregonstate.edu', 'bangor.ac.uk', 'csun.edu'],
+  2026: ['northwestern.edu', 'berkeley.edu', 'ucla.edu', 'umich.edu', 'georgetown.edu', 'northeastern.edu', 'colorado.edu', 'ucsc.edu', 'uoregon.edu', 'bangor.ac.uk', 'csun.edu'],
   2025: ['berkeley.edu', 'ucla.edu', 'barnard.edu', 'ucsd.edu', 'uci.edu', 'wisc.edu', 'ucsb.edu', 'uga.edu', 'calpoly.edu', 'iu.edu', 'msu.edu', 'sjsu.edu', 'wsu.edu', 'viterbo.edu', 'sbcc.edu', 'moorparkcollege.edu'],
   2024: ['princeton.edu', 'cornell.edu', 'berkeley.edu', 'ucla.edu', 'usc.edu', 'ucsd.edu', 'wisc.edu', 'ucsb.edu', 'pepperdine.edu', 'umt.edu', 'moorparkcollege.edu'],
   2023: ['cornell.edu', 'berkeley.edu', 'ucla.edu', 'virginia.edu', 'st-andrews.ac.uk', 'illinois.edu', 'tulane.edu', 'whitman.edu', 'ucsc.edu', 'fidm.edu'],
