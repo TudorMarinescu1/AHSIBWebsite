@@ -722,12 +722,14 @@ function renderSchedule() {
         return getCourse(id);
       })
       .filter(Boolean);
-    // Two-year classes go first, in the order they were added, so each one
-    // lines up with its twin in the other grade.
+    // Keep HL courses above every SL course, then keep the remaining
+    // two-year courses together so they line up across both grade columns.
+    const isHl = (item) => !item.type && item.level.includes("HL");
     const inBothYears = (item) => !item.type && isTwoYear(item) && !startedEarly(item);
     const ordered = [
-      ...scheduled.filter(inBothYears),
-      ...scheduled.filter((item) => !inBothYears(item)),
+      ...scheduled.filter(isHl),
+      ...scheduled.filter((item) => !isHl(item) && inBothYears(item)),
+      ...scheduled.filter((item) => !isHl(item) && !inBothYears(item)),
     ];
 
     zone.innerHTML = ordered.length
