@@ -413,7 +413,7 @@
    highlighter on hover, like links on the site's gold blocks. */
 .card-switch {
   margin-top: 0;
-  padding: 2px 0;
+  padding: 0;
   color: inherit;
   background: linear-gradient(var(--gold-deep), var(--gold-deep)) no-repeat 0 60% / 0 84%;
   border: 0;
@@ -448,11 +448,17 @@
   background: var(--gold);
 }
 
+/* Match the height of a one-line IB card without adding visible text. */
 .custom-scheduled {
-  padding: 14px 18px 15px;
-  color: var(--ink);
-  background: #fff;
-  border: 2px solid var(--ink);
+  color: #fff;
+  background: #176b36;
+}
+
+.custom-scheduled::after {
+  grid-column: 1 / -1;
+  content: "\00a0";
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 /* In a narrow grade column, "Both years" moves under the class name. */
@@ -697,37 +703,36 @@
 }
 
 /* ---------- Printing ----------
-   Just the plan: both grades side by side and the checks. Class colors
-   become outlines so the plan reads on a black-and-white printer. */
+   Just the two grade columns. Class colors become outlines so the plan
+   reads on a black-and-white printer. */
+/* Suppress browser headers and footers where the browser honors page margins. */
+@page {
+  margin: 0;
+}
+
 @media print {
-  .page-hero {
-    padding-top: 0 !important;
-    padding-bottom: 16px;
+  html, body {
+    background: #fff !important;
   }
 
-  .page-hero h1 {
-    font-size: 2.6rem;
+  body > main {
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .page-hero .crumb,
-  .page-hero .lead,
-  .plan-summary p,
-  .planner-section,
+  main > :not(.planner-board),
   .mobile-year-tabs,
   .course-bank,
+  .grade-heading span,
   .card-switch,
   .mobile-add-actions {
     display: none !important;
   }
 
-  .plan-summary {
-    padding-top: 0;
-    padding-bottom: 16px;
-  }
-
   .planner-board {
-    padding-top: 12px;
-    padding-bottom: 24px;
+    margin: 0;
+    padding: 0.45in !important;
+    border: 0 !important;
   }
 
   .planner-layout {
@@ -735,31 +740,59 @@
   }
 
   .schedule-board {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
   }
 
   .grade-column {
     display: flex !important;
   }
 
-  .dropzone {
-    min-height: 0;
+  .grade-heading {
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
   }
 
-  .dropzone:not(:has(.empty-message))::after {
+  .grade-heading h3 {
+    font-size: 20pt;
+  }
+
+  .dropzone {
+    min-height: 0;
+    gap: 6px;
+  }
+
+  .dropzone:not(:has(.empty-message))::after,
+  .dropzone .empty-message {
     display: none;
   }
 
   .scheduled-card,
   .scheduled-card.is-hl,
   .scheduled-card.is-sl {
-    color: var(--ink);
+    padding: 9px 11px;
+    color: #0d0d12;
     background: #fff;
-    border: 2px solid var(--ink);
+    border: 1px solid #0d0d12;
     break-inside: avoid;
   }
 
-  .check {
-    break-inside: avoid;
+  .scheduled-card strong {
+    font-size: 11pt;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .custom-scheduled::after {
+    font-size: 9pt;
+    line-height: 1.25;
+  }
+
+  .card-meta {
+    font-size: 9pt;
+    line-height: 1.25;
+    opacity: 1;
   }
 }

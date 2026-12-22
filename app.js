@@ -706,7 +706,6 @@ function customCard(item) {
   return `
     <div class="scheduled-card custom-scheduled" draggable="true" data-course-id="${item.id}">
       <strong>${escapeHtml(item.title)}</strong>
-      <span class="card-meta">${item.type} · additional course</span>
     </div>
   `;
 }
@@ -1196,7 +1195,16 @@ if (resetPlanButton) {
 }
 
 const printPlanButton = document.querySelector("#printPlan");
-if (printPlanButton) printPlanButton.addEventListener("click", () => window.print());
+if (printPlanButton) printPlanButton.addEventListener("click", () => {
+  if (checks && checks.querySelector(".check.warn")) {
+    checks.closest(".checks-section").scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+    return;
+  }
+  window.print();
+});
 
 renderCatalog();
 
