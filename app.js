@@ -383,7 +383,7 @@ function groupParts(groupName) {
 
 // Keeps "HL" or "SL" on the same line as the rest of a class name.
 function keepLevel(title) {
-  return title.replace(/ (HL|SL)$/, "&nbsp;$1");
+  return title.replace(/ (HL|SL)([12]?)$/, "&nbsp;$1$2");
 }
 
 // Custom course names are typed by the reader, so they're shown as text.
@@ -682,18 +682,22 @@ function bankCard(course) {
   `;
 }
 
-function scheduledCard(course) {
+function scheduledCard(course, year) {
   const [groupNumber] = groupParts(course.group);
   const early = startedEarly(course);
   const twoYear = isTwoYear(course) && !early;
+  // AHS teaches History HL2 in 11th grade and HL1 in 12th grade.
+  const courseYear = early ? 2 : course.id === "history-hl" ? (year === "11" ? 2 : 1) : (year === "11" ? 1 : 2);
+  const title = isTwoYear(course)
+    ? `${course.title}${/ (HL|SL)$/.test(course.title) ? "" : ` ${course.level}`}${courseYear}`
+    : course.title;
   const detail = early ? " · first year in 10th grade" : course.onlyYear ? ` · ${course.note.toLowerCase()}` : "";
   return `
     <div class="scheduled-card is-${tagClass(course.level)}${twoYear ? " is-two-year" : ""}" draggable="true" data-course-id="${course.id}">
-      <strong>${keepLevel(course.title)}</strong>
-      ${twoYear ? `<span class="card-years">Both years</span>` : ""}
+      <strong>${keepLevel(title)}</strong>
       <div class="card-meta-row">
         <span class="card-meta">${course.level} · ${groupNumber}${detail}</span>
-        ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Take it in 11th and 12th instead" : "Take the first year in 10th grade instead"}</button>` : ""}
+        ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Start in 11th" : "Start in 10th"}</button>` : ""}
       </div>
     </div>
   `;
@@ -703,7 +707,6 @@ function customCard(item) {
   return `
     <div class="scheduled-card custom-scheduled" draggable="true" data-course-id="${item.id}">
       <strong>${escapeHtml(item.title)}</strong>
-      <span class="card-meta">${item.type} · additional course</span>
     </div>
   `;
 }
@@ -719,16 +722,18 @@ function renderSchedule() {
         return getCourse(id);
       })
       .filter(Boolean);
-    // Two-year classes go first, in the order they were added, so each one
-    // lines up with its twin in the other grade.
+    // Keep HL courses above every SL course, then keep the remaining
+    // two-year courses together so they line up across both grade columns.
+    const isHl = (item) => !item.type && item.level.includes("HL");
     const inBothYears = (item) => !item.type && isTwoYear(item) && !startedEarly(item);
     const ordered = [
-      ...scheduled.filter(inBothYears),
-      ...scheduled.filter((item) => !inBothYears(item)),
+      ...scheduled.filter(isHl),
+      ...scheduled.filter((item) => !isHl(item) && inBothYears(item)),
+      ...scheduled.filter((item) => !isHl(item) && !inBothYears(item)),
     ];
 
     zone.innerHTML = ordered.length
-      ? ordered.map((item) => (item.type ? customCard(item) : scheduledCard(item))).join("")
+      ? ordered.map((item) => (item.type ? customCard(item) : scheduledCard(item, year))).join("")
       : `<p class="empty-message">Drop classes here</p>`;
   });
 
@@ -1191,7 +1196,16 @@ if (resetPlanButton) {
 }
 
 const printPlanButton = document.querySelector("#printPlan");
-if (printPlanButton) printPlanButton.addEventListener("click", () => window.print());
+if (printPlanButton) printPlanButton.addEventListener("click", () => {
+  if (checks && checks.querySelector(".check.warn")) {
+    checks.closest(".checks-section").scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+    return;
+  }
+  window.print();
+});
 
 renderCatalog();
 
