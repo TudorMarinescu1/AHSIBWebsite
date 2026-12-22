@@ -1,7 +1,7 @@
 {
   "name": "Agoura High School IB Program",
   "short_name": "AHS IB",
-  "start_url": "home/index.html",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",

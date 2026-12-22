@@ -25,7 +25,7 @@ http://127.0.0.1:8000/
 
 ## Page Files
 
-All website code and assets live in the `website` folder. Each page has its own folder with an `index.html` file and a matching page stylesheet. Shared styles live in `website/styles.css`; page-specific rules live beside their HTML. `website/index.html` sends visitors to `website/home/index.html`.
+All website code and assets live in the `website` folder. Each page has its own folder with an `index.html` file and a matching page stylesheet. Shared styles live in `website/styles.css`; page-specific rules live beside their HTML. `website/index.html` is the homepage; its stylesheet and script are in `website/home/`.
 
 ## Publishing
 

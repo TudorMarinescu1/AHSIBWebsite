@@ -41,7 +41,8 @@
     'university-admissions': ['University Admissions', 'colleges college commitments'],
     'student-board': ['IB Student Board', 'officers president contact'],
   };
-  const link = (folder, hash = '') => `${SITE}${folder}/index.html${hash}`;
+  // The homepage is the site's front page, not a folder.
+  const link = (folder, hash = '') => (folder === 'home' ? `${SITE}${hash}` : `${SITE}${folder}/index.html${hash}`);
 
   // Words that count as a match for another word.
   const SYNONYMS = {
@@ -105,7 +106,7 @@
   }));
 
   const getText = (file) => fetch(SITE + file, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
-  const getPage = (folder) => getText(`${folder}/index.html`).then((html) => new DOMParser().parseFromString(html, 'text/html')).catch(() => null);
+  const getPage = (folder) => getText(folder === 'home' ? 'index.html' : `${folder}/index.html`).then((html) => new DOMParser().parseFromString(html, 'text/html')).catch(() => null);
 
   // A list written in one of the site's scripts, without running the rest.
   const readList = (code, upTo, name) => new Function(`${code.slice(0, code.indexOf(upTo))}\nreturn ${name};`)();
@@ -222,7 +223,7 @@
       // class and person below; the Schedule Builder and Alumni are tools.
       if (!doc || ['faq', 'courses', 'planner', 'alumni'].includes(folder)) return;
       headings(doc).forEach((heading) => {
-        if (heading.text.length <= 20 || heading.title === 'Todd Shipley' || /^Group \d/.test(heading.title) || heading.el.closest('.roster-list, .presidents-list')) return;
+        if (heading.text.length <= 20 || heading.title === 'Todd Shipley' || /^Group \d/.test(heading.title) || heading.el.closest('.roster-list, .presidents-list, .ua-year')) return;
         items.push({ kind: title, title: heading.title, keys: '', text: heading.text, url: link(folder, `#${heading.id}`), boost: 0 });
       });
     });

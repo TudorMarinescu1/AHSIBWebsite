@@ -49,10 +49,11 @@
   }
 
   // Clicking a link to the homepage: leave a note so the homepage starts
-  // with the thin bar and grows it back (see home/index.html).
+  // with the thin bar and grows it back (see the main index.html).
+  const homePath = new URL('.', document.currentScript.src).pathname;
   function noteGoingHome(event) {
     const link = event.target.closest('a[href]');
-    if (!link || link.origin !== location.origin || !/\/home\/(index\.html)?$/.test(link.pathname)) return;
+    if (!link || link.origin !== location.origin || link.pathname.replace(/index\.html$/, '') !== homePath) return;
     try { localStorage.setItem('ahs-left-page', String(Date.now())); } catch (error) { /* storage blocked */ }
   }
   document.addEventListener('click', noteGoingHome);
