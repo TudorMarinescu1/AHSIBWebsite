@@ -8,14 +8,14 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the Agoura 
 
 ## Files
 
-- One folder per page, each with `index.html` and its own CSS (for example `diploma/index.html` and `diploma/diploma.css`). The root `index.html` is the homepage (its CSS and script are in `home/`), so `agouraib.com` opens on it directly; `home/index.html` only sends old links there. Link to the homepage as `../` (`./` from the root), never `home/index.html`. `404.html` is the not-found page.
+- One folder per page, each with `index.html` and its own CSS (for example `diploma/index.html` and `diploma/diploma.css`). The root `index.html` is the homepage (its CSS and script are in `home/`), so `agouraib.com` opens on it directly; `home/index.html` only sends old links there. Link to the homepage as `../` (`./` from the root), and other pages by folder (for example `../diploma/`), never by an explicit `index.html`. Old index.html links still load; shared navigation normalizes them without losing their query or fragment. `404.html` is the not-found page.
 - The menu has four groups: Home (About IB at AHS, For Families, For Students, FAQ), Pathways (IB Diploma, AHS IB Merit Scholar, IB Course Candidate), Courses (Course Catalog, Schedule Builder, Exams) and IB Experiences (Alumni, University Admissions, IB Student Board). A new page goes in the menu on every page; the phone menu is built from the same HTML.
 - Shared by every page: `styles.css` (design tokens, type, top bar, footer, shared components), `navigation.css` and `navigation.js` (menus, phone menu, footer reveal, mouse-wheel bounce), `site.js` (the top bar's size and scroll behavior on every page except the homepage), `motion.js` (headlines that rise into place, scoreboard numbers, giant words that follow the mouse, and the gold wipe between pages; see Motion below), `search.css` and `search.js` (the site search; see Search below).
 - Page scripts: `home/home.js` (photo slideshow, homepage top bar, the numbers over the stadium photo, the stadium photo's layers and the newest class), `app.js` (Course Catalog and Schedule Builder, including all course data; the Schedule Builder search also finds each class by its acronym, like IBMAISL, and by any other name in its `aka` list, like IB Precalculus; a class can also have a short `note` shown on its card, `onlyYear` if it's only open to one grade, like English SL, and `earlyStart` if its first year can be in 10th grade, like Spanish SL; every change to a plan goes through `savePlan`, which keeps the steps for Undo and Redo), `faq/faq.js` (the FAQ), `student-board/student-board.js` (the board roster), `university-admissions/commitments.js` and `class-list.js` (the globes, the row of classes you swipe through, and the college lists).
 - `content-sheet.js` reads the "AHS IB Website – Content" Google Sheet for the pages that use it (FAQ, Student Board, homepage, University Admissions). The sheet has one tab for each kind of content: FAQ (gid 0), Student Board (gid 2), Colleges (gid 3: Class, College, Students), College list (gid 5: each college's name and website, which the Colleges tab's dropdown picks from), and Dates (coming soon) (gid 4, not on the site yet). Each tab is a Google Sheets table with dropdowns, and the Colleges tab has one row group per class that editors can fold up. Its "How to edit" tab explains each one to editors.
 - `alumni/alumni.js` fills in the totals on the Alumni page from the same sheet.
 - `assets/`: logo, favicons, share image, photos. `favicon.ico` and `site.webmanifest` sit at the root.
-- Search indexing: `sitemap.xml` lists the public content pages using `https://agouraib.com/<page>/index.html`, matching each page's canonical URL and social URL. Add or remove entries when pages change; the homepage is just `https://agouraib.com/`; omit `home/` (it only forwards) and the noindex 404 page. `robots.txt` points crawlers to the sitemap.
+- Search indexing: `sitemap.xml` lists the public content pages using `https://agouraib.com/<page>/`, matching each page's canonical URL and social URL. Add or remove entries when pages change; the homepage is just `https://agouraib.com/`; omit `home/` (it only forwards) and the noindex 404 page. `robots.txt` points crawlers to the sitemap.
 - Search engines and AI tools often read only a page's HTML, so the Course Catalog and University Admissions have a copy of their lists written into the page (between the "list copy" comments), which the scripts replace. After changing the classes in `app.js` or the colleges in `commitments.js`, run `node tools/write-lists.js` to update the copies; never edit them by hand.
 - The homepage's structured data (`application/ld+json` in `index.html`) names the site, the program and the school for search engines. Keep its address, email and links the same as the footer's.
 - Photos live in `assets/photos/` and are loaded from there. Don't hotlink images from other websites: they can disappear, change, or be someone else's copyrighted photo. Use photos the school or a student owns and has said the site can use.
@@ -150,15 +150,15 @@ Motion is short and shows something real (a number, a word, which class is on sh
 
 | Word | Link to |
 |---|---|
-| IB Diploma, full diploma | `diploma/index.html` |
-| IB Course Candidate, course candidates | `certificate/index.html` |
-| AHS IB Merit Scholar | `merit-scholar/index.html` |
-| Theory of Knowledge, TOK / Extended Essay, EE / CAS / the core | `diploma/index.html#tok`, `#ee`, `#cas`, `#core` |
-| Higher Level and Standard Level, HL and SL | `courses/index.html#hl-sl` |
-| Internal assessment, IA | `exams/index.html#ia` |
-| Exam registration | `exams/index.html#register` |
+| IB Diploma, full diploma | `diploma/` |
+| IB Course Candidate, course candidates | `certificate/` |
+| AHS IB Merit Scholar | `merit-scholar/` |
+| Theory of Knowledge, TOK / Extended Essay, EE / CAS / the core | `diploma/#tok`, `#ee`, `#cas`, `#core` |
+| Higher Level and Standard Level, HL and SL | `courses/#hl-sl` |
+| Internal assessment, IA | `exams/#ia` |
+| Exam registration | `exams/#register` |
 | Your counselor, counselors | the AHS Counseling site, `https://sites.google.com/lvusd.org/ahscounseling/home` (new tab) |
-| A subject group (Group 4, Sciences) | `courses/index.html#group-4` (`#group-1` to `#group-6`, `#core`) |
+| A subject group (Group 4, Sciences) | `courses/#group-4` (`#group-1` to `#group-6`, `#core`) |
 
 - The FAQ's answers come from the FAQ tab of the "AHS IB Website – Content" Google Sheet, so add links there, not in `faq/index.html` (that copy only shows if the sheet can't load). In the sheet, select the words and press Cmd+K (Ctrl+K) to link them, using the full address; a link to the live site (`https://agouraib.com/diploma/#tok`) becomes a link to the local page. Typed `[text](address)` links also work. The sheet's "How to edit" tab explains the rest.
 

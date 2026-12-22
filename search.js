@@ -14,7 +14,7 @@
   const opener = document.querySelector('.site-search-open');
   if (!opener) return;
 
-  const here = location.pathname.split('/').slice(-2)[0]; // this page's folder
+  const here = location.pathname.slice(new URL(SITE).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '') || 'home'; // this page's folder
   const $ = (selector, el = document) => el.querySelector(selector);
   const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
@@ -42,7 +42,7 @@
     'student-board': ['IB Student Board', 'officers president contact'],
   };
   // The homepage is the site's front page, not a folder.
-  const link = (folder, hash = '') => (folder === 'home' ? `${SITE}${hash}` : `${SITE}${folder}/index.html${hash}`);
+  const link = (folder, hash = '') => (folder === 'home' ? `${SITE}${hash}` : `${SITE}${folder}/${hash}`);
 
   // Words that count as a match for another word.
   const SYNONYMS = {
