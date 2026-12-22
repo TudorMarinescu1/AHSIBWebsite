@@ -1,4 +1,14 @@
 (() => {
+  // Old explicit index.html links still load the same file. Clean their
+  // address without another fetch or losing a course filter or fragment.
+  // Only canonical content pages, never the custom 404 or file:// previews.
+  if (document.querySelector('link[rel="canonical"]') &&
+      /^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.html')) {
+    const url = new URL(location.href);
+    url.pathname = url.pathname.slice(0, -'index.html'.length);
+    try { history.replaceState(history.state, '', url.href); } catch (error) { /* keep the working URL */ }
+  }
+
   const header = document.querySelector('.site-header');
   const nav = header?.querySelector('.nav');
   const toggle = header?.querySelector('.mobile-menu-toggle');

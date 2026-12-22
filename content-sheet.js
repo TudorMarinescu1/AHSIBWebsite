@@ -49,8 +49,10 @@ window.contentSheet = (() => {
     const site = [SITE, ...SITE_ALIASES].map((address) => new URL(address))
       .find((address) => url.host === address.host && url.pathname.startsWith(address.pathname));
     if (site) {
-      let page = url.pathname.slice(site.pathname.length).replace(/^(home\/)?(index\.html)?$/, ''); // '' is the homepage
-      if (page.endsWith('/')) page += 'index.html';
+      let page = url.pathname.slice(site.pathname.length).replace(/(^|\/)index\.html$/, '$1');
+      if (page === 'home' || page === 'home/') page = ''; // old homepage
+      const folders = new Set(['alumni', 'certificate', 'courses', 'diploma', 'exams', 'families', 'faq', 'merit-scholar', 'planner', 'student-board', 'students', 'university-admissions']);
+      if (folders.has(page)) page += '/';
       return { href: `../${page}${url.search}${url.hash}`, external: false };
     }
     return { href: url.href, external: url.protocol !== 'mailto:' };
