@@ -15,6 +15,7 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the Agoura 
 - `content-sheet.js` reads the "AHS IB Website – Content" Google Sheet for the pages that use it (FAQ, Student Board, homepage, University Admissions). The sheet has one tab for each kind of content: FAQ (gid 0), Student Board (gid 2), Colleges (gid 3: Class, College, Students), College list (gid 5: each college's name and website, which the Colleges tab's dropdown picks from), and Dates (coming soon) (gid 4, not on the site yet). Each tab is a Google Sheets table with dropdowns, and the Colleges tab has one row group per class that editors can fold up. Its "How to edit" tab explains each one to editors.
 - `alumni/alumni.js` fills in the totals on the Alumni page from the same sheet.
 - `assets/`: logo, favicons, share image, photos. `favicon.ico` and `site.webmanifest` sit at the root.
+- Search indexing: `sitemap.xml` lists the public content pages using `https://agouraib.com/<page>/index.html`, matching each page's canonical URL and social URL. Add or remove entries when pages change; omit the root redirect and the noindex 404 page. `robots.txt` points crawlers to the sitemap.
 - Photos live in `assets/photos/` and are loaded from there. Don't hotlink images from other websites: they can disappear, change, or be someone else's copyrighted photo. Use photos the school or a student owns and has said the site can use.
 - `university-admissions/commitments.js` and `commitments.css` use CRLF (Windows) line endings. Keep them that way.
 
