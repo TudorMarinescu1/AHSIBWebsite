@@ -17,7 +17,9 @@
    is written into it. */
 window.contentSheet = (() => {
   const SHEET_ID = '14z1xVmj0JmIfYEIQL8l09Ztaa6Lr4yMLKl0E2hQk7oQ';
-  const SITE = 'https://tudormarinescu1.github.io/AHSIBWebsite/';
+  const SITE = 'https://agouraib.com/';
+  // Other addresses for this site; links in the sheet may still use them.
+  const SITE_ALIASES = ['https://www.agouraib.com/', 'https://tudormarinescu1.github.io/AHSIBWebsite/'];
   // Google addresses that read a tab without a key, each finding it by its
   // gid (the number after "gid=" in the sheet's address):
   // - The CSV export has every row, even rows hidden by a collapsed group,
@@ -44,9 +46,10 @@ window.contentSheet = (() => {
     let url;
     try { url = new URL(String(href).trim(), SITE); } catch (error) { return null; }
     if (!/^(https?|mailto):$/.test(url.protocol)) return null;
-    const site = new URL(SITE);
-    if (url.origin === site.origin && url.pathname.startsWith(site.pathname)) {
-      let page = url.pathname.slice(site.pathname.length) || 'home/';
+    const site = [SITE, ...SITE_ALIASES].map((address) => new URL(address))
+      .find((address) => url.host === address.host && url.pathname.startsWith(address.pathname));
+    if (site) {
+      let page = url.pathname.slice(site.pathname.length).replace(/^(home\/)?(index\.html)?$/, ''); // '' is the homepage
       if (page.endsWith('/')) page += 'index.html';
       return { href: `../${page}${url.search}${url.hash}`, external: false };
     }

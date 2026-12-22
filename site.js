@@ -12,6 +12,8 @@
   const PARALLAX = 1 / 3; // the bar moves at a third of the scroll speed
   const SHRINK_DELAY = 180; // ms the full-size bar shows before shrinking
 
+  const homePath = new URL('.', document.currentScript.src).pathname;
+
   // Set by the homepage when you click a link on it (see home.js). Links
   // there open new tabs without a referrer, so this note is how we know.
   function cameFromHome() {
@@ -21,7 +23,11 @@
       localStorage.removeItem('ahs-left-home');
     } catch (error) { /* storage blocked: fall back to the referrer */ }
     if (Date.now() - stamp < 10000) return true;
-    return /\/home\/(index\.html)?$|\/AHSIBWebsite\/?$/.test(document.referrer.split(/[?#]/)[0]);
+    try {
+      const referrer = new URL(document.referrer);
+      const path = referrer.pathname.replace(/index\.html$/, '');
+      return referrer.origin === location.origin && (path === homePath || path === homePath + 'home/');
+    } catch (error) { return false; }
   }
 
   // Measure the bar at full size and thin, without animating.
@@ -49,10 +55,10 @@
   }
 
   // Clicking a link to the homepage: leave a note so the homepage starts
-  // with the thin bar and grows it back (see home/index.html).
+  // with the thin bar and grows it back (see the main index.html).
   function noteGoingHome(event) {
     const link = event.target.closest('a[href]');
-    if (!link || link.origin !== location.origin || !/\/home\/(index\.html)?$/.test(link.pathname)) return;
+    if (!link || link.origin !== location.origin || link.pathname.replace(/index\.html$/, '') !== homePath) return;
     try { localStorage.setItem('ahs-left-page', String(Date.now())); } catch (error) { /* storage blocked */ }
   }
   document.addEventListener('click', noteGoingHome);
