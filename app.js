@@ -686,7 +686,8 @@ function scheduledCard(course, year) {
   const [groupNumber] = groupParts(course.group);
   const early = startedEarly(course);
   const twoYear = isTwoYear(course) && !early;
-  const courseYear = early ? 2 : year === "11" ? 1 : 2;
+  // AHS teaches History HL2 in 11th grade and HL1 in 12th grade.
+  const courseYear = early ? 2 : course.id === "history-hl" ? (year === "11" ? 2 : 1) : (year === "11" ? 1 : 2);
   const title = isTwoYear(course)
     ? `${course.title}${/ (HL|SL)$/.test(course.title) ? "" : ` ${course.level}`}${courseYear}`
     : course.title;
@@ -696,7 +697,7 @@ function scheduledCard(course, year) {
       <strong>${keepLevel(title)}</strong>
       <div class="card-meta-row">
         <span class="card-meta">${course.level} · ${groupNumber}${detail}</span>
-        ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Take it in 11th and 12th instead" : "Take the first year in 10th grade instead"}</button>` : ""}
+        ${course.earlyStart ? `<button class="card-switch" type="button" data-early-start="${course.id}">${early ? "Start in 11th" : "Start in 10th"}</button>` : ""}
       </div>
     </div>
   `;
